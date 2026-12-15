@@ -12,7 +12,7 @@ export function mountApplication(root: HTMLElement) {
   root.classList.add('product-app');
   const skip = link(document, '본문으로 건너뛰기', '#gallery-main', 'product-skip-link');
   const header = element(document, 'header', 'ds-gallery-header');
-  const theme = createThemeControl(document, 'gallery-theme');
+  const theme = createThemeControl(document, 'gallery-theme', { persist: false });
   header.append(link(document, 'Pendulum Lab', '?#/learn', 'product-brand'), theme.element);
   const main = element(document, 'main', 'ds-gallery');
   main.id = 'gallery-main';

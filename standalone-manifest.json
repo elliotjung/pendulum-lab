@@ -3,8 +3,8 @@
   "artifacts": [
     {
       "path": "standalone/index.html",
-      "bytes": 4147365,
-      "sha256": "a32f16bb008692f16455fac52657aba3a2656508d4ae453df8db5f02568de97a"
+      "bytes": 4147404,
+      "sha256": "c5169d83286d9b734d1e2c1ef85e315553cf5b82ab8f10ac989d8780b81ab553"
     }
   ]
 }

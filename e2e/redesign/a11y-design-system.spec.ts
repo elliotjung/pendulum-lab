@@ -51,22 +51,29 @@ test.describe('S05 component system', () => {
     await page.addInitScript(() => {
       sessionStorage.setItem('s05-fixture', 'preserve');
       localStorage.setItem('s05-fixture', '{"original":true}');
+      if (localStorage.getItem('pendulum-product/theme/v1') === null) {
+        localStorage.setItem('pendulum-product/theme/v1', 'system');
+      }
     });
     await gallery(page);
     const before = await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage)]);
+    await expect(page.getByLabel('화면 테마')).toHaveValue('light');
     await page.getByLabel('화면 테마').selectOption('dark');
     await page.getByRole('button', { name: '예제 실행', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: '예제를 실행했습니다' })).toBeVisible();
-    await page.getByRole('link', { name: '배우기로 돌아가기' }).click();
-    await expect(page.locator('#product-main')).toHaveAttribute('data-product-state', 'ready');
-    await page.getByRole('link', { name: '컴포넌트 갤러리' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('작은 요소부터, 명확하게.');
     expect(await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage)])).toEqual(before);
     expect(
       requests.filter((path) =>
         /\/src\/(physics|chaos|research|runtime|workers)\/|\/assets\/(app|physics|chaos|research|.*worker)-/.test(path)
       )
     ).toEqual([]);
+    await page.getByRole('link', { name: '배우기로 돌아가기' }).click();
+    await expect(page.locator('#product-main')).toHaveAttribute('data-product-state', 'ready');
+    await expect(page.getByLabel('화면 테마')).toHaveValue('system');
+    await page.getByRole('link', { name: '컴포넌트 갤러리' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('작은 요소부터, 명확하게.');
+    await expect(page.getByLabel('화면 테마')).toHaveValue('light');
+    expect(await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage)])).toEqual(before);
     expect(errors).toEqual([]);
   });
 
@@ -101,7 +108,7 @@ test.describe('S05 component system', () => {
     const quantity = page.getByLabel('첫 번째 막대 길이', { exact: false });
     const apply = page.getByRole('button', { name: '입력 확인' });
     const result = page.getByRole('status').filter({ hasText: '적용된 길이:' });
-    for (const invalid of ['', 'NaN', 'Infinity', '0x10', '11', '-1', '1,5']) {
+    for (const invalid of ['', 'NaN', 'Infinity', '0x10', '11', '-1', '1,5,0']) {
       await quantity.fill(invalid);
       await apply.click();
       await expect(quantity).toHaveAttribute('aria-invalid', 'true');
@@ -109,6 +116,10 @@ test.describe('S05 component system', () => {
       await expect(result).toHaveText('적용된 길이: 1 m');
     }
     await audit(page);
+    await quantity.fill('1,5');
+    await apply.click();
+    await expect(quantity).toHaveAttribute('aria-invalid', 'false');
+    await expect(result).toHaveText('적용된 길이: 1,5 m');
     await quantity.fill('0.1');
     await apply.click();
     await expect(quantity).toHaveAttribute('aria-invalid', 'false');

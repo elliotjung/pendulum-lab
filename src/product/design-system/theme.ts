@@ -7,8 +7,8 @@ export function resolveThemePreference(value: unknown): ThemePreference | null {
   return value === 'light' || value === 'dark' || value === 'system' ? value : null;
 }
 
-/** A view preference only. Never reads or writes legacy user storage. */
-export function createThemeControl(document: Document, id: string) {
+/** Configures the theme of the current product document. */
+export function createThemeControl(document: Document, id: string, { persist = true }: { persist?: boolean } = {}) {
   const wrapper = element(document, 'div', 'ds-theme');
   const label = element(document, 'label', '', '화면 테마');
   label.htmlFor = id;
@@ -24,10 +24,12 @@ export function createThemeControl(document: Document, id: string) {
     select.append(option);
   }
   let preference = resolveThemePreference(document.documentElement.dataset.theme) ?? 'light';
-  try {
-    preference = resolveThemePreference(document.defaultView?.localStorage.getItem(THEME_STORAGE_KEY)) ?? preference;
-  } catch {
-    /* Storage availability does not prevent a view choice. */
+  if (persist) {
+    try {
+      preference = resolveThemePreference(document.defaultView?.localStorage.getItem(THEME_STORAGE_KEY)) ?? preference;
+    } catch {
+      /* Storage availability does not prevent a view choice. */
+    }
   }
   select.value = preference;
   document.documentElement.dataset.theme = preference;
@@ -35,10 +37,12 @@ export function createThemeControl(document: Document, id: string) {
     const next = resolveThemePreference(select.value);
     if (!next) return;
     document.documentElement.dataset.theme = next;
-    try {
-      document.defaultView?.localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      /* Keep the active choice when persistence is unavailable. */
+    if (persist) {
+      try {
+        document.defaultView?.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        /* Keep the active choice when persistence is unavailable. */
+      }
     }
   };
   select.addEventListener('change', apply);
