@@ -72,3 +72,15 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 실제 WebGPU 첫 실행은 Pixel 5 에뮬레이션에서 Lyapunov, CLV·FTLE, N-chain oracle 3건을 통과했다. 나머지 5건은 GPU 호출 전 Vite 개발 페이지의 `load`를 기다리다 30초를 초과했다. 이 실행은 WebGPU 원인 판정이 가능한 상태까지 도달한 세 검사만 통과로 기록한다. `tmp/S29-r3-native-gpu/results.json`.
 - S29의 R 프로필은 의존성·비밀정보·공급망 감사와 높음·치명적 판정 기록을 요구한다. 실제 CI는 높음 이상의 의존성 항목에서 중단된다. 감사 항목 해결 또는 승인된 보류와 전체 CI 통과는 실행 계획에서 S30의 완료 조건으로 지정한다.
 - 전체 Playwright 검증이 남아 단계 완료 status를 게시하지 않았다. 원격 `status.json`의 진행은 `S29-verify`이며 다음 유효 단계는 29다.
+
+## WebKit 워커 회귀 수정
+
+- 보존된 S28과 최초 게시된 S29에서 동일한 WebKit과 입력으로 직접 실행했다. S28의 Poincaré와 2-run 비교가 완료됐고, 최초 S29에서는 분할 진입점이 초기화 함수를 찾지 못해 같은 계산이 실패했다. 로더를 우회해 동일한 요청을 분할 모듈에 전달하면 원래 계산 결과가 나왔다. `tmp/S29-worker-module-diagnostic/run-G1SJ1I/results.json`.
+- 워커 진입 모듈을 의존성 그룹에서 제외하고 작은 의존성도 그룹에 포함해 진입 파일로 되돌아가는 import 순환을 9개에서 0개로 줄였다. 워커의 원본 수치 코드·메시지·CSP·초기화 순서와 단일 HTML을 보존했다. 결과는 `tmp/S29-r3-worker-entry-isolation/regression-static-evidence.json`에 있다.
+- 동일한 데스크톱 WebKit과 iPhone 13 에뮬레이션의 대상 검사 6개 중 5개가 첫 실행에서 통과했다. 한 건은 계산을 마친 후 axe에서 기존 30초 제한을 초과했다. 같은 빌드와 시간 제한의 단독 재실행은 9.7초에 통과했다. `tmp/S29-r3-scope-overlay/s29-entry-isolation-results.json`, `s29-entry-iphone-replay-results.json`.
+- 정식 `npm run build` 및 공개 산출물 감사가 통과했다. 빌드 442개 파일을 고정하고, `assets/`의 바이트가 브라우저에서 검증한 격리 후보와 정확히 일치함을 확인했다. 기존 용량 검사 12/12가 통과했다. `tmp/S29-r4-final-candidate/build.json`, `tmp/S29-r3-worker-entry-isolation/reports/bundle-budget.json`.
+- 레거시 실험실의 각도 단위 선택기는 S29 전에 도입된 기능이다. 고정 캡처에서 아래로 밀린 세 번째 각속도와 물리 매개변수 제목을 DOM 검증에 포함했다. Pixel 5의 레거시 메뉴 후보에는 오프라인 초기화 토스트가 겹쳤다. 토스트가 사라진 뒤 기존 PNG를 그대로 사용한 Chromium·Pixel 5 메뉴 검사 2/2가 통과했다. `tmp/S29-r4-final-candidate/rail-results.json`.
+- 정식 442파일 빌드에서 5개 프로필의 기본·복구·공유 주소 검사 15/15와 Chromium PWA 설치·오프라인·업데이트 검사 3/3이 통과했다. 같은 빌드에서 서버를 차단하고 교육 단원·이중진자 진단 계산과 연구 ZIP을 검사했다. 오프라인 앱 응답 111개와 오류 0개가 기록됐다. 호스팅 롤백에서는 이전 기본 앱과 오프라인 복구를 재실행했다. `tmp/S29-r4-final-candidate/{cutover-results,pwa-results,pwa-offline-workers,rollback-offline-results}.json`.
+- Chromium·Pixel 5 후보를 기록한 검사 112/112가 완료됐다. 셸과 작업 공간의 기존 앱 링크 제거, S29 이전부터 있던 단위 선택기, 좁은 캡처의 렌더링 차이를 대조했다. 원본과 후보 해시를 확인한 126장만 반영했다. Pixel 5 메뉴 이미지는 기존 파일을 유지했다. 갱신을 끈 재검증에서 현재 기준을 검사한다. `tmp/S29-r3-visual-candidates/desktop-complete/desktop-review-bindings.json`, `mobile-complete/mobile-review-bindings.json`.
+- 첫 정식 호스팅 수정본의 WebKit 집중 검사 첫 실행은 30/36이었다. 두 검사는 전체 시간 제한을 초과했고, Focus 검사에서는 실제 적분이 진행 중인 상태에서 5초 대기에 걸렸다. 해당 시각 여정의 실험별 완료 대기를 15초로 정하고 기존 60초 전체 제한에서 실제 완료와 결과를 검사한다. 연구 편집 화면 두 검사는 320px 너비를 넘겼으며 동일한 문제가 보존된 S28에서도 재현됐다. `tmp/S29-r4-final-candidate/native-recovery-results.json`, `tmp/S29-s24-webkit-reflow/results.json`.
+- 좁은 연구 화면에서 긴 소스 식별자를 가진 네이티브 선택란의 페인트 영역을 그 요소 안으로 제한했다. 동일한 320px 시험에서 문서 스크롤 너비가 480px에서 320px로 줄었으며 선택란 옵션과 키보드·axe 검증을 통과했다. 이 변경 전후에 워커와 공유 런타임 자산 118개의 SHA-256이 일치했다. 최종 442개 파일로 고정한 빌드에서 WebKit 다중 실험·Poincaré·Lyapunov, WebKit과 iPhone 13 에뮬레이션의 Focus 및 연구 화면 대상 검사 6/6이 통과했다. `tmp/S29-r5-final-candidate/{build,critical-results}.json`.

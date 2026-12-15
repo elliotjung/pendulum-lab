@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { compareVisualBaseline } from './visual-baseline';
 
 async function gallery(page: Page) {
   await page.goto('/next.html?gallery=components');
@@ -75,10 +76,14 @@ test.describe('S05 component system', () => {
       await page.getByLabel('화면 테마').selectOption(theme);
       await audit(page);
       await noOverflow(page);
-      await expect(page).toHaveScreenshot(`gallery-${theme}.png`, { fullPage: true });
+      await compareVisualBaseline('redesign', `gallery-${theme}.png`, (baselineName) =>
+        expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+      );
       await page.getByRole('button', { name: '대화상자 열기' }).click();
       await audit(page);
-      await expect(page).toHaveScreenshot(`dialog-${theme}.png`);
+      await compareVisualBaseline('redesign', `dialog-${theme}.png`, (baselineName) =>
+        expect(page).toHaveScreenshot(baselineName)
+      );
     });
   }
 
@@ -214,7 +219,9 @@ test.describe('S05 component system', () => {
     const second = await page.getByRole('region', { name: '설정 공간', exact: true }).boundingBox();
     expect(second!.y).toBeGreaterThanOrEqual(first!.y + first!.height);
     await audit(page);
-    await expect(page).toHaveScreenshot('gallery-320.png', { fullPage: true });
+    await compareVisualBaseline('redesign', 'gallery-320.png', (baselineName) =>
+      expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+    );
   });
 
   test('retains controls and readable layout at 200% CSS zoom and narrow reflow', async ({ page }) => {
@@ -256,6 +263,8 @@ test.describe('S05 component system', () => {
     ).toBeLessThanOrEqual(0.01);
     await noOverflow(page);
     await audit(page);
-    await expect(page).toHaveScreenshot('gallery-contrast.png', { fullPage: true });
+    await compareVisualBaseline('redesign', 'gallery-contrast.png', (baselineName) =>
+      expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+    );
   });
 });

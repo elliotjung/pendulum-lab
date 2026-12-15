@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { buildZip, checksumEntriesSha256, parseZip, textToBytes } from '../../src/research/zipBundle';
 import { openModernTab } from '../shell';
 import { researchNativeAttachment, researchVisualPackage } from './research-project-fixtures';
+import { compareVisualBaseline } from './visual-baseline';
 
 const projectName = 'Short double pendulum study';
 const question = 'Can the original five recorded samples regenerate a figure without rerunning physics?';
@@ -660,7 +661,9 @@ test.describe('S24 research project and reproducible package', () => {
         body: Buffer.from(JSON.stringify(geometry, null, 2)),
         contentType: 'application/json'
       });
-      await expect(page.locator('#project-figure-list')).toHaveScreenshot(`s24-research-figure-${theme}.png`);
+      await compareVisualBaseline('redesign', `s24-research-figure-${theme}.png`, (baselineName) =>
+        expect(page.locator('#project-figure-list')).toHaveScreenshot(baselineName)
+      );
     }
   });
 

@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { ADVANCED_DIAGNOSTIC_KINDS } from '../../src/product/adapters/analysis/advanced/contracts';
+import { compareVisualBaseline } from './visual-baseline';
 
 const families = {
   planar: ['double', 'compound-double'],
@@ -228,11 +229,15 @@ test.describe('S19 advanced chaos geometry', () => {
     await calculate(page, 'topological-entropy');
     await reflow(page);
     await audit(page);
-    await expect(page.locator('#advanced-diagnostics')).toHaveScreenshot('s19-advanced-light.png');
+    await compareVisualBaseline('redesign', 's19-advanced-light.png', (baselineName) =>
+      expect(page.locator('#advanced-diagnostics')).toHaveScreenshot(baselineName)
+    );
     await page.locator('#product-theme').selectOption('dark');
     await reflow(page);
     await audit(page);
-    await expect(page.locator('#advanced-diagnostics')).toHaveScreenshot('s19-advanced-dark.png');
+    await compareVisualBaseline('redesign', 's19-advanced-dark.png', (baselineName) =>
+      expect(page.locator('#advanced-diagnostics')).toHaveScreenshot(baselineName)
+    );
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.evaluate(() => {
       document.documentElement.style.zoom = '2';

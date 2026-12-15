@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { compareVisualBaseline } from './visual-baseline';
 
 const browserErrors = new WeakMap<Page, string[]>();
 
@@ -223,14 +224,20 @@ test.describe('S06 system-first laboratory', () => {
     await page.goto('/next.html#/lab');
     await page.getByLabel('시스템 패밀리').selectOption('classical');
     await audit(page);
-    await expect(page).toHaveScreenshot('s17-lab-library-light.png', { fullPage: true });
+    await compareVisualBaseline('redesign', 's17-lab-library-light.png', (baselineName) =>
+      expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+    );
     // Every earlier PNG remains historical evidence. New actual QKR views use S17 names.
     await openSystem(page, 'quantum-kicked-rotor');
     await expect(page.locator('.lab-workspace')).toHaveAttribute('data-lab-status', 'ready');
-    await expect(page).toHaveScreenshot('s17-quantum-workspace-light.png', { fullPage: true });
+    await compareVisualBaseline('redesign', 's17-quantum-workspace-light.png', (baselineName) =>
+      expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+    );
     await page.locator('#product-theme').selectOption('dark');
     await panel(page, '조건');
     await audit(page);
-    await expect(page).toHaveScreenshot('s17-quantum-inspector-dark.png', { fullPage: true });
+    await compareVisualBaseline('redesign', 's17-quantum-inspector-dark.png', (baselineName) =>
+      expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+    );
   });
 });

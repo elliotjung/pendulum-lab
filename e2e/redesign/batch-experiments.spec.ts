@@ -6,6 +6,7 @@ import { defaultDiscreteConfig, toCanonicalDiscrete } from '../../src/product/ad
 import { defaultFieldConfig, toCanonicalField } from '../../src/product/adapters/physics/field';
 import type { ExperimentStateV1 } from '../../src/product/contracts/experiment';
 import { encodeShareToken } from '../../src/product/persistence/share';
+import { compareVisualBaseline } from './visual-baseline';
 
 function fixture(slug: string): ExperimentStateV1 {
   const result =
@@ -257,10 +258,14 @@ test.describe('S21 comparison, sweep and ensemble experiments', () => {
     await prepare(page);
     await run(page);
     await audit(page);
-    await expect(page.locator('#batch-experiments')).toHaveScreenshot('s21-batch-light.png');
+    await compareVisualBaseline('redesign', 's21-batch-light.png', (baselineName) =>
+      expect(page.locator('#batch-experiments')).toHaveScreenshot(baselineName)
+    );
     await page.locator('#product-theme').selectOption('dark');
     await audit(page);
-    await expect(page.locator('#batch-experiments')).toHaveScreenshot('s21-batch-dark.png');
+    await compareVisualBaseline('redesign', 's21-batch-dark.png', (baselineName) =>
+      expect(page.locator('#batch-experiments')).toHaveScreenshot(baselineName)
+    );
   });
 
   test('200 percent zoom retains queue controls and complete input records', async ({ page }) => {

@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { STABILITY_KINDS } from '../../src/product/adapters/analysis/stability/contracts';
 import { defaultDrivenConfig, toCanonicalDriven } from '../../src/product/adapters/physics/driven';
 import { encodeShareToken } from '../../src/product/persistence/share';
+import { compareVisualBaseline } from './visual-baseline';
 
 async function open(page: Page, slug = 'driven', stablePhysical = false) {
   let query = '';
@@ -272,10 +273,14 @@ test.describe('S20 stability and bifurcation workflows', () => {
     await expect(page.locator('#stability-kind option')).toHaveCount(11);
     await compute(page, 'pseudo-arclength');
     await audit(page);
-    await expect(page.locator('#stability-workflow')).toHaveScreenshot('s20-stability-light.png');
+    await compareVisualBaseline('redesign', 's20-stability-light.png', (baselineName) =>
+      expect(page.locator('#stability-workflow')).toHaveScreenshot(baselineName)
+    );
     await page.locator('#product-theme').selectOption('dark');
     await audit(page);
-    await expect(page.locator('#stability-workflow')).toHaveScreenshot('s20-stability-dark.png');
+    await compareVisualBaseline('redesign', 's20-stability-dark.png', (baselineName) =>
+      expect(page.locator('#stability-workflow')).toHaveScreenshot(baselineName)
+    );
   });
 
   test('200 percent zoom retains branch controls and accessible result tables', async ({ page }) => {

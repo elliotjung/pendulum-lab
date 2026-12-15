@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { compareVisualBaseline } from './visual-baseline';
 
 function oscillator() {
   const times = Array.from({ length: 160 }, (_, i) => i * 0.04);
@@ -270,7 +271,9 @@ test.describe('S23 data-driven models and Krylov tools', () => {
     await audit(page);
     for (const theme of ['light', 'dark']) {
       await page.getByLabel('화면 테마', { exact: true }).selectOption(theme);
-      await expect(page.locator('#data-result')).toHaveScreenshot(`s23-data-model-${theme}.png`);
+      await compareVisualBaseline('redesign', `s23-data-model-${theme}.png`, (baselineName) =>
+        expect(page.locator('#data-result')).toHaveScreenshot(baselineName)
+      );
     }
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.evaluate(() => {

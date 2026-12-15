@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import type { ExperimentStateV1 } from '../../src/product/contracts/experiment';
+import { compareVisualBaseline } from './visual-baseline';
 
 const unitIds = ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8'] as const;
 const focusDraftKey = (id: string) => `pendulum-product/focus/v1/course-1/${id}`;
@@ -35,9 +36,13 @@ async function withinViewport(page: Page): Promise<void> {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 }
 
-async function runFocus(page: Page): Promise<void> {
+async function runFocus(page: Page, completionOptions?: { timeout: number }): Promise<void> {
   await page.getByRole('button', { name: '실험 실행', exact: true }).click();
-  await expect(page.locator('.focus-experiment')).toHaveAttribute('data-focus-status', 'completed');
+  await expect(page.locator('.focus-experiment')).toHaveAttribute(
+    'data-focus-status',
+    'completed',
+    completionOptions
+  );
   expect(Number(await page.locator('#focus-time').getAttribute('data-time'))).toBeGreaterThan(0);
 }
 
@@ -490,11 +495,14 @@ test.describe('S09 course one Focus Experiment journeys', () => {
       for (const id of ['1.2', '1.5', '1.8']) {
         await openUnit(page, id);
         await page.getByLabel('화면 테마').selectOption(theme);
-        await runFocus(page);
+        // Scheduled simulation chunks can take longer than the default waiter while the run is progressing.
+        await runFocus(page, { timeout: 15_000 });
         await page.locator('.focus-experiment').scrollIntoViewIfNeeded();
         await withinViewport(page);
         await audit(page);
-        await expect(page.locator('.focus-experiment')).toHaveScreenshot(`s09-focus-${id}-${theme}.png`);
+        await compareVisualBaseline('redesign', `s09-focus-${id}-${theme}.png`, (baselineName) =>
+          expect(page.locator('.focus-experiment')).toHaveScreenshot(baselineName)
+        );
       }
     });
   }

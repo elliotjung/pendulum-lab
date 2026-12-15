@@ -7,6 +7,7 @@ import {
   toCanonicalPlanar
 } from '../../src/product/adapters/physics/planar';
 import { encodeShareToken } from '../../src/product/persistence/share';
+import { compareVisualBaseline } from './visual-baseline';
 
 function fixture(duration = 1, step = 0.01, g = 8.5) {
   const config = {
@@ -214,7 +215,9 @@ test.describe('S22 observations, inverse problems and uncertainty', () => {
     await expect(page.locator('#observation-research')).toHaveAttribute('data-research-status', 'preview');
     for (const theme of ['light', 'dark']) {
       await page.getByLabel('화면 테마', { exact: true }).selectOption(theme);
-      await expect(page.locator('#research-preview')).toHaveScreenshot(`s22-observation-preview-${theme}.png`);
+      await compareVisualBaseline('redesign', `s22-observation-preview-${theme}.png`, (baselineName) =>
+        expect(page.locator('#research-preview')).toHaveScreenshot(baselineName)
+      );
     }
   });
   for (const kind of ['sobol', 'pce'])

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import type { ExperimentStateV1 } from '../../src/product/contracts/experiment';
 import { extendedFocusDeclaration } from '../../src/product/experiments/extended-definitions';
+import { compareVisualBaseline } from './visual-baseline';
 
 const ids = [2, 3].flatMap((course) => Array.from({ length: 9 }, (_, i) => `${course}.${i + 1}`));
 const draftKey = (id: string) => `pendulum-product/extended-focus/v1/course-${id[0]}/${id}`;
@@ -264,7 +265,9 @@ test.describe('S25 numerical and extended-pendulum curricula', () => {
             .map((node) => node.textContent)
         );
         expect(clippedLabels).toEqual([]);
-        await expect(page.locator('[data-focus-visual]')).toHaveScreenshot(`s25-focus-${id}-${theme}.png`);
+        await compareVisualBaseline('redesign', `s25-focus-${id}-${theme}.png`, (baselineName) =>
+          expect(page.locator('[data-focus-visual]')).toHaveScreenshot(baselineName)
+        );
       }
     });
   }

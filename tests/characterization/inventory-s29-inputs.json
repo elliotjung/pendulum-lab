@@ -51,7 +51,11 @@
     "e2e/ui-hardening-2026-07.spec.ts": "dbf561d9a860f49a5ba7ba85e117bebb20b033aae1d88f66611c7188dd6247e8",
     "e2e/ui-polish.spec.ts": "4ea28e576e6dcd74bac08299636650d33597e9c5d8ad74f6eb722cb49f35291f",
     "e2e/ux-accessibility-expanded.spec.ts": "34c1863acda1ecb029f71508d405e1cb5bd0b4cdb4e463341d271b1736b67824",
-    "e2e/visual-regression.spec.ts": "6a0283a77dfd3c19d1e011ae0a6ac4d023a244ce6f29dd60cfa62386ff914958",
+    "e2e/visual-regression.spec.ts": "d4b4c8fe65f847c9717ccda46667987c0090e96cee1b65b68ba8139f6a1c8ed7",
+    "e2e/visual-regression.spec.ts-snapshots/lab-controls-chromium-win32.png": "b0f6a6b724f520a82ffbafa7022a7d4ad31502ec0633638b09bba5bc2a0b8fdd",
+    "e2e/visual-regression.spec.ts-snapshots/lab-controls-mobile-chrome-win32.png": "437524bc73a2423dbb456da3f636d9d6806b1c238e8fa96ef7b28af8d911f698",
+    "e2e/visual-regression.spec.ts-snapshots/research-experiment-card-chromium-win32.png": "852fadef5c50d15b00a8663a4350e218c249e95896105cf851db73a85dc8ce24",
+    "e2e/visual-regression.spec.ts-snapshots/research-experiment-card-mobile-chrome-win32.png": "163237eec791f4efcc4b83b73a9657ba4842fc3747d88b327f271410b8e508ea",
     "e2e/webgpu-hardware-reductions.spec.ts": "18f9b91c38e67f609623f04e4c42c905ee5a0e915090fd6eb9d346a877511596",
     "e2e/workspace-import-atomic.spec.ts": "d989042599a996492576fb4c97601fb7e86f31ef4638e9f0183a22ad3d4f9e98",
     "package.json": "779a0c1f114762139f65e284f03bd3a9559d08a8c21b1848c60228e25201c6c9",
@@ -73,7 +77,7 @@
     "tests/ui-hardening-contracts-2026-07.test.ts": "4b2738e31e0a5ec1d01e25906b4d225cc694999d54aefd33f1f02ebf7d195a99",
     "tests/ux-accessibility-contracts.test.ts": "fe1d92fbb8913b96e92d0dfb856720d13e25ef1f1f5115c61bf4661d487e388d",
     "vite.config.standalone.ts": "21884838cad3522d6e29ec835a0902f556afafcda860c2a426ea7658da7c9ae6",
-    "vite.config.ts": "9241dd20e85489b880c6d342d74d63f6b8ae79801eb36bd72aaec39e77e91e05"
+    "vite.config.ts": "02e2e12e306ee246df8c5bc8b14fc4a9bbdaf452a8a9c477a274c3e5ef5d8c1f"
   },
   "newFactIds": [
     "cli-command:package.json#prebuild:rollback",

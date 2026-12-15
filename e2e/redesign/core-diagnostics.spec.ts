@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { CORE_DIAGNOSTIC_KINDS } from '../../src/product/adapters/analysis/core/contracts';
+import { compareVisualBaseline } from './visual-baseline';
 
 const families = {
   planar: ['double', 'compound-double'],
@@ -270,11 +271,15 @@ test.describe('S18 common core diagnostics', () => {
     await calculate(page, 'state-time');
     await reflow(page);
     await audit(page);
-    await expect(page.locator('#core-diagnostics')).toHaveScreenshot('s18-core-diagnostics-light.png');
+    await compareVisualBaseline('redesign', 's18-core-diagnostics-light.png', (baselineName) =>
+      expect(page.locator('#core-diagnostics')).toHaveScreenshot(baselineName)
+    );
     await page.locator('#product-theme').selectOption('dark');
     await reflow(page);
     await audit(page);
-    await expect(page.locator('#core-diagnostics')).toHaveScreenshot('s18-core-diagnostics-dark.png');
+    await compareVisualBaseline('redesign', 's18-core-diagnostics-dark.png', (baselineName) =>
+      expect(page.locator('#core-diagnostics')).toHaveScreenshot(baselineName)
+    );
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.evaluate(() => {
       document.documentElement.style.zoom = '2';

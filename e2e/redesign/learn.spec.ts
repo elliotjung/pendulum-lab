@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { compareVisualBaseline } from './visual-baseline';
 
 const sampleHash = '#/learn/course-1/1.1';
 const progressKey = 'pendulum-product/learn-progress/v1/1.1';
@@ -519,19 +520,25 @@ test.describe('S08 Learn content platform', () => {
       await page.getByLabel('화면 테마').selectOption(theme);
       await audit(page);
       await withinViewport(page);
-      await expect(page).toHaveScreenshot(`s09-learn-courses-${theme}.png`, { fullPage: true });
+      await compareVisualBaseline('redesign', `s09-learn-courses-${theme}.png`, (baselineName) =>
+        expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+      );
       await page.locator('#product-main a[href="#/learn/course-1"]').click();
       await ready(page);
       await audit(page);
       await withinViewport(page);
-      await expect(page).toHaveScreenshot(`s09-learn-course-one-${theme}.png`, { fullPage: true });
+      await compareVisualBaseline('redesign', `s09-learn-course-one-${theme}.png`, (baselineName) =>
+        expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+      );
       await page.locator(`#product-main a[href="${sampleHash}"]`).click();
       await ready(page);
       await expect(page.locator('.learn-unit[data-content-state]')).toHaveAttribute('data-content-state', 'ready');
       await expect(page.locator('.focus-mount')).toHaveAttribute('data-focus-load', 'ready');
       await audit(page);
       await withinViewport(page);
-      await expect(page).toHaveScreenshot(`s09-learn-unit-one-${theme}.png`, { fullPage: true });
+      await compareVisualBaseline('redesign', `s09-learn-unit-one-${theme}.png`, (baselineName) =>
+        expect(page).toHaveScreenshot(baselineName, { fullPage: true })
+      );
     });
   }
 });

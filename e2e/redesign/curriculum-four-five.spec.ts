@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import type { ExperimentStateV1 } from '../../src/product/contracts/experiment';
 import { researchFocusDeclaration } from '../../src/product/experiments/research-focus-definitions';
+import { compareVisualBaseline } from './visual-baseline';
 
 const ids = [
   ...Array.from({ length: 10 }, (_, i) => `4.${i + 1}`),
@@ -184,8 +185,8 @@ test.describe('S26 nonlinear control and chaos measurement curricula', () => {
           })
         );
         expect(clipped).toEqual([]);
-        await expect(page.locator('[data-focus-visual]')).toHaveScreenshot(
-          `s26-focus-${id.replace('.', '-')}-${theme}.png`
+        await compareVisualBaseline('redesign', `s26-focus-${id.replace('.', '-')}-${theme}.png`, (baselineName) =>
+          expect(page.locator('[data-focus-visual]')).toHaveScreenshot(baselineName)
         );
       });
     }

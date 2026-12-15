@@ -1,12 +1,13 @@
 /**
- * Visual regression tests are chromium-only to avoid cross-browser font/rendering
- * differences. Canvas elements are masked because their pixel content is
+ * Pixel comparisons use the native Chromium and Pixel 5 baselines. Canvas elements
+ * are masked because their pixel content is
  * simulation-state-dependent and not deterministic across runs.
  *
  * Generate initial golden snapshots with:
  *   npx playwright test e2e/visual-regression.spec.ts --update-snapshots --project=chromium
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { compareVisualBaseline } from './redesign/visual-baseline';
 
 // The app now follows the OS light/dark preference. Pin the original dark
 // presentation so a runner's desktop preference cannot invalidate every
@@ -301,7 +302,14 @@ test('rail sidebar renders correctly', async ({ page }) => {
   const rail = page.locator('.rail');
   await expect(rail).toBeVisible();
   await waitForStableRail(page);
-  await expect(rail).toHaveScreenshot('rail-sidebar.png');
+  await compareVisualBaseline('legacy', 'rail-sidebar.png', async (baselineName) => {
+    // The blocked service worker can place a transient offline toast over the mobile rail.
+    if (await page.evaluate(() => 'serviceWorker' in navigator)) {
+      await expect(page.locator('#dPwaCache')).not.toHaveText('checking');
+    }
+    await expect(page.locator('#toast')).toHaveCSS('opacity', '0');
+    await expect(rail).toHaveScreenshot(baselineName);
+  });
 });
 
 test('lab tab control panel renders correctly', async ({ page }, testInfo) => {
@@ -330,6 +338,9 @@ test('lab tab control panel renders correctly', async ({ page }, testInfo) => {
   const controls = page.getByRole('region', { name: 'controls' });
   await expect(controls).toBeAttached();
   await pinLabControlAccordions(page, controls);
+  // The angle-unit selector can move these controls below the fixed screenshot crop.
+  await expect(controls.locator('#iw3')).toHaveValue('0');
+  await expect(controls.getByText('Physical Parameters', { exact: true })).toBeVisible();
   await boundLabControlCaptureSurface(page, controls);
   await expect(controls).toBeVisible();
   // The fixture now fits in both visual projects' viewports, so this affects
@@ -345,19 +356,21 @@ test('lab tab control panel renders correctly', async ({ page }, testInfo) => {
   // The fixture above has already proved the relevant DOM geometry stable
   // across frames; capture it once and compare the exact buffer so the
   // assertion cannot itself perturb its next sample.
-  const image = await controls.screenshot({
-    animations: 'disabled',
-    caret: 'hide',
-    scale: 'css'
-  });
-  expect(image).toMatchSnapshot('lab-controls.png', {
-    threshold: 0.2,
-    // Runtime diagnostics update every frame. Their stable container remains
-    // in layout but was hidden above, avoiding locator-mask scroll side
-    // effects while keeping the accordion frame and labels in scope.
-    // CSS-pixel scale avoids device-pixel rounding noise while retaining the
-    // same existing, project-specific diff limits.
-    maxDiffPixels: testInfo.project.name === 'mobile-chrome' ? 1_200 : 500
+  await compareVisualBaseline('legacy', 'lab-controls.png', async (baselineName) => {
+    const image = await controls.screenshot({
+      animations: 'disabled',
+      caret: 'hide',
+      scale: 'css'
+    });
+    expect(image).toMatchSnapshot(baselineName, {
+      threshold: 0.2,
+      // Runtime diagnostics update every frame. Their stable container remains
+      // in layout but was hidden above, avoiding locator-mask scroll side
+      // effects while keeping the accordion frame and labels in scope.
+      // CSS-pixel scale avoids device-pixel rounding noise while retaining the
+      // same existing, project-specific diff limits.
+      maxDiffPixels: testInfo.project.name === 'mobile-chrome' ? 1_200 : 500
+    });
   });
 });
 
@@ -380,7 +393,9 @@ test('research workbench card renders correctly', async ({ page }) => {
   const card = page.locator('#researchExperimentCard');
   await expect(card).toBeVisible();
   await expect(page.locator('#rwExperimentSummary')).toHaveText('0 experiment(s). Save current state to begin.');
-  await expect(card).toHaveScreenshot('research-experiment-card.png', {
-    mask: [page.locator('canvas')]
-  });
+  await compareVisualBaseline('legacy', 'research-experiment-card.png', (baselineName) =>
+    expect(card).toHaveScreenshot(baselineName, {
+      mask: [page.locator('canvas')]
+    })
+  );
 });

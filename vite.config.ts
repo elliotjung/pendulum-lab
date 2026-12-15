@@ -99,15 +99,15 @@ export default defineConfig({
     format: 'es',
     rolldownOptions: {
       output: {
-        // Bound hosted worker chunks while preserving module initialization order.
-        // The file:// build retains its separate classic-worker configuration.
+        // Keep worker entries out of dependency chunks so no chunk imports its entry back.
+        // WebKit can fail during initialization when a worker entry is part of an import cycle.
         strictExecutionOrder: true,
         codeSplitting: {
           groups: [
             {
               name: 'worker-runtime',
-              test: /[/\\](?:src|node_modules)[/\\]/,
-              minSize: 25_000,
+              test: (id: string) => /[/\\](?:src|node_modules)[/\\]/.test(id) && !/\.worker\.[cm]?[jt]s$/.test(id),
+              minSize: 0,
               maxSize: 275_000
             }
           ]

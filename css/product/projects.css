@@ -83,4 +83,8 @@
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  #project-figure-source {
+    /* WebKit can extend the page to the intrinsic width of a long native option. */
+    contain: paint;
+  }
 }
