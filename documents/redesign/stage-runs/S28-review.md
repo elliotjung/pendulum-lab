@@ -1,6 +1,6 @@
 # S28 저장·공유 migration과 기능 동등성 검토
 
-상태: **검증을 통과한 완료 후보**. 전체 필수 구현 검사와 staged secret 검사(발견0)는 통과했다. clean preflight와 구현/별도 완료 status의 원격 게시를 마친 뒤에만 S28 완료다. 기본 앱 전환과 사용자 review28 승인은 수행하지 않았다.
+상태: **S28 필수 구현·검증 완료**. 별도 완료 status commit의 원격 게시가 확인되어야 단계 완료의 효력이 있다. 사용자 review28 승인은 아직 없으며 기본 앱 전환은 수행하지 않았다.
 
 | 실제 기록 | 결과 |
 |---|---|
@@ -37,7 +37,7 @@
 
 복구 기준은 `b78cdae4ea8e707e70ecd5a454173507f60aca2a`이며 원래 파일/URL·workspace export·IndexedDB archive를 따로 보관한다. 필요하면 해당 소스를 별도 폴더로 export/build한다. 사용자 폴더의 reset/clean/덮어쓰기를 수행하지 않는다. 실제 S29 cutover/rollback flag는 별도 단계다.
 
-구현/증거 push와 별도 완료 status push는 **PENDING**이다. 원격 완료 확인과 모든 gate 후 이 보고를 받은 사용자가 **29단계 실행해줘.**라고 명시적으로 요청해야 S28 checkpoint 승인으로 기록한다. 지금 nextStage는28이다.
+구현/증거 `554850d8244fda9851fad4583688cdc63553132b`는 push exit0과 live remote exact match를 확인했다. clean plan·preflight28·현재 source-bound certification도 각각 actual0이다. 별도 완료 status의 원격 확인이 최종 완료 권위다. 이 보고를 검토한 사용자가 **29단계 실행해줘.**라고 요청하면 S28 checkpoint 승인으로 기록하고 다음 단계를 시작한다.
 
 ## 로컬 commit 및 변경 경로
 
@@ -76,10 +76,6 @@
 
 변경 파일 전체는 `S28-changed-files.json`, 실제 증거와 미완료 항목은 `S28-verification.json`을 확인한다.
 
-## 미완료 또는 실패한 입력
-
-- finalGates: Use an explicit repository-relative slash path.
-
 
 ## 최종 실행 보완 기록
 
@@ -92,4 +88,14 @@
 
 ## 최종 staged secret 확인
 
-2026-12-15의 최종 staged 검사에서 tracked 2787개 중 text 2383개를 검사해 발견0, actual exit0이다. 보관 manifest의 일반 ignore 대상 로그도 명시적으로 포함했다. history·ignored·binary·임의 비밀번호 전체 보증은 아니다. 원문은 `../parity/evidence/final-checks/S28-final-secrets-20261215-r2/manifest.json`에 보관한다.
+2026-12-15의 완료 직전 검사에서 tracked 2809개 중 text 2405개를 검사해 발견0, actual exit0이다. 검증 로그와 완료 gate 기록도 명시적으로 포함했다. history·ignored·binary·임의 비밀번호 전체 보증은 아니다. 원문은 `../parity/evidence/final-checks/S28-final-secrets-20261215-r3/manifest.json`에 보관한다.
+
+
+## 최종 게시와 검토 경계
+
+- 구현 commit: `554850d8244fda9851fad4583688cdc63553132b`, 일반 push0/live remote exact match.
+- clean 최종 gate: plan0·preflight28 0·현재134/134 source-bound certification0. 원문: `../parity/evidence/final-checks/completion-20261215/manifest.json`.
+- 완료 status는별도commit으로게시하고원격hash확인후효력이있다. 자체commit hash를본문에미리만들지않는다.
+- 2026-12-15 push에서 GitHub 기본브랜치 경고29건(high17/moderate9/low3)을관찰했다. 이는보관된동일lockfile npm비교감사와대상·시점이다르며, 어느쪽도해결·위험수락을뜻하지않는다.
+- Desktop 전달본2개는2026-12-15에도원본과rawSHA가일치했다. 원본roadmap/execution문서는바꾸지않았으며복사본덮어쓰기도하지않았다.
+- 다음유효단계는29다. 검토checklist확인후명시적으로요청해야한다. review28·과학콘텐츠human-reviewed0/86·S29전환은서로다른사실이다.

@@ -1,0 +1,108 @@
+{
+  "schema": "pendulum-s28-completion-gates-archive/v1",
+  "files": [
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-sequence.json",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-sequence.json",
+      "sha256": "c7f5ceca64977cd249fd26ba17aabe4f05e404d026dffdaaedd40b58423a198a",
+      "bytes": 2836
+    },
+    {
+      "source": "tmp/S28-desktop-transport-final-20261215.json",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-desktop-transport-final-20261215.json",
+      "sha256": "ee290151d10a05547ec9b543b7505235dd417c675afcb5bdc6fc4c2608b848f5",
+      "bytes": 901
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-plan.log",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-plan.log",
+      "sha256": "5e346819d8d34cedc3f17c7e9cfc7ddc0e4a6c4baacf85797726f2b301b08d08",
+      "bytes": 155
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-plan.log.stdout",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-plan.log.stdout",
+      "sha256": "286c895c323cf8532785288108d917892d8bdbb77c9a2fc5dbf08908348f6b73",
+      "bytes": 153
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-plan.log.stderr",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-plan.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-preflight28.log",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-preflight28.log",
+      "sha256": "dd905b752992ce737e7c54b91c08c90d87de49a040ac1ecf4f37940478f00071",
+      "bytes": 193
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-preflight28.log.stdout",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-preflight28.log.stdout",
+      "sha256": "d68ce25145c4f1b512f80c1cc9a462da9c3a4fa3f4558aa836ed10c5b0970634",
+      "bytes": 191
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-preflight28.log.stderr",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-preflight28.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-parity-certify.log",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-parity-certify.log",
+      "sha256": "2235169471f049664252120183e76475988b1cfff6a5d82cd4e383e3369a5c94",
+      "bytes": 187
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-parity-certify.log.stdout",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-parity-certify.log.stdout",
+      "sha256": "d37a4d1a696d3acfc3f84c6cc31da67d6b51b4ab6379ad8e609a8c6e0de80eab",
+      "bytes": 185
+    },
+    {
+      "source": "tmp/S28-final-gates-20261215-r1-parity-certify.log.stderr",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/S28-final-gates-20261215-r1-parity-certify.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "tmp/S28-implementation-publication-20261215/push.stderr.txt",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/implementation-push.stderr.txt",
+      "sha256": "deb21308b81ee3ba88104789450e750a119408be501b32e15040233125927e35",
+      "bytes": 353
+    },
+    {
+      "source": "tmp/S28-implementation-publication-20261215/push.stdout.txt",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/implementation-push.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "tmp/S28-implementation-publication-20261215/receipt.json",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/implementation-receipt.json",
+      "sha256": "8aa88f57d28c8f418aad7b05727ce2697cab4843b6d81b5d65a1fe87188592f6",
+      "bytes": 386
+    },
+    {
+      "source": "tmp/S28-implementation-publication-20261215/verify.stderr.txt",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/implementation-verify.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "tmp/S28-implementation-publication-20261215/verify.stdout.txt",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/completion-20261215/implementation-verify.stdout.txt",
+      "sha256": "ffa9ca17d4d089fa0cb25c7eecd7d07b5e40154e823122cf9aa2f7dc5c0c9287",
+      "bytes": 67
+    }
+  ],
+  "implementationCommit": "554850d8244fda9851fad4583688cdc63553132b",
+  "actualFinalGateExitCodes": [
+    0,
+    0,
+    0
+  ],
+  "humanReview28Approved": false
+}

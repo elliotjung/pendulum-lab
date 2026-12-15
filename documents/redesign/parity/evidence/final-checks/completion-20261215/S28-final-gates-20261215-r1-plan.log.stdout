@@ -1,0 +1,5 @@
+
+> @elliotjung/pendulum-lab@10.36.0 redesign:check
+> tsx scripts/redesign/validate-plan.ts
+
+redesign plan check ok: 30 stages, 86 unique units, next S28

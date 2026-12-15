@@ -1,6 +1,6 @@
 # S28 기능 동등성 심사
 
-S28은 현재 소스에 결속한 134/134행 독립 인증과 기존/새 Chromium560+Pixel5에뮬레이션560=1120건을 통과했다. 인증 후 parity109/109, 최종 typecheck/lint/format 및13개 품질 검사와 standalone 실행도 통과했다. 사용자 review28·원격 완료 status·기본 앱 전환은 별도다. 최종 검토와 실행 범위는 `../stage-runs/S28-review.md`, 완료 권위는 원격 `status.json`에서 확인한다.
+S28은 현재 소스에 결속한 134/134행 독립 인증과 기존/새 Chromium560+Pixel5에뮬레이션560=1120건을 통과했다. 인증 후 parity109/109, 최종 typecheck/lint/format 및13개 품질 검사와 standalone 실행도 통과했다. 단계 완료 권위는 별도로 게시하는 원격 status commit이다. 사용자 review28과 기본 앱 전환은 별도다. 최종 검토와 실행 범위는 `../stage-runs/S28-review.md`, 완료 권위는 원격 `status.json`에서 확인한다.
 
 ## 무엇을 심사하는가
 

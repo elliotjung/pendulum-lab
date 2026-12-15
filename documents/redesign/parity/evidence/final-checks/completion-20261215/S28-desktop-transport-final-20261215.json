@@ -1,0 +1,22 @@
+{
+  "schema": "pendulum-s28-desktop-transport-check/v1",
+  "observedAtUtc": "2026-12-15T10:14:18.7995857Z",
+  "copies": [
+    {
+      "source": "documents/redesign/master-roadmap-ko.md",
+      "copy": "C:/Users/junge/Desktop/Pendulum_Lab_Complete_Redesign_Roadmap_KO.md",
+      "sourceSha256": "1d46e04691d4119ced60dacb41945c75d9d1a20f66cbaed2b3664909f47f8995",
+      "copySha256": "1d46e04691d4119ced60dacb41945c75d9d1a20f66cbaed2b3664909f47f8995",
+      "equal": true
+    },
+    {
+      "source": "documents/redesign/execution-plan-ko.md",
+      "copy": "C:/Users/junge/Desktop/Pendulum_Lab_Codex_Execution_Steps_KO.md",
+      "sourceSha256": "803b191496edd95ebf2199a8983b920058109bb159d55f8bafeb0737fa735fc5",
+      "copySha256": "803b191496edd95ebf2199a8983b920058109bb159d55f8bafeb0737fa735fc5",
+      "equal": true
+    }
+  ],
+  "allMatch": true,
+  "copiesWritten": false
+}

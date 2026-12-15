@@ -1,0 +1,65 @@
+{
+  "schema": "pendulum-s28-final-quality-sequence/v1",
+  "phase": "final-gates",
+  "inspectedHead": "554850d8244fda9851fad4583688cdc63553132b",
+  "records": [
+    {
+      "label": "plan",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "redesign:check"
+      ],
+      "startedAtUtc": "2026-12-15T10:13:09.9989051Z",
+      "finishedAtUtc": "2026-12-15T10:13:11.5833839Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-gates-20261215-r1-plan.log",
+      "logSha256": "5e346819d8d34cedc3f17c7e9cfc7ddc0e4a6c4baacf85797726f2b301b08d08",
+      "stdout": "tmp/S28-final-gates-20261215-r1-plan.log.stdout",
+      "stdoutSha256": "286c895c323cf8532785288108d917892d8bdbb77c9a2fc5dbf08908348f6b73",
+      "stderr": "tmp/S28-final-gates-20261215-r1-plan.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "preflight28",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "redesign:preflight",
+        "--",
+        "28"
+      ],
+      "startedAtUtc": "2026-12-15T10:13:11.8812465Z",
+      "finishedAtUtc": "2026-12-15T10:13:14.4548490Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-gates-20261215-r1-preflight28.log",
+      "logSha256": "dd905b752992ce737e7c54b91c08c90d87de49a040ac1ecf4f37940478f00071",
+      "stdout": "tmp/S28-final-gates-20261215-r1-preflight28.log.stdout",
+      "stdoutSha256": "d68ce25145c4f1b512f80c1cc9a462da9c3a4fa3f4558aa836ed10c5b0970634",
+      "stderr": "tmp/S28-final-gates-20261215-r1-preflight28.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "parity-certify",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "node_modules/tsx/dist/cli.mjs",
+        "scripts/redesign/parity-audit.ts",
+        "--check",
+        "--certify"
+      ],
+      "startedAtUtc": "2026-12-15T10:13:14.6512578Z",
+      "finishedAtUtc": "2026-12-15T10:13:42.0458516Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-gates-20261215-r1-parity-certify.log",
+      "logSha256": "2235169471f049664252120183e76475988b1cfff6a5d82cd4e383e3369a5c94",
+      "stdout": "tmp/S28-final-gates-20261215-r1-parity-certify.log.stdout",
+      "stdoutSha256": "d37a4d1a696d3acfc3f84c6cc31da67d6b51b4ab6379ad8e609a8c6e0de80eab",
+      "stderr": "tmp/S28-final-gates-20261215-r1-parity-certify.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "complete": true
+}

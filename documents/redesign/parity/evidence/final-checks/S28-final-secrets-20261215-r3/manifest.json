@@ -1,0 +1,32 @@
+{
+  "schema": "pendulum-s28-secret-exact-byte-archive/v1",
+  "files": [
+    {
+      "source": "tmp/S28-final-secrets-20261215-r3-sequence.json",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-secrets-20261215-r3/S28-final-secrets-20261215-r3-sequence.json",
+      "sha256": "b90a74a8055da9240a84cfcb1ccdc0a8d6b5af0fa89130b5cdc953b2827eff5d",
+      "bytes": 1067
+    },
+    {
+      "source": "tmp/S28-final-secrets-20261215-r3-tracked-secret-scan.log",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-secrets-20261215-r3/S28-final-secrets-20261215-r3-tracked-secret-scan.log",
+      "sha256": "5882f35e0c86c0687c4185eebcc540c1727d15edcd0d1a9f3ffda770de692f89",
+      "bytes": 49041
+    },
+    {
+      "source": "tmp/S28-final-secrets-20261215-r3-tracked-secret-scan.log.stdout",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-secrets-20261215-r3/S28-final-secrets-20261215-r3-tracked-secret-scan.log.stdout",
+      "sha256": "02b65bf14e320fd10c4b87eeaf13fd09a8070fe7ccd529edfc6e78cdabc5cacb",
+      "bytes": 49039
+    },
+    {
+      "source": "tmp/S28-final-secrets-20261215-r3-tracked-secret-scan.log.stderr",
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-secrets-20261215-r3/S28-final-secrets-20261215-r3-tracked-secret-scan.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "actualExitCodes": [
+    0
+  ]
+}

@@ -1,6 +1,6 @@
 # S28 — 저장·공유 migration과 기능 동등성 심사
 
-- 상태: candidate-complete / CP9 최종 실행 증거·사용자 검토 후보 (2026-12-15)
+- 상태: complete payload / CP9 구현·최종 gate 통과, 별도 status 원격 확인 조건 (2026-12-15)
 - 시작일: 2026-11-05 (Asia/Seoul)
 - 기준 HEAD / fetched origin/codex/redesign: `b78cdae4ea8e707e70ecd5a454173507f60aca2a`
 - 작업 branch/upstream: `codex/redesign` / `origin/codex/redesign`; 시작 시 clean, ahead/behind 0/0.
@@ -321,3 +321,8 @@ S29 기본 app.html 전환, audience UI 제거, master merge, force push, releas
 - 재개 후 fetch한origin과HEAD는527e0c91a67e5bbb99a604995dd2a740f401b24c로일치했다. 기존증거와소스는보존했다. 원시검증로그의Git ignore누락을검사하고필요한정확한경로만포함했다.
 - stagedsecret전체재검사exit0/발견0. 1120브라우저·134행인증·109positive·13품질·standalone·2175원본보존의실제성공을검토보고서에결속했다. 원본실패자료는그대로다.
 - 구현증거commit/push후clean preflight28·plan·현재source-boundcertification을실행하고, 성공할때만별도의완료status commit/push를한다. review28승인과S29전환은아직없다.
+
+### S28 최종 status 게시 (2026-12-15)
+
+- 구현증거 `554850d8244fda9851fad4583688cdc63553132b` 일반push0/liveexact. clean plan/preflight28/134행현재인증 각각0. 모든필수test의최종성공과실패이력은verification/review에연결했다.
+- lastCompleted28/completed1..28/next29/activeStage null로별도status payload를작성한다. 이commit이origin에게시되고livehash가확인되어야완료다. 승인workflow는[7,9,17,24]이며review28을만들지않는다. S29·merge·tag·release·Landing변경은하지않았다.
