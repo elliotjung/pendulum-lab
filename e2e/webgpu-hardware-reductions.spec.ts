@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+test.skip(({ browserName }) => browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
+
 test.use({
   channel: (process.env.WEBGPU_BROWSER_CHANNEL || 'chrome') as 'chrome',
   launchOptions: {
@@ -7,8 +9,7 @@ test.use({
   }
 });
 
-test('real WebGPU ensemble reduction matches the CPU oracle', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
+test('real WebGPU ensemble reduction matches the CPU oracle', async ({ page }) => {
   await page.goto('/legacy.html');
   const result = await page.evaluate(async () => {
     if (!(navigator as unknown as { gpu?: unknown }).gpu) {
@@ -44,8 +45,7 @@ test('real WebGPU ensemble reduction matches the CPU oracle', async ({ page, bro
   );
 });
 
-test('real WebGPU full-spectrum Lyapunov candidate passes CPU oracle promotion gate', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
+test('real WebGPU full-spectrum Lyapunov candidate passes CPU oracle promotion gate', async ({ page }) => {
   await page.goto('/legacy.html');
   const result = await page.evaluate(async () => {
     if (!(navigator as unknown as { gpu?: unknown }).gpu) {
@@ -78,11 +78,7 @@ test('real WebGPU full-spectrum Lyapunov candidate passes CPU oracle promotion g
   expect(result.cpuSpectrum.length).toBe(4);
 });
 
-test('real WebGPU CLV and variational-FTLE candidates pass CPU oracle promotion gates', async ({
-  page,
-  browserName
-}) => {
-  test.skip(browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
+test('real WebGPU CLV and variational-FTLE candidates pass CPU oracle promotion gates', async ({ page }) => {
   await page.goto('/legacy.html');
   const result = await page.evaluate(async () => {
     if (!(navigator as unknown as { gpu?: unknown }).gpu) {
@@ -131,8 +127,7 @@ test('real WebGPU CLV and variational-FTLE candidates pass CPU oracle promotion 
   expect(Number.isFinite(result.ftleRange[1])).toBe(true);
 });
 
-test('real WebGPU N-chain tiled STM/QR pipeline passes its f64 oracle gate', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
+test('real WebGPU N-chain tiled STM/QR pipeline passes its f64 oracle gate', async ({ page }) => {
   await page.goto('/legacy.html');
   const result = await page.evaluate(async () => {
     if (!(navigator as unknown as { gpu?: unknown }).gpu) {
