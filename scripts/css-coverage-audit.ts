@@ -2,7 +2,7 @@
  * Read-only CSS selector coverage audit using Chromium's precise CSS coverage.
  *
  * Direct run (no package script required):
- *   npx tsx scripts/css-coverage-audit.ts --url http://127.0.0.1:4173/app.html
+ *   npx tsx scripts/css-coverage-audit.ts --url http://127.0.0.1:4173/legacy.html
  *
  * The report is intentionally an unused-*candidate* list. Dynamic selectors,
  * uncommon states, print rules, and browser-specific branches can be absent
@@ -469,7 +469,7 @@ export async function runCssCoverageAudit(url: string): Promise<CssCoverageRepor
 }
 
 async function main(): Promise<void> {
-  const url = argument('--url', 'http://127.0.0.1:4173/app.html');
+  const url = argument('--url', 'http://127.0.0.1:4173/legacy.html');
   const jsonPath = argument('--json', 'reports/css-coverage.json');
   const markdownPath = argument('--markdown', 'reports/css-coverage.md');
   const server = await ensureLocalPreview(url);

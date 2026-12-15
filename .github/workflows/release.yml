@@ -96,7 +96,7 @@ jobs:
           portable_html="pendulum-lab-standalone-${GITHUB_REF_NAME}.html"
           portable_zip="pendulum-lab-standalone-${GITHUB_REF_NAME}.zip"
           cp standalone/index.html "$portable_html"
-          (cd standalone && zip -9 -j "../$portable_zip" index.html *.worker.js)
+          zip -9 -j "$portable_zip" standalone/index.html
           sha256sum "$portable_html" "$portable_zip" >> reports/release-checksums.txt
           echo "PORTABLE_HTML=$portable_html" >> "$GITHUB_ENV"
           echo "PORTABLE_ZIP=$portable_zip" >> "$GITHUB_ENV"

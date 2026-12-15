@@ -24,7 +24,7 @@ test('first visit offers a mode chooser with visual choices', async ({ page }) =
   await page.addInitScript(() => {
     window.localStorage.removeItem('pendulum-lab/ui/audience-mode');
   });
-  await page.goto('/', { waitUntil: 'commit' });
+  await page.goto('/legacy.html', { waitUntil: 'commit' });
   await page.waitForFunction(
     () => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell),
     undefined,
@@ -46,7 +46,7 @@ test('invalid URL and stored modes are quarantined as an unselected first visit'
   await page.addInitScript(() => {
     window.localStorage.setItem('pendulum-lab/ui/audience-mode', 'corrupt-mode');
   });
-  await page.goto('/?audience=garbage');
+  await page.goto('/legacy.html?audience=garbage');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await expect(page.locator('#audienceModeChooser')).toBeVisible();
   await expect(page.locator('body')).toHaveAttribute('data-audience-mode', 'research');
@@ -61,7 +61,7 @@ test('the active mode survives when browser storage is unavailable', async ({ pa
       original.call(this, key, value);
     };
   });
-  await page.goto('/?audience=beginner');
+  await page.goto('/legacy.html?audience=beginner');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await openWorkspacePreferences(page);
   await page.locator('#audienceMode').selectOption('student');
@@ -89,7 +89,7 @@ test('returning sessions open the saved mode and can reopen the chooser from Hom
       window.sessionStorage.setItem('audience-mode-test-seeded', '1');
     }
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await expect(page.locator('#audienceModeChooser')).toHaveCount(0);
@@ -122,7 +122,7 @@ test('pendulum Home chooser Explore mode enters the real Lab and canonicalizes i
     window.localStorage.setItem('pendulum-lab/ui/audience-mode', 'research');
     window.localStorage.setItem('pendulum-lab/ui/tour-done', '1');
   });
-  await page.goto('/?ref=landing&lang=en&tab=compare#motion');
+  await page.goto('/legacy.html?ref=landing&lang=en&tab=compare#motion');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await expect(page.locator('#tab-compare')).toHaveClass(/active/);
 
@@ -143,7 +143,7 @@ test('tab routes follow rail navigation and browser back/forward', async ({ page
     window.localStorage.setItem('pendulum-lab/ui/audience-mode', 'research');
     window.localStorage.setItem('pendulum-lab/ui/tour-done', '1');
   });
-  await page.goto('/?ref=landing&tab=lab#motion');
+  await page.goto('/legacy.html?ref=landing&tab=lab#motion');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await page.locator('.rail-menu-button[data-rail-section-button="sim"]').click();
@@ -165,7 +165,7 @@ test('lazy workspace replacement does not manufacture a history entry', async ({
     window.localStorage.setItem('pendulum-lab/ui/audience-mode', 'student');
     window.localStorage.setItem('pendulum-lab/ui/tour-done', '1');
   });
-  await page.goto('/?audience=student&ref=landing&tab=lab#motion');
+  await page.goto('/legacy.html?audience=student&ref=landing&tab=lab#motion');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   const historyLength = await page.evaluate(() => window.history.length);
 
@@ -187,7 +187,7 @@ test('lazy workspace push commits only after mount and supports back/forward', a
     window.localStorage.setItem('pendulum-lab/ui/audience-mode', 'student');
     window.localStorage.setItem('pendulum-lab/ui/tour-done', '1');
   });
-  await page.goto('/?audience=student&ref=landing&tab=lab#motion');
+  await page.goto('/legacy.html?audience=student&ref=landing&tab=lab#motion');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   const historyLength = await page.evaluate(() => window.history.length);
 
@@ -207,7 +207,7 @@ test('lazy workspace push commits only after mount and supports back/forward', a
 });
 
 test('rail uses task-centered labels and icons', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await expect(page.locator('.rail-section[data-rail-section="sim"] .rail-menu-label')).toHaveText('Explore');
@@ -228,7 +228,7 @@ test('rail uses task-centered labels and icons', async ({ page }) => {
 });
 
 test('beginner mode turns the lab into a focused simulator', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await openWorkspacePreferences(page);
@@ -256,7 +256,7 @@ test('beginner mode turns the lab into a focused simulator', async ({ page }) =>
 });
 
 test('student mode keeps analysis and validation without research governance', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await openWorkspacePreferences(page);

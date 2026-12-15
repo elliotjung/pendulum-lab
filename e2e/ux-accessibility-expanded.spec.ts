@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { openModernTab, openWorkspacePreferences, waitForModernShell } from './shell';
 
 test('share experiment hash restores setup, integrator, initial conditions, and tab', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await waitForModernShell(page);
   await page.getByTestId('control-sysType').selectOption('triple');
   const setHiddenControl = async (testId: string, value: string): Promise<void> => {
@@ -23,7 +23,7 @@ test('share experiment hash restores setup, integrator, initial conditions, and 
   const hash = await page.evaluate(() => location.hash);
   expect(hash).toMatch(/^#experiment=/);
 
-  await page.goto(`/${hash}`);
+  await page.goto(`/legacy.html${hash}`);
   await waitForModernShell(page);
   await expect(page.getByTestId('control-sysType')).toHaveValue('triple');
   await expect(page.getByTestId('control-method')).toHaveValue('yoshida4');
@@ -34,7 +34,7 @@ test('share experiment hash restores setup, integrator, initial conditions, and 
 });
 
 test('? opens an accessible shortcut guide and Escape closes it', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await waitForModernShell(page);
   await page.keyboard.press('?');
   const dialog = page.getByTestId('shortcut-help-dialog');
@@ -47,7 +47,7 @@ test('? opens an accessible shortcut guide and Escape closes it', async ({ page 
 });
 
 test('Korean locale extends to stable navigation, Lab controls, and Trust Inspector labels', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await waitForModernShell(page);
   await openWorkspacePreferences(page);
   await page.locator('#navLocale').selectOption('ko');
@@ -65,7 +65,7 @@ test('Korean locale extends to stable navigation, Lab controls, and Trust Inspec
 
 test('Trust Inspector stays inside a narrow viewport and remains scrollable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await waitForModernShell(page);
   await page.getByTestId('trust-inspector-toggle').click();
   const geometry = await page.locator('#trustDrawer').evaluate((element) => {
@@ -88,7 +88,7 @@ test('Trust Inspector stays inside a narrow viewport and remains scrollable', as
 
 test('dark is default and the explicit light preference changes major surfaces', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await waitForModernShell(page);
   const initial = await page.evaluate(() => ({
     theme: document.documentElement.dataset.colorTheme,
@@ -114,7 +114,7 @@ test('dark is default and the explicit light preference changes major surfaces',
 });
 
 test('Validation tab exposes committed energy-drift curves and accessible legend', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'validate', '#tab-validate');
   await expect(page.locator('#energyBenchmarkCanvas')).toBeVisible();
   await expect(page.locator('#energyBenchmarkStatus')).toContainText('14 committed');

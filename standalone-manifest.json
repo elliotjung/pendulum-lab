@@ -2,29 +2,9 @@
   "schemaVersion": "pendulum-standalone-manifest/v1",
   "artifacts": [
     {
-      "path": "standalone/chaos.worker.js",
-      "bytes": 131136,
-      "sha256": "ac71c130aa965c4e1a22371d108f445a83fbae6a38892a4ca7be568a84413265"
-    },
-    {
-      "path": "standalone/expansion.worker.js",
-      "bytes": 77217,
-      "sha256": "971c9d234d72b9d4d3e4c381579f77ace3c908bc71d0fce10b363e35726d7882"
-    },
-    {
       "path": "standalone/index.html",
-      "bytes": 1470285,
-      "sha256": "3b0edd3e09d973446ad69f9f1a4a5e7cf0e08e5abc24ae59e237a675c49db6b4"
-    },
-    {
-      "path": "standalone/labSidePlots.worker.js",
-      "bytes": 15852,
-      "sha256": "6e219c86b1349da7140bb858a37ffce0bf558e8eceb706ec0b5ec4fe03a43b0d"
-    },
-    {
-      "path": "standalone/mainCanvas.worker.js",
-      "bytes": 18362,
-      "sha256": "b1c5ece011d23c5d19b17b2eb98dd759840fe7c9349d35c335c6db902ce505c1"
+      "bytes": 4147328,
+      "sha256": "d5ac1095917e1bff44b5ab6d735e6252a5317bd921cbe9001422c09c7fd0bcda"
     }
   ]
 }

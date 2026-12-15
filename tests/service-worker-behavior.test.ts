@@ -157,7 +157,8 @@ function request(path: string, mode = 'cors', method = 'GET'): RequestLike {
 function createHarness(
   fetchImplementation: (request: RequestLike) => Promise<unknown> = async () => {
     throw new Error('Unexpected fetch');
-  }
+  },
+  buildAssets: readonly string[] = []
 ): Harness {
   const listeners = new Map<string, EventListener>();
   const caches = new MemoryCacheStorage();
@@ -170,12 +171,12 @@ function createHarness(
       listeners.set(type, listener);
     },
     clients: { claim },
-    location: { origin: ORIGIN },
+    location: { origin: ORIGIN, href: `${ORIGIN}/sw.js` },
     skipWaiting
   };
 
   runInNewContext(
-    serviceWorkerSource,
+    serviceWorkerSource.replace('/* __BUILD_ASSETS__ */', buildAssets.map((asset) => JSON.stringify(asset)).join(', ')),
     {
       Response,
       Request,
@@ -227,9 +228,39 @@ describe('service worker behavior', () => {
 
     const shell = await harness.caches.open(SHELL_CACHE);
     expect(shell.addAllCalls).toEqual([
-      ['./', './index.html', './app.html', './offline.html', './manifest.webmanifest']
+      [
+        './',
+        './index.html',
+        './app.html',
+        './next.html',
+        './legacy.html',
+        './offline.html',
+        './manifest.webmanifest',
+        './manifest.ko.webmanifest',
+        './icons/pendulum-lab-192.png',
+        './icons/pendulum-lab-512.png',
+        './icons/pendulum-lab-maskable.svg'
+      ]
     ]);
     expect(harness.skipWaiting).not.toHaveBeenCalled();
+  });
+
+  test('reads an emitted build asset by its precache URL when the module request has a Vary mismatch', async () => {
+    const builtPath = './assets/entry-version.js';
+    const harness = createHarness(undefined, [builtPath]);
+    const shell = await harness.caches.open(SHELL_CACHE);
+    const target = { ...request(builtPath), headers: new Headers({ Origin: ORIGIN }) };
+    const cached = new Response('build asset', { headers: { Vary: 'Origin' } });
+    await shell.put(target.url, cached);
+    const originalMatch = shell.match.bind(shell);
+    vi.spyOn(shell, 'match').mockImplementation(async (key) =>
+      typeof key !== 'string' && key.headers?.has('origin') ? undefined : originalMatch(key)
+    );
+
+    const event = harness.dispatch('fetch', target);
+    expect(await event.response).toBe(cached);
+    await event.settle();
+    expect(harness.fetch).not.toHaveBeenCalled();
   });
 
   test('activate retains the current and previous cache generations and claims clients', async () => {

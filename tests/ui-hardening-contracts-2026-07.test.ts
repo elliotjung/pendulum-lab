@@ -7,7 +7,7 @@ const read = (path: string): string => readFileSync(resolve(root, path), 'utf8')
 
 describe('2026-07 UI hardening source contracts', () => {
   it('loads hardening after themes and the interaction layer last', () => {
-    const html = read('app.html');
+    const html = read('legacy.html');
     const instrument = html.indexOf('./css/03-instrument-workbench.css');
     const daylight = html.indexOf('./css/10-porcelain-daylight.css');
     const hardening = html.indexOf('./css/11-ui-hardening.css');
@@ -20,7 +20,7 @@ describe('2026-07 UI hardening source contracts', () => {
   });
 
   it('keeps the retired decorative stack out of HTML, source, and the filesystem', () => {
-    const html = read('app.html');
+    const html = read('legacy.html');
     const main = read('src/main.ts');
     expect(html).not.toContain('id="hudBoot"');
     for (const path of [

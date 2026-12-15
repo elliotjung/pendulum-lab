@@ -14,7 +14,7 @@ test('repeated routing stays resource- and event-loop-bounded without Chromium h
   // document lifecycle events on a first mobile visit. The contract below
   // waits for the actual shell readiness marker, which is the meaningful
   // application-ready condition for this routing test.
-  await page.goto('/?tab=lab', { waitUntil: 'commit' });
+  await page.goto('/legacy.html?tab=lab', { waitUntil: 'commit' });
   await page.waitForFunction(
     () => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell),
     undefined,

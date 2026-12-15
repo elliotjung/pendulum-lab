@@ -53,8 +53,8 @@ function validateToken(token: string): ContractResult<string> {
 }
 
 /**
- * Parse a hash, hash body, or the documented /next.html hash URL without URL normalization.
- * All identifiers are ASCII; percent escapes, external origins and legacy entrypoints are rejected.
+ * Parse a hash, hash body, or an app.html/next.html hash URL without URL normalization.
+ * All identifiers are ASCII. Percent escapes and external origins are rejected.
  * Unknown routes are errors, never implicit redirects. No browser, storage or engine API is used.
  */
 export function parseProductRoute(input: string): ContractResult<ProductRoute> {
@@ -63,8 +63,7 @@ export function parseProductRoute(input: string): ContractResult<ProductRoute> {
     return failure('payload-too-large', '$', 'The route exceeds the URL limit.', 'export-file');
   }
   let body = input;
-  if (body.startsWith('/next.html#')) body = body.slice('/next.html#'.length);
-  else if (body.startsWith('#')) body = body.slice(1);
+  body = body.replace(/^(?:\/(?:app|next)\.html)?#/, '');
   if (!/^\/[A-Za-z0-9_./?=&-]+$/.test(body)) {
     return failure('invalid-route', '$', 'The route contains an unsupported prefix, encoding or character.');
   }

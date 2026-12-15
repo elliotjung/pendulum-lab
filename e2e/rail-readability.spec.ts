@@ -9,7 +9,7 @@ test('desktop rail uses five top-level menus with click-open detail panels', asy
   // Hover open/close is a fine-pointer flow; the compact bottom-bar rail has
   // its own dedicated spec below (sheet opens above the bar, closes on pick).
   test.skip((page.viewportSize()?.width ?? 1280) <= 560, 'compact rail is covered by the mobile spec');
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await expect(page.locator('.rail-menu-button')).toHaveCount(5);
@@ -76,7 +76,7 @@ test('desktop rail uses five top-level menus with click-open detail panels', asy
 
 test('mobile rail keeps five top-level menus and opens detail panel above it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await expect(page.locator('.rail-menu-button')).toHaveCount(5);

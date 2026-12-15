@@ -15,6 +15,7 @@ import { fromCanonicalChain } from '../adapters/physics/chain';
 import type { ExperimentStateV1 } from '../contracts/experiment';
 import type { QuantityMap } from '../contracts/quantities';
 import type { JsonValue } from './safe-data';
+import { LEGACY_LINK_QUERY_KEYS } from './legacy-link-address';
 import {
   LegacyLinkError,
   linkDuration,
@@ -24,30 +25,6 @@ import {
   type LegacyLinkRequirement
 } from './legacy-link-contracts';
 
-const known = new Set<string>([
-  ...NUMERIC_CONTROL_IDS,
-  'w1',
-  'w2',
-  'sysType',
-  'system',
-  'method',
-  'tab',
-  'goal',
-  'lang',
-  'audience',
-  'preset',
-  'experiment',
-  'experimentSchema',
-  'workflowStep',
-  'trajectoryStage',
-  'angleUnit',
-  'perturbationVar',
-  'perturbationPattern',
-  'perturbationSeed',
-  'epsilon',
-  'deltaTheta',
-  'ensembleCount'
-]);
 const bounds = (id: string) =>
   id.startsWith('th')
     ? LAB_CONTROL_BOUNDS.angle
@@ -196,7 +173,7 @@ export function projectLegacyQuery(url: URL, options: LegacyLinkOptions): Legacy
     const present = keys.filter((key) => params.has(key));
     if (present.length) requirements.push({ kind, sourcePaths: present.map((key) => `$.query.${key}`), message });
   }
-  const unknown = entries.filter(([key]) => !known.has(key));
+  const unknown = entries.filter(([key]) => !LEGACY_LINK_QUERY_KEYS.has(key));
   if (unknown.length)
     requirements.push({
       kind: 'unknown-query',

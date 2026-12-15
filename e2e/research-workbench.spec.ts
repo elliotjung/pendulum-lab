@@ -6,7 +6,7 @@ test('research workbench saves experiments and prepares study exports', async ({
   await page.addInitScript(() => {
     window.localStorage.removeItem('pendulum-lab/research-workbench/v1');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchWorkbench');
 
   await page.locator('#rwExperimentName').fill('E2E research experiment');
@@ -38,7 +38,7 @@ test('research storage recovers from invalid persisted entries', async ({ page }
       })
     );
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchWorkbench');
   await expect(page.locator('#rwExperimentSummary')).toContainText('0 experiment');
 
@@ -53,7 +53,7 @@ test('study batch fills lambda/RQA/FTLE per point on the chaos worker', async ({
   await page.addInitScript(() => {
     window.localStorage.removeItem('pendulum-lab/research-workbench/v1');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchWorkbench');
 
   await page.locator('#rwStudyVariable').selectOption('theta1');
@@ -78,7 +78,7 @@ test('advanced research exports include bundle, LaTeX, notebook, and study data'
   await page.addInitScript(() => {
     window.localStorage.removeItem('pendulum-lab/research-workbench/v1');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchWorkbench');
 
   await page.locator('#rwStudyStrategy').selectOption('sobol');
@@ -115,7 +115,7 @@ test('advanced research exports include bundle, LaTeX, notebook, and study data'
 });
 
 test('periodic-orbit finder converges and the branch trace reports stability', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchOrbitCard');
 
   await page.locator('#rwFindOrbit').click();
@@ -130,7 +130,7 @@ test('periodic-orbit finder converges and the branch trace reports stability', a
 });
 
 test('figure pack export downloads a captioned HTML gallery', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   // Let the lab draw a few frames so the main canvas has content to capture.
   await page.waitForTimeout(600);
 

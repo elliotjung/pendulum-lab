@@ -296,7 +296,7 @@ async function boundLabControlCaptureSurface(page: Page, controls: Locator): Pro
 }
 
 test('rail sidebar renders correctly', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   const rail = page.locator('.rail');
   await expect(rail).toBeVisible();
@@ -305,7 +305,7 @@ test('rail sidebar renders correctly', async ({ page }) => {
 });
 
 test('lab tab control panel renders correctly', async ({ page }, testInfo) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   // Compact layouts collapse the rail button, so a conditional click can leave
   // the Lab panel hidden forever. Exercise the shell's canonical tab API on
@@ -366,7 +366,7 @@ test('research workbench card renders correctly', async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.removeItem('pendulum-lab/research-workbench/v1');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   // #researchExperimentCard is built by installResearchTab into #tab-research
   // (the panel also holds the static Research+ tools). Wait for the lazily-built

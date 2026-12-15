@@ -8,7 +8,7 @@ test('multi-variable design generates, runs with adaptive refinement, and export
     window.localStorage.removeItem('pendulum-lab/research-workbench/v1');
     window.localStorage.removeItem('pendulum-lab/design-study/v1');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchDesignCard');
 
   await page.locator('#rwDesignVars').fill('theta1,1.4,2.6\ndamping,0,0.3');

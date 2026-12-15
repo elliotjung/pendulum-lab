@@ -48,7 +48,7 @@ describe('S03 pure Learn and Lab route contract', () => {
     ['/lab/double', { kind: 'lab-system', systemId: 'system:double' }],
     ['/lab/langevin?state=pe1.YWJjZA', { kind: 'lab-system', systemId: 'system:langevin', stateToken: 'pe1.YWJjZA' }]
   ] as const)('accepts the documented route forms for %s', (path, expected) => {
-    for (const input of [path, `#${path}`, `/next.html#${path}`]) {
+    for (const input of [path, `#${path}`, `/app.html#${path}`, `/next.html#${path}`]) {
       expect(value(parseProductRoute(input))).toEqual(expected);
     }
     expect(value(serializeProductRoute(expected))).toBe(`#${path}`);
@@ -83,7 +83,7 @@ describe('S03 pure Learn and Lab route contract', () => {
     '#',
     '#/',
     '/next.html',
-    '/app.html#/lab',
+    '/legacy.html#/lab',
     'next.html#/lab',
     'https://example.test/next.html#/lab',
     '//example.test/next.html#/lab',

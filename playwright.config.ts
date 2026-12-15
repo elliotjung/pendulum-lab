@@ -37,6 +37,8 @@ export default defineConfig({
   },
   use: {
     baseURL,
+    // Keep route interception deterministic. The separate PWA suite exercises the production worker.
+    serviceWorkers: 'block',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

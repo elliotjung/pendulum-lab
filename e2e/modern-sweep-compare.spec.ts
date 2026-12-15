@@ -13,7 +13,7 @@ function canvasSum(id: string): number {
 }
 
 test('modern Sweep tab paints a chaos map and exports', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'sweep', '#tab-sweep');
 
   // Small/fast sweep for the test.
@@ -38,7 +38,7 @@ test('modern Sweep tab paints a chaos map and exports', async ({ page }) => {
 });
 
 test('modern Compare tab overlays integrators and benchmarks', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'compare', '#tab-compare');
   await expect(page.locator('#tab-compare')).not.toHaveAttribute('aria-busy', 'true');
   await page.waitForFunction(() =>

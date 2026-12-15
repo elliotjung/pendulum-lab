@@ -43,11 +43,12 @@ export function createErrorView(document: Document, kind: RouteError | 'bootstra
     button.addEventListener('click', reload);
     actions.append(button);
   }
-  for (const [href, label] of [
-    ['./next.html#/learn', '배우기로 이동'],
-    ['./next.html#/lab', '실험실로 이동'],
-    ['./app.html', '기존 앱 열기']
-  ]) {
+  const links = [
+    ['#/learn', '배우기로 이동'],
+    ['#/lab', '실험실로 이동']
+  ];
+  if (document.location.protocol !== 'file:') links.push(['./legacy.html', '기존 앱 열기']);
+  for (const [href, label] of links) {
     const link = document.createElement('a');
     link.className = 'product-action product-action-secondary';
     link.href = href!;

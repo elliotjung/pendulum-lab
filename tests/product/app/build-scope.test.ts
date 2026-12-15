@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import ts from 'typescript';
@@ -52,6 +52,10 @@ function inventory(text: string, file = 'vite.config.ts') {
   temporaryRoots.push(root);
   mkdirSync(path.join(root, 'src/physics'), { recursive: true });
   writeFileSync(path.join(root, 'src/physics/helper.ts'), 'export const helper = 1;\n');
+  if (text.includes("'./scripts/redesign/rollback-pwa'")) {
+    mkdirSync(path.join(root, 'scripts/redesign'), { recursive: true });
+    copyFileSync('scripts/redesign/rollback-pwa.ts', path.join(root, 'scripts/redesign/rollback-pwa.ts'));
+  }
   writeFileSync(path.join(root, file), text);
   const result = buildInventory(root, []);
   expect(result.errors).toEqual([]);
@@ -176,18 +180,21 @@ describe('S04 additive build entry and legacy inventory scope', () => {
     ]);
   });
 
-  it('preserves the complete actual config inventory when projecting both exact additions', () => {
+  it('detects the cutover input as a newer build boundary while retaining the historical projection', () => {
     const actual = readFileSync(path.resolve('vite.config.ts'), 'utf8').replaceAll('\r\n', '\n');
-    expect(actual.split(productInputs)).toHaveLength(2);
+    const beforeCutover = actual.replace("        legacy: 'legacy.html',\n", '');
+    expect(beforeCutover).not.toBe(actual);
+    expect(beforeCutover.split(productInputs)).toHaveLength(2);
     expect(actual.split(`${manualChunksStart}${helperRule}\n`)).toHaveLength(2);
-    const legacyText = actual
+    const projectedBeforeCutover = beforeCutover
       .replace(productInputs, legacyInputs)
       .replace(`${manualChunksStart}${helperRule}\n`, manualChunksStart);
 
-    expect(serializeInventory(inventory(actual))).toBe(serializeInventory(inventory(legacyText)));
+    expect(serializeInventory(inventory(beforeCutover))).toBe(serializeInventory(inventory(projectedBeforeCutover)));
+    expect(inventory(actual).sourceDigest).not.toBe(inventory(beforeCutover).sourceDigest);
   });
 
-  it('configures all three HTML entries and the exact helper rule in the active Vite build object', () => {
+  it('configures all four HTML entries and the exact helper rule in the active Vite build object', () => {
     const source = ts.createSourceFile(
       'vite.config.ts',
       readFileSync(path.resolve('vite.config.ts'), 'utf8'),
@@ -211,6 +218,7 @@ describe('S04 additive build entry and legacy inventory scope', () => {
     expect(entries).toEqual([
       ['app', 'app.html'],
       ['next', 'next.html'],
+      ['legacy', 'legacy.html'],
       ['reviewer', 'reviewer.html']
     ]);
 

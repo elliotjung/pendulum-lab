@@ -7,7 +7,7 @@ import type { LegacyMigrationPreview } from './legacy-migration';
 import { createLegacyQueryBaseControl } from './legacy-query-base-control';
 
 /** Opt-in import only. Never enumerates, reads or writes the user's stored sessions. */
-export function createLegacyMigrationPanel(document: Document) {
+export function createLegacyMigrationPanel(document: Document, legacySource?: string) {
   const details = element(document, 'details', 'ds-section');
   details.id = 'legacy-migration';
   const heading = element(document, 'summary', 'ds-section__heading', '기존 데이터 가져오기');
@@ -33,6 +33,10 @@ export function createLegacyMigrationPanel(document: Document) {
   source.id = label.htmlFor;
   source.rows = 6;
   source.spellcheck = false;
+  if (legacySource) {
+    source.value = legacySource;
+    details.open = true;
+  }
   source.style.width = '100%';
   source.style.boxSizing = 'border-box';
   const fileLabel = element(document, 'label', 'ds-field__label', '기존 저장 파일 선택');
@@ -60,6 +64,7 @@ export function createLegacyMigrationPanel(document: Document) {
   const notice = element(document, 'p', 'lab-muted');
   notice.setAttribute('role', 'status');
   notice.setAttribute('aria-atomic', 'true');
+  if (legacySource) notice.textContent = '기존 주소를 가져왔습니다. 미리보기에서 원본을 확인하세요.';
   const result = element(document, 'div', 'lab-import-preview');
   result.setAttribute('aria-label', '가져오기 미리보기');
   result.setAttribute('role', 'region');
@@ -400,19 +405,12 @@ export function createLegacyMigrationPanel(document: Document) {
   });
   const actions = element(document, 'div', 'lab-inline-actions');
   actions.append(inspect, backup, canonical, compatibility, adopt, cancel);
-  body.append(
-    label,
-    source,
-    fileLabel,
-    file,
-    duration.element,
-    queryBase.element,
-    actions,
-    notice,
-    error,
-    result,
-    link(document, '기존 앱에서 원본 복구하기', './app.html')
-  );
+  body.append(label, source, fileLabel, file, duration.element, queryBase.element, actions, notice, error, result);
+  if (document.location.protocol !== 'file:') {
+    const { search, hash } = document.location;
+    const href = legacySource ? `./legacy.html${search}${hash}` : './legacy.html';
+    body.append(link(document, '기존 앱에서 원본 복구하기', href));
+  }
   return {
     element: details,
     dispose() {

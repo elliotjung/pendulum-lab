@@ -46,7 +46,7 @@ export function createLibrary(document: Document): HTMLElement {
     )
   );
   const intro = element(document, 'div', 'lab-inline-actions');
-  intro.append(link(document, '기존 앱에서 실험하기', './app.html'), link(document, '배우기 알아보기', '#/learn'));
+  intro.append(link(document, '배우기 알아보기', '#/learn'));
   view.append(intro);
   const filters = element(document, 'section', 'lab-filters');
   filters.setAttribute('aria-label', '시스템 찾기');

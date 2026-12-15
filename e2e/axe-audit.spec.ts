@@ -28,28 +28,28 @@ async function auditCurrentSurface(page: import('@playwright/test').Page): Promi
 }
 
 test('axe: default lab surface has no moderate-or-higher violations', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await page.waitForTimeout(1200); // parity layer + idle tab mounts settle
   expect(await auditCurrentSurface(page)).toEqual([]);
 });
 
 test('axe: validation tab has no moderate-or-higher violations', async ({ page }) => {
-  await page.goto('/?tab=validate');
+  await page.goto('/legacy.html?tab=validate');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await page.waitForTimeout(1200);
   expect(await auditCurrentSurface(page)).toEqual([]);
 });
 
 test('axe: research workspace has no moderate-or-higher violations', async ({ page }) => {
-  await page.goto('/?audience=research&tab=research');
+  await page.goto('/legacy.html?audience=research&tab=research');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await page.waitForTimeout(1200);
   expect(await auditCurrentSurface(page)).toEqual([]);
 });
 
 test('axe: open trust drawer has no moderate-or-higher violations', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await page.waitForTimeout(1200);
   await page.locator('#trustDrawerToggle').click();

@@ -61,25 +61,11 @@ async function waitForModernLab(page: Page): Promise<void> {
 }
 
 async function waitForServiceWorkerControl(page: Page): Promise<string> {
-  return page.evaluate(async () => {
-    const registration = await navigator.serviceWorker.ready;
-    if (!navigator.serviceWorker.controller) {
-      await new Promise<void>((resolve, reject) => {
-        const timeout = window.setTimeout(() => reject(new Error('service worker did not claim the page')), 10_000);
-        navigator.serviceWorker.addEventListener(
-          'controllerchange',
-          () => {
-            window.clearTimeout(timeout);
-            resolve();
-          },
-          { once: true }
-        );
-      });
-    }
-    const worker = navigator.serviceWorker.controller ?? registration.active;
-    if (!worker) throw new Error('service worker registration has no controlling worker');
-    return worker.scriptURL;
-  });
+  const scriptUrl = () => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL ?? '');
+  await expect
+    .poll(scriptUrl, { timeout: 60_000, message: 'production worker should install and claim the page' })
+    .toMatch(/\/sw\.js(?:\?|$)/u);
+  return scriptUrl();
 }
 
 async function waitForDocumentAssetsInPwaCache(page: Page): Promise<void> {
@@ -101,6 +87,37 @@ async function waitForDocumentAssetsInPwaCache(page: Page): Promise<void> {
       { timeout: 15_000, message: 'production scripts and styles should be present in the PWA caches' }
     )
     .toEqual([]);
+}
+
+async function installWaitingWorker(page: Page, revision: string) {
+  return page.evaluate(async (revision) => {
+    const scope = new URL('./', location.href).pathname;
+    const updateUrl = new URL('./sw.js', location.href);
+    updateUrl.searchParams.set('playwright-update', revision);
+    const registration = await navigator.serviceWorker.register(updateUrl, { scope });
+    const candidate = registration.waiting ?? registration.installing;
+    if (!candidate) throw new Error('the production registration did not begin an update');
+    if (candidate.state !== 'installed') {
+      await new Promise<void>((resolve, reject) => {
+        const timeout = window.setTimeout(() => reject(new Error('updated worker did not reach installed')), 15_000);
+        const onStateChange = (): void => {
+          if (candidate.state === 'installed') {
+            window.clearTimeout(timeout);
+            candidate.removeEventListener('statechange', onStateChange);
+            resolve();
+          } else if (candidate.state === 'redundant' || candidate.state === 'activated') {
+            window.clearTimeout(timeout);
+            candidate.removeEventListener('statechange', onStateChange);
+            reject(new Error(`updated worker reached ${candidate.state} without waiting`));
+          }
+        };
+        candidate.addEventListener('statechange', onStateChange);
+      });
+    }
+    const waitingWorker = registration.waiting;
+    if (!waitingWorker) throw new Error('updated production worker is not waiting');
+    return { scriptURL: waitingWorker.scriptURL, state: waitingWorker.state };
+  }, revision);
 }
 
 async function readLocalPersistence(page: Page): Promise<PersistenceView> {
@@ -173,24 +190,83 @@ async function readDurablePersistence(
   );
 }
 
-test('built worker defers a live update, durably saves research, and restores the exact paused runtime', async ({
+test.describe('production Learn and Laboratory PWA', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test('registers from a cold visit and serves the default, deep link and next alias offline', async ({
+    context,
+    page
+  }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const view = page.locator('#product-main');
+    await expect(view).toHaveAttribute('data-product-state', 'ready');
+    await expect(view.getByRole('heading', { name: '움직임을 이해하는 배우기' })).toBeVisible();
+    await expect(page.locator('.rail,.audience-chooser-open')).toHaveCount(0);
+    expect(await waitForServiceWorkerControl(page)).toMatch(/\/sw\.js$/u);
+    const uncachedShells = await page.evaluate(async () => {
+      const urls = ['./app.html', './next.html', './legacy.html'];
+      const cached = await Promise.all(urls.map((url) => caches.match(url)));
+      return urls.filter((_url, index) => !cached[index]);
+    });
+    expect(uncachedShells).toEqual([]);
+
+    await page.goto('/app.html?lang=en#/lab', { waitUntil: 'domcontentloaded' });
+    await expect(view).toHaveAttribute('data-product-state', 'ready');
+    await expect(view.getByRole('heading', { name: 'Point-mass double pendulum' })).toBeVisible();
+    await expect(page.locator('#pwaManifest')).toHaveAttribute('href', './manifest.webmanifest');
+    await waitForDocumentAssetsInPwaCache(page);
+
+    await context.setOffline(true);
+    const alias = await page.goto('/next.html?lang=ko#/learn/course-1/1.1', { waitUntil: 'domcontentloaded' });
+    expect(alias?.fromServiceWorker()).toBe(true);
+    await expect(view).toHaveAttribute('data-product-state', 'ready');
+    await expect(view.locator('.learn-unit')).toHaveAttribute('data-content-state', 'ready');
+    await expect(page.locator('#pwaManifest')).toHaveAttribute('href', './manifest.ko.webmanifest');
+
+    const lab = await page.goto('/app.html?lang=ko#/lab/double', { waitUntil: 'domcontentloaded' });
+    expect(lab?.fromServiceWorker()).toBe(true);
+    await expect(view).toHaveAttribute('data-product-state', 'ready');
+    await expect(view.locator('.lab-workspace')).toBeVisible();
+    await expect(view.getByRole('button', { name: '실행', exact: true })).toBeVisible();
+
+    const home = await page.goto('/?source=pwa&lang=ko', { waitUntil: 'domcontentloaded' });
+    expect(home?.fromServiceWorker()).toBe(true);
+    await expect(view.getByRole('heading', { name: '움직임을 이해하는 배우기' })).toBeVisible();
+  });
+
+  test('announces an installed update while leaving the current product document in place', async ({ page }) => {
+    await page.goto('/app.html?lang=en#/lab', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#product-main')).toHaveAttribute('data-product-state', 'ready');
+    const controllerBefore = await waitForServiceWorkerControl(page);
+    await page.evaluate(() => (document.documentElement.dataset.pwaLifecycleDocument = 'product-live'));
+
+    const waiting = await installWaitingWorker(page, 's29-product-preserve-document');
+    expect(waiting.state).toBe('installed');
+    await expect(page.getByRole('status').filter({ hasText: 'An update is ready.' })).toBeVisible();
+    expect(await page.evaluate(() => navigator.serviceWorker.controller?.scriptURL)).toBe(controllerBefore);
+    await expect(page.locator('html')).toHaveAttribute('data-pwa-lifecycle-document', 'product-live');
+    await expect(page.locator('#product-main')).toHaveAttribute('data-product-state', 'ready');
+  });
+});
+
+test('legacy worker defers a live update, durably saves research, and restores the exact paused runtime', async ({
   context,
   page
 }) => {
-  await page.goto('/app.html?audience=student', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?audience=student', { waitUntil: 'domcontentloaded' });
   await waitForModernLab(page);
   expect(await waitForServiceWorkerControl(page)).toMatch(/\/sw\.js(?:\?|$)/u);
 
   // Perform a regular controlled navigation so the exact production JS/CSS
   // graph is stored by the real worker. A browser reload deliberately carries
   // `cache: reload`, which this worker correctly treats as an explicit bypass.
-  await page.goto('/app.html?audience=student&pwa-warm=1', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?audience=student&pwa-warm=1', { waitUntil: 'domcontentloaded' });
   await waitForModernLab(page);
   await waitForServiceWorkerControl(page);
   await waitForDocumentAssetsInPwaCache(page);
 
   await context.setOffline(true);
-  await page.goto('/?audience=student&tab=lab&pwa-offline=1', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?audience=student&tab=lab&pwa-offline=1', { waitUntil: 'domcontentloaded' });
   await waitForModernLab(page);
   await expect(page.getByRole('heading', { name: /Pendulum Lab/i })).toBeVisible();
   expect(new URL(page.url()).searchParams.get('pwa-offline')).toBe('1');
@@ -200,7 +276,7 @@ test('built worker defers a live update, durably saves research, and restores th
   // Mount research online so its lazy production chunk is available before
   // seeding durable work; the preceding offline leg intentionally exercises
   // only the already-cached student shell.
-  await page.goto('/app.html?audience=research&tab=lab&pwa-research=1', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?audience=research&tab=lab&pwa-research=1', { waitUntil: 'domcontentloaded' });
   await waitForModernLab(page);
   await waitForServiceWorkerControl(page);
   await openModernTab(page, 'research', '#researchWorkbench');
@@ -259,34 +335,7 @@ test('built worker defers a live update, durably saves research, and restores th
   };
   page.on('domcontentloaded', countDocumentLoad);
 
-  const waiting = await page.evaluate(async () => {
-    const scope = new URL('./', location.href).pathname;
-    const updateUrl = new URL('./sw.js', location.href);
-    updateUrl.searchParams.set('playwright-update', 'a056-live-durability');
-    const registration = await navigator.serviceWorker.register(updateUrl, { scope });
-    const candidate = registration.waiting ?? registration.installing;
-    if (!candidate) throw new Error('the production registration did not begin an update');
-    if (candidate.state !== 'installed') {
-      await new Promise<void>((resolve, reject) => {
-        const timeout = window.setTimeout(() => reject(new Error('updated worker did not reach installed')), 15_000);
-        const onStateChange = (): void => {
-          if (candidate.state === 'installed') {
-            window.clearTimeout(timeout);
-            candidate.removeEventListener('statechange', onStateChange);
-            resolve();
-          } else if (candidate.state === 'redundant' || candidate.state === 'activated') {
-            window.clearTimeout(timeout);
-            candidate.removeEventListener('statechange', onStateChange);
-            reject(new Error(`updated worker reached ${candidate.state} without waiting`));
-          }
-        };
-        candidate.addEventListener('statechange', onStateChange);
-      });
-    }
-    const waitingWorker = registration.waiting;
-    if (!waitingWorker) throw new Error('updated production worker is not waiting');
-    return { scriptURL: waitingWorker.scriptURL, state: waitingWorker.state };
-  });
+  const waiting = await installWaitingWorker(page, 'a056-live-durability');
   expect(waiting).toMatchObject({ state: 'installed' });
   expect(waiting.scriptURL).toContain('playwright-update=');
 

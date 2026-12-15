@@ -1,70 +1,105 @@
-// Verify the generated standalone/index.html opens from the file system
-// (double-click scenario): the modern shell boots and no page errors fire.
-//   node scripts/verify-standalone.mjs
-import { chromium } from '@playwright/test';
-import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+import { copyFile, mkdtemp, readFile, rm, rmdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
+import { chromium, expect } from '@playwright/test';
 
-const target = pathToFileURL(resolve('standalone/index.html')).href;
-const browser = await chromium.launch();
-const page = await browser.newPage();
-const pageErrors = [];
-page.on('pageerror', (error) => pageErrors.push(error.message));
-
-await page.goto(target);
-await page.waitForFunction(() => Boolean(window.__modernShell), undefined, { timeout: 20_000 });
-await page.waitForTimeout(1500);
-
-// The portable file deliberately falls back to the main thread when Chromium
-// refuses module workers from a file:// origin. Capture the real toast calls
-// (and the text rendered into #toast) before running the public worker smoke
-// command so this user-facing double-click contract cannot silently regress.
-const fallback = await page.evaluate(async () => {
-  const runtime = window.PendulumLab;
-  if (!runtime?.commands?.run) {
-    return { rendered: [], event: null, error: 'runtime command API unavailable' };
-  }
-  const rendered = [];
-  let event = null;
-  const onFallback = (rawEvent) => {
-    event = rawEvent.detail;
-  };
-  window.addEventListener('pendulum-lab:worker-fallback', onFallback, { once: true });
+async function verifyProduct(page) {
+  const directory = await mkdtemp(join(tmpdir(), 'pendulum-portable-'));
+  const path = join(directory, 'pendulum-lab.html');
+  const target = pathToFileURL(path);
   try {
-    await runtime.commands.run('index.workerSmoke');
-    rendered.push(document.getElementById('toast')?.textContent ?? '');
-    return { rendered, event, error: null };
-  } catch (error) {
-    return { rendered, event, error: error instanceof Error ? error.message : String(error) };
+    await copyFile('standalone/index.html', path);
+    const workers = [];
+    page.on('worker', (worker) => workers.push(worker.url()));
+    await page.goto(target.href);
+    await expect(page.locator('#product-main')).toHaveAttribute('data-product-state', 'ready', { timeout: 20_000 });
+    await expect(page.getByRole('link', { name: '배우기', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: '실험실', exact: true })).toBeVisible();
+    await expect(page.locator('link[rel=manifest]')).toHaveCount(0);
+
+    target.hash = '#/learn/course-6/6.1';
+    await page.goto(target.href);
+    await expect(page.locator('.focus-mount')).toHaveAttribute('data-focus-load', 'ready');
+    await page.getByRole('button', { name: '실험 실행', exact: true }).click();
+    await expect(page.locator('.focus-experiment')).toHaveAttribute('data-focus-status', 'completed');
+    await expect(page.locator('[data-focus-results]')).not.toBeEmpty();
+    assert.ok(
+      workers.some((url) => url.startsWith('blob:')),
+      'Learn calculation did not start an embedded worker'
+    );
+    await page.getByRole('button', { name: '실험실에서 계속', exact: true }).click();
+    await expect(page.locator('.lab-workspace')).toHaveAttribute('data-lab-status', 'ready');
+    assert.ok(page.url().startsWith(`${target.href.split('#')[0]}#/lab/`), 'Learn/Lab transfer left the portable file');
+    await page.reload();
+    await expect(page.locator('.lab-workspace')).toHaveAttribute('data-lab-status', 'ready');
+    await page.getByRole('tab', { name: '내보내기', exact: true }).click();
+    const pendingDownload = page.waitForEvent('download');
+    await page.getByRole('button', { name: '상태 JSON 다운로드', exact: true }).click();
+    const download = await pendingDownload;
+    const experiment = JSON.parse(await readFile(await download.path(), 'utf8'));
+    assert.equal(experiment.schema, 'pendulum-experiment/v1');
+    assert.equal(experiment.provenance.source.id, 'learn:course-6:6.1:v1');
+  } finally {
+    await page.close();
+    await rm(path, { force: true });
+    await rmdir(directory);
   }
-});
+}
 
-const canvasDrawn = await page.evaluate(() => {
-  const canvas = document.querySelector('canvas');
-  return Boolean(canvas && canvas.width > 0);
-});
+async function verifyRollback(page) {
+  const path = resolve('tmp/standalone-rollback/index.html');
+  const html = await readFile(path);
+  assert.ok(html.length <= 1_484_800, 'Standalone rollback exceeds its raw byte limit');
+  assert.ok(gzipSync(html).length <= 445_440, 'Standalone rollback exceeds its gzip byte limit');
+  assert.ok(brotliCompressSync(html).length <= 368_640, 'Standalone rollback exceeds its Brotli byte limit');
+  await page.goto(pathToFileURL(path).href);
+  await page.waitForFunction(() => Boolean(window.__modernShell), undefined, { timeout: 20_000 });
+  // The original app's file:// worker fallback is part of the rollback contract.
+  const fallback = await page.evaluate(async () => {
+    const runtime = window.PendulumLab;
+    if (!runtime?.commands?.run) throw new Error('runtime command API unavailable');
+    let event = null;
+    window.addEventListener('pendulum-lab:worker-fallback', (rawEvent) => (event = rawEvent.detail), { once: true });
+    await runtime.commands.run('index.workerSmoke');
+    return { rendered: document.getElementById('toast')?.textContent ?? '', event };
+  });
+  assert.equal(fallback.event?.protocol, 'file:');
+  assert.equal(fallback.event?.mainThread, true);
+  assert.match(fallback.rendered, /Web Worker unavailable over file:\/\/; using main thread\./);
+  await page.waitForFunction(() => document.querySelector('canvas')?.width > 0);
+}
 
-await browser.close();
+const args = process.argv.slice(2);
+const rollback = args.length === 1 && args[0] === '--rollback';
+if (!rollback && args.length > 0) throw new Error('Usage: verify-standalone.mjs [--rollback]');
 
-if (pageErrors.length > 0) {
-  console.error(`standalone FAILED: ${pageErrors.length} page error(s):\n${pageErrors.join('\n')}`);
-  process.exit(1);
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage();
+  const pageErrors = [];
+  const networkRequests = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  if (!rollback) {
+    page.on('console', (message) => {
+      if (message.type() === 'error') pageErrors.push(message.text());
+    });
+  }
+  await page.route(/^https?:/, async (route) => {
+    networkRequests.push(route.request().url());
+    await route.abort();
+  });
+  if (rollback) await verifyRollback(page);
+  else await verifyProduct(page);
+  assert.deepEqual(pageErrors, []);
+  assert.deepEqual(networkRequests, []);
+  console.log(
+    rollback
+      ? 'Standalone rollback boots, draws and displays the original file:// worker fallback.'
+      : 'Isolated standalone HTML opens Learn/Lab, runs a real worker and exports the reloaded experiment offline.'
+  );
+} finally {
+  await browser.close();
 }
-if (!canvasDrawn) {
-  console.error('standalone FAILED: no drawn canvas');
-  process.exit(1);
-}
-if (fallback.error) {
-  console.error(`standalone FAILED: worker fallback probe failed: ${fallback.error}`);
-  process.exit(1);
-}
-const fallbackText = 'Web Worker unavailable over file://; using main thread.';
-if (fallback.event?.protocol !== 'file:' || fallback.event?.mainThread !== true) {
-  console.error(`standalone FAILED: no file:// worker-fallback event: ${JSON.stringify(fallback.event)}`);
-  process.exit(1);
-}
-if (!fallback.rendered.some((message) => message.includes(fallbackText))) {
-  console.error(`standalone FAILED: file:// fallback toast was not rendered: ${JSON.stringify(fallback.rendered)}`);
-  process.exit(1);
-}
-console.log(`standalone OK: ${target} boots, draws, and renders the file:// worker-fallback toast with no page errors`);

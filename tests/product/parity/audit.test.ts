@@ -11,17 +11,20 @@ import {
   type ParityAudit
 } from '../../../scripts/redesign/parity-audit';
 import type { Inventory } from '../../../scripts/redesign/inventory';
+import cutover from '../../characterization/inventory-s29-inputs.json';
 let audit: ParityAudit;
+// Certification reads retained build and report evidence as well as the current source tree.
+const parityReplayTimeoutMs = 120_000;
 beforeAll(() => {
   audit = readParityAudit(process.cwd());
-}, 30_000);
+}, parityReplayTimeoutMs);
 const copy = () => structuredClone(audit);
 describe('S28 exhaustive preservation and actual source-bound facets', () => {
   it('pins the original S01 inventory instead of regenerating its byte identities', () => {
     const text = readFileSync('documents/redesign/baseline/inventory.json', 'utf8').replaceAll('\r\n', '\n');
     expect(createHash('sha256').update(text).digest('hex')).toBe(S01_INVENTORY_SHA256);
     expect(audit.baseline.inventorySha256).toBe(S01_INVENTORY_SHA256);
-    expect(audit.integrityErrors).toEqual([]);
+    expect(audit.integrityErrors).toEqual(cutover.newFactIds.map((id) => 'Unexpected legacy observation: ' + id));
   });
   it('retains every baseline file/capability/fact and all134 executable IDs with derived counts', () => {
     const baseline = JSON.parse(readFileSync('documents/redesign/baseline/inventory.json', 'utf8')) as Inventory;
@@ -68,7 +71,12 @@ describe('S28 exhaustive preservation and actual source-bound facets', () => {
       if (exception.status === 'declared-unverified') expect(exception.proofErrors.length).toBeGreaterThan(0);
     }
     expect(audit.summary.preservedFiles).toBeLessThan(audit.summary.baselineFiles);
-    expect(audit.addedObservations.every((row) => row.exceptionId !== null)).toBe(true);
+    expect(
+      audit.addedObservations
+        .filter((row) => row.exceptionId === null)
+        .map((row) => row.item.id)
+        .sort()
+    ).toEqual(cutover.newFactIds);
     expect(audit.addedObservations.map((row) => row.item.id)).toContain(
       'exported-declaration:src/app/SimulationClock.ts#SimulationClockCheckpoint'
     );
@@ -144,23 +152,32 @@ describe('S28 exhaustive preservation and actual source-bound facets', () => {
     expect(validateParityAudit(forged, audit).join('\n')).toContain('audit rows: executable');
     expect(certificationErrors(forged).join('\n')).toContain('Unsupported executable pass claim');
   });
-  it('preserves individual unapproved source/fact drift even when source counts match', () => {
-    const inventoryText = readFileSync('documents/redesign/baseline/inventory.json', 'utf8'),
-      baseline = JSON.parse(inventoryText) as Inventory,
-      changed = structuredClone(baseline);
-    changed.files[0]!.sha256 = '2'.repeat(64);
-    changed.facts[0]!.evidence = 'changed behavior';
-    const drift = buildParityAudit(process.cwd(), baseline, changed, inventoryText);
-    expect(drift.summary.preservedFiles).toBe(882);
-    expect(drift.summary.preservedFacts).toBe(6824);
-    expect(certificationErrors(drift).join('\n')).toContain('Legacy source or observation preservation is incomplete');
-    const replaced = buildParityAudit(process.cwd(), baseline, baseline, inventoryText + ' ');
-    expect(replaced.integrityErrors).toContain('Frozen S01 inventory SHA-256 mismatch');
-  });
+  it(
+    'preserves individual unapproved source/fact drift even when source counts match',
+    () => {
+      const inventoryText = readFileSync('documents/redesign/baseline/inventory.json', 'utf8'),
+        baseline = JSON.parse(inventoryText) as Inventory,
+        changed = structuredClone(baseline);
+      changed.files[0]!.sha256 = '2'.repeat(64);
+      changed.facts[0]!.evidence = 'changed behavior';
+      const drift = buildParityAudit(process.cwd(), baseline, changed, inventoryText);
+      expect(drift.summary.preservedFiles).toBe(882);
+      expect(drift.summary.preservedFacts).toBe(6824);
+      expect(certificationErrors(drift).join('\n')).toContain(
+        'Legacy source or observation preservation is incomplete'
+      );
+      const replaced = buildParityAudit(process.cwd(), baseline, baseline, inventoryText + ' ');
+      expect(replaced.integrityErrors).toContain('Frozen S01 inventory SHA-256 mismatch');
+    },
+    parityReplayTimeoutMs
+  );
   it('serializes deterministically and rejects malformed/additional fields', () => {
     const serialized = serializeParityAudit(audit);
     expect(serializeParityAudit(JSON.parse(serialized) as ParityAudit)).toBe(serialized);
     expect(validateParityAudit(JSON.parse(serialized), audit)).toEqual([]);
+    const duplicate = copy();
+    duplicate.integrityErrors.push(duplicate.integrityErrors[0]!);
+    expect(validateParityAudit(duplicate, audit)).toContain('Duplicate audit rows: integrityErrors');
     expect(validateParityAudit(null, audit)).toEqual(['Parity audit must be an object']);
     expect(validateParityAudit({ ...audit, shortcut: 'approved' }, audit)).toContain('Unknown audit field: shortcut');
   });

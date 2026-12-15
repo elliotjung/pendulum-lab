@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { openModernTab } from './shell';
 
 async function openWorkbench(page: import('@playwright/test').Page): Promise<void> {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchWorkbench');
 }
 

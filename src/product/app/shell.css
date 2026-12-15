@@ -94,11 +94,6 @@ body {
   text-decoration: none;
 }
 
-.product-preview-label {
-  color: var(--ds-color-text-muted);
-  font-size: var(--ds-text-xs);
-}
-
 .product-navigation {
   display: flex;
   gap: var(--ds-space-1);
@@ -118,17 +113,8 @@ body {
   box-shadow: inset 0 -3px var(--ds-color-selection-indicator);
 }
 
-.product-space-link:hover,
-.product-legacy-link:hover {
+.product-space-link:hover {
   background: var(--ds-color-surface-subtle);
-}
-
-.product-legacy-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--ds-target-min);
-  font-size: var(--ds-text-sm);
-  white-space: nowrap;
 }
 
 .product-main {

@@ -9,7 +9,7 @@ test('app opens with no console errors and the workbench renders without horizon
   });
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await page.waitForTimeout(1200);
 

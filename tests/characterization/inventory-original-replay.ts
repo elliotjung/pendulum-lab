@@ -1,4 +1,4 @@
-/** Replay immutable S01 inputs without hiding the explicitly declared current S28 drifts. */
+/** Replay immutable S01 inputs while checking the explicit S28 and S29 source changes. */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -6,6 +6,10 @@ import { copyFileSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFil
 import os from 'node:os';
 import path from 'node:path';
 import { buildInventory, inventoryFiles, type Inventory } from '../../scripts/redesign/inventory';
+import cutover from './inventory-s29-inputs.json';
+
+// The cutover replay reads and verifies both the current and immutable input trees.
+export const INVENTORY_REPLAY_TIMEOUT_MS = 120_000;
 
 const originalInputs = [
   {
@@ -28,6 +32,29 @@ const originalInputs = [
   }
 ] as const;
 const sha256 = (bytes: string | Buffer) => createHash('sha256').update(bytes).digest('hex');
+
+function readPreCutoverInputs(root: string, names: readonly string[]): ReadonlyMap<string, Buffer> {
+  assert.match(cutover.beforeCutover, /^[0-9a-f]{40}$/);
+  const objects = execFileSync('git', ['cat-file', '--batch'], {
+    cwd: root,
+    input: names.map((name) => `${cutover.beforeCutover}:${name}\n`).join('')
+  });
+  let offset = 0;
+  const inputs = new Map<string, Buffer>();
+  for (const name of names) {
+    const headerEnd = objects.indexOf(10, offset);
+    assert.ok(headerEnd > offset, `Missing Git blob header: ${name}`);
+    const header = objects.toString('ascii', offset, headerEnd);
+    const match = /^[0-9a-f]{40} blob (\d+)$/.exec(header);
+    assert.ok(match, `Missing immutable pre-cutover blob: ${name}`);
+    const bodyEnd = headerEnd + 1 + Number(match[1]);
+    assert.equal(objects[bodyEnd], 10, `Invalid Git blob framing: ${name}`);
+    inputs.set(name, objects.subarray(headerEnd + 1, bodyEnd));
+    offset = bodyEnd + 1;
+  }
+  assert.equal(offset, objects.length);
+  return inputs;
+}
 
 /** The caller owns this newly created empty fixture and its existing containment-checked cleanup. */
 export function replayOriginalInventoryInputs(
@@ -59,28 +86,43 @@ export function replayOriginalInventoryInputs(
     exceptions.exceptions.map((entry) => entry.path).sort(),
     originalInputs.map((entry) => entry.path).sort()
   );
-  const changed = new Set(originalInputs.map((entry) => entry.path));
+  assert.equal(cutover.schema, 'pendulum-inventory-cutover/v1');
+  const baselineByPath = new Map(baseline.files.map((file) => [file.ownerFile, file]));
+  const exception28ByPath = new Map<string, string>(originalInputs.map((entry) => [entry.path, entry.currentSha256]));
+  const changes29 = Object.entries(cutover.changedInputSha256);
+  const changed29Paths = changes29.map(([name]) => name);
+  const changed = new Set([...exception28ByPath.keys(), ...changed29Paths]);
+  const cutoverChanges = current.files.flatMap((file) => {
+    const frozen = baselineByPath.get(file.ownerFile)!;
+    const previous = exception28ByPath.get(file.ownerFile) ?? frozen.sha256;
+    return file.sha256 === previous ? [] : [[file.ownerFile, file.sha256]];
+  });
+  assert.deepEqual(cutoverChanges, changes29, 'Current baseline input changes differ from the S29 cutover ledger');
   for (const file of current.files) {
-    const frozen = baseline.files.find((entry) => entry.ownerFile === file.ownerFile)!;
-    if (!changed.has(file.ownerFile as (typeof originalInputs)[number]['path'])) {
-      assert.equal(file.sha256, frozen.sha256, `Unexpected current S01 input drift: ${file.ownerFile}`);
-      assert.equal(file.bytes, frozen.bytes, `Unexpected current S01 input byte-count drift: ${file.ownerFile}`);
-    }
+    if (changed.has(file.ownerFile)) continue;
+    assert.equal(file.bytes, baselineByPath.get(file.ownerFile)!.bytes, `Changed input byte count: ${file.ownerFile}`);
   }
-  // The scanner resolves these real assets/configs without listing them as scanned inputs.
-  // Copy exact current targets, then prove the scanner still sees only the frozen883 paths.
+  // New build-only imports remain visible in the current inventory. The immutable replay
+  // only needs the resolved non-inventory files that existed in the frozen input graph.
   const scanned = new Set(names);
-  const resolutionTargets = (inventory: Inventory) =>
-    [
-      ...new Set(inventory.imports.flatMap((edge) => (edge.target && !scanned.has(edge.target) ? [edge.target] : [])))
-    ].sort();
-  const support = resolutionTargets(current);
-  assert.deepEqual(support, resolutionTargets(baseline));
+  assert.deepEqual(
+    current.imports.filter((edge) => !changed.has(edge.ownerFile)),
+    baseline.imports.filter((edge) => !changed.has(edge.ownerFile)),
+    'Resolved import graph changed outside the declared cutover inputs'
+  );
+  const support = [
+    ...new Set(baseline.imports.flatMap((edge) => (edge.target && !scanned.has(edge.target) ? [edge.target] : [])))
+  ];
+  const originals = readPreCutoverInputs(root, changed29Paths);
+  const relocatedApp = readFileSync(path.join(root, 'legacy.html'), 'utf8').replaceAll('\r\n', '\n');
+  assert.equal(relocatedApp, originals.get('app.html')?.toString('utf8'), 'The rollback shell diverged from S28');
   for (const name of [...names, ...support]) {
     const destination = path.resolve(target, name);
     assert.ok(destination.startsWith(`${target}${path.sep}`));
     mkdirSync(path.dirname(destination), { recursive: true });
-    copyFileSync(path.join(root, name), destination);
+    const original = originals.get(name);
+    if (original) writeFileSync(destination, original);
+    else copyFileSync(path.join(root, name), destination);
   }
   for (const input of originalInputs) {
     const ledger = exceptions.exceptions.find((entry) => entry.path === input.path)!;
@@ -88,7 +130,8 @@ export function replayOriginalInventoryInputs(
     assert.equal(ledger.baselineSha256, input.originalSha256);
     assert.equal(ledger.currentSha256, input.currentSha256);
     assert.equal(baseline.files.find((entry) => entry.ownerFile === input.path)!.sha256, input.originalSha256);
-    const actual = readFileSync(path.join(root, input.path), 'utf8').replaceAll('\r\n', '\n');
+    const preCutover = originals.get(input.path) ?? readFileSync(path.join(root, input.path));
+    const actual = preCutover.toString('utf8').replaceAll('\r\n', '\n');
     assert.equal(sha256(actual), input.currentSha256, `Current declared exception changed: ${input.path}`);
     const original = execFileSync('git', ['cat-file', 'blob', input.blob], { cwd: root });
     assert.equal(sha256(original), input.originalSha256);

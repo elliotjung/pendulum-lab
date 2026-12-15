@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { openModernTab } from './shell';
 
 test('student startup defers research and mounts one analysis controller on demand', async ({ page }) => {
-  await page.goto('/?audience=student');
+  await page.goto('/legacy.html?audience=student');
   await expect(page.locator('body')).toHaveAttribute('data-audience-mode', 'student');
   await expect(page.locator('#researchWorkbench')).toHaveCount(0);
 
@@ -28,7 +28,7 @@ test('student startup defers research and mounts one analysis controller on dema
 });
 
 test('programmatic research navigation loads the research workspace then completes navigation', async ({ page }) => {
-  await page.goto('/?audience=research');
+  await page.goto('/legacy.html?audience=research');
   await openModernTab(page, 'research', '#researchWorkbench');
   await expect(page.locator('#tab-research')).toHaveClass(/active/);
 });

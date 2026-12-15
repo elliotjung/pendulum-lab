@@ -88,8 +88,7 @@ export function createFieldWorkspace(document: Document, system: SystemDefinitio
       'p',
       'lab-muted',
       '주 실행의 시간·공간·상태·에너지는 정규화 값입니다. 독립 진단 패널은 각 표시 단위를 따릅니다. 화면을 떠나면 계산을 종료합니다. 저장한 초기 설정은 유지합니다.'
-    ),
-    link(document, '기존 앱 열기', './app.html')
+    )
   );
   if (warning) view.append(element(document, 'p', 'lab-preview-note', warning));
   if (experiment)

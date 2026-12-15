@@ -10,6 +10,26 @@ function productChunk(name: 'application' | 'learn' | 'lab'): (url: URL) => bool
     url.pathname === `/src/product/app/${source}.ts` || new RegExp(`/assets/${name}-[^/]+\\.js$`).test(url.pathname);
 }
 
+async function applicationEntry(page: Page, documentPath: string): Promise<string> {
+  const response = await page.request.get(documentPath);
+  expect(response.ok()).toBe(true);
+  const scripts = await page.evaluate(
+    ({ html, responseUrl }) => {
+      const shell = new DOMParser().parseFromString(html, 'text/html');
+      const modules = shell.querySelectorAll('script[type="module"][src]');
+      return Array.from(modules, (script) => new URL(script.getAttribute('src')!, responseUrl).pathname);
+    },
+    { html: await response.text(), responseUrl: response.url() }
+  );
+  const entryName =
+    documentPath === '/legacy.html'
+      ? /\/src\/main\.ts$|\/assets\/legacy-[\w-]{8}\.js$/
+      : /\/src\/product\/app\/entry\.ts$|\/assets\/(?:app|next|entry)-[\w-]{8}\.js$/;
+  const paths = scripts.filter((script) => entryName.test(script));
+  expect(paths).toHaveLength(1);
+  return paths[0]!;
+}
+
 async function ready(page: Page, space: 'learn' | 'lab'): Promise<void> {
   await expect(page.locator('#product-main')).toHaveAttribute('data-product-state', 'ready');
   await expect(page.getByRole('main')).toHaveCount(1);
@@ -160,14 +180,16 @@ async function expectPublishedRoute(page: Page, hash: string): Promise<void> {
 
 test.describe('S04 parallel application shell', () => {
   test('retains a deep URL and recovery guidance when the entry script cannot load', async ({ page }) => {
-    const entry = (url: URL) =>
-      url.pathname === '/src/product/app/entry.ts' || /\/assets\/next-[^/]+\.js$/.test(url.pathname);
+    const entryPath = await applicationEntry(page, '/next.html');
+    const entry = (url: URL) => url.pathname === entryPath;
     await page.route(entry, (route) => route.abort('failed'));
     const hash = '#/lab/double';
     await page.goto(`/next.html${hash}`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#product-root')).toHaveAttribute('data-bootstrap-state', 'loading');
     await expect(page.getByRole('status')).toContainText('브라우저에서 새로고침');
-    await expect(page.getByRole('link', { name: '기존 앱 열기' })).toBeVisible();
+    const rollback = page.getByRole('link', { name: '기존 앱으로 복구', exact: true });
+    await expect(rollback).toBeVisible();
+    await expect(rollback).toHaveAttribute('href', './legacy.html');
     await expect(page.getByRole('link')).toHaveCount(1);
     expect(new URL(page.url()).hash).toBe(hash);
     await page.unroute(entry);
@@ -311,6 +333,8 @@ test.describe('S04 parallel application shell', () => {
   });
 
   test('keeps user storage unchanged and never loads the legacy runtime', async ({ page }) => {
+    const legacyEntry = await applicationEntry(page, '/legacy.html');
+    const productEntry = await applicationEntry(page, '/next.html');
     await page.addInitScript(() => {
       localStorage.setItem('pendulum-lab/s04-preservation-fixture', '{"opaque":"keep-original"}');
       sessionStorage.setItem('pendulum-lab/s04-session-fixture', 'keep-original-session');
@@ -366,8 +390,10 @@ test.describe('S04 parallel application shell', () => {
     expect(
       requests.filter(
         (path) =>
-          /\/assets\/(?:app|physics|chaos|research|.*worker)-/.test(path) &&
-          !/\/assets\/(?:research|chaos)-focus-definitions-[A-Za-z0-9_-]{8}\.js$/.test(path)
+          path === legacyEntry ||
+          (path !== productEntry &&
+            /\/assets\/(?:app|physics|chaos|research|.*worker)-/.test(path) &&
+            !/\/assets\/(?:research|chaos)-focus-definitions-[A-Za-z0-9_-]{8}\.js$/.test(path))
       )
     ).toEqual([]);
   });
@@ -589,7 +615,7 @@ test.describe('S04 parallel application shell', () => {
     await page.goto('/next.html#/learn');
     await ready(page, 'learn');
     const legacy = await context.newPage();
-    await legacy.goto('/app.html', { waitUntil: 'domcontentloaded' });
+    await legacy.goto('/legacy.html', { waitUntil: 'domcontentloaded' });
     await expect(legacy.getByRole('heading', { name: /Pendulum Lab/i })).toBeVisible();
     await legacy.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
     await expect(legacy.locator('#pauseBtn')).toBeVisible();

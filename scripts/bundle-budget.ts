@@ -36,22 +36,20 @@ const BUDGETS = {
   initialCssRaw: 140 * KiB,
   initialCssGzip: 32 * KiB,
   initialCssBrotli: 26 * KiB,
-  // The v10.36 precision-entry, reproducible experiment, and claim-evidence
-  // paths add scoped source text to the intentionally single-file artifact.
-  // ADR 0003 records the measured 5 KiB gzip ratchet and keeps the 85%
-  // headroom target explicitly unmet rather than hiding it with a broad cap.
-  standaloneRaw: 1450 * KiB,
-  standaloneGzip: 435 * KiB,
-  standaloneBrotli: 360 * KiB
+  // ADR 0003 ties the Learn/Lab caps to the deduplicated S29 artifact.
+  // The rollback smoke enforces the original release line's ceilings.
+  standaloneRaw: 4_200_000,
+  standaloneGzip: 1_780_000,
+  standaloneBrotli: 1_510_000
 };
 
 const STANDALONE_HEADROOM_POLICY = {
   targetRatio: 0.85,
   exceptionAdr: 'documents/adr/0003-standalone-budget-headroom.md',
   acceptedCeilings: {
-    raw: 1_484_800,
-    gzip: 445_440,
-    brotli: 368_640
+    raw: 4_200_000,
+    gzip: 1_780_000,
+    brotli: 1_510_000
   }
 } as const;
 
@@ -267,6 +265,7 @@ async function main(): Promise<void> {
     BUDGETS.standaloneBrotli === STANDALONE_HEADROOM_POLICY.acceptedCeilings.brotli;
   const acceptedAdr = /^\s*- Status: Accepted\s*$/mu.test(adrText) && acceptedCeilingsMatch;
   const headroomPolicyOk = !headroomExceeded || (acceptedAdr && standaloneAttribution !== null);
+  const standaloneExceptionAccepted = headroomPolicyOk && [...standaloneRows.values()].every((row) => row.ok);
   const failed = results.filter((row) => !row.ok).length + (headroomPolicyOk ? 0 : 1);
   const status = failed > 0 ? 'fail' : 'pass';
   const artifactSet = await artifactSetFingerprint(['dist', 'standalone']);
@@ -284,7 +283,7 @@ async function main(): Promise<void> {
         standaloneHeadroom: {
           targetRatio: STANDALONE_HEADROOM_POLICY.targetRatio,
           status: headroomExceeded
-            ? headroomPolicyOk
+            ? standaloneExceptionAccepted
               ? 'accepted-exception'
               : 'unapproved-exception'
             : 'within-target',
@@ -308,7 +307,7 @@ async function main(): Promise<void> {
     'reports/bundle-budget.md',
     budgetMarkdown(results, chunkJsTotal, status, {
       exceeded: headroomExceeded,
-      accepted: headroomPolicyOk,
+      accepted: standaloneExceptionAccepted,
       adr: STANDALONE_HEADROOM_POLICY.exceptionAdr
     }),
     'utf8'
@@ -324,7 +323,7 @@ async function main(): Promise<void> {
   );
   if (headroomExceeded) {
     console.log(
-      `WARN  standalone raw/gzip/Brotli headroom is below the 15% target; accepted exception: ${headroomPolicyOk ? 'yes' : 'no'}`
+      `WARN  standalone raw/gzip/Brotli headroom is below the 15% target; accepted exception: ${standaloneExceptionAccepted ? 'yes' : 'no'}`
     );
   }
   if (failed > 0) {

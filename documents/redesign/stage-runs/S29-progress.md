@@ -8,8 +8,49 @@
 
 | 체크포인트 | 변경 경로 | 검증 및 상태 |
 |---|---|---|
-| S29-start | `status.json`, 이 기록 | plan, preflight 29, S28 live certification 134/134 통과. 사용자 S29 실행 요청으로 S28 검토 승인 기록 |
-| S29-cutover | `app.html`, `next.html`, legacy 진입점, `src/product/`, Vite/PWA/standalone, 검증 도구 및 테스트 | 기본·호환 주소, 복구 빌드, hosted 및 file 오프라인, 기존 앱 회귀를 검증할 예정 |
-| S29-verify | 검증 및 운영 복구 기록 | R 전체 및 원격 구현 커밋 확인 후 완료 상태를 별도 게시할 예정 |
+| S29-start | `status.json`, 이 기록 | plan, preflight 29, S28 live certification 134/134 통과. 사용자 요청으로 승인 28 기록. `8b2e6909dafb9d921fa46faf58007bdf454f3561`의 정상 push와 동일한 원격 HEAD 확인 |
+| S29-cutover | `app.html`, `next.html`, `legacy.html`, `src/product/`, Vite/PWA/standalone, 검증 도구 및 테스트 | 최종 대상 검사 통과. 호스팅·단일 파일과 별도 복구 빌드를 검증했고 기존 제품 HTML의 원본 Git blob을 보존했다. |
+| S29-verify | 검증 및 [복구 기록](S29-rollback.md) | 호스팅·단일 파일 예산 12/12 통과. 전체 브라우저 회귀 및 저장소 CI 의존성 감사에 미결 결과가 있어 `nextStage`는 29다. |
 
 S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 보고서에 표시한다. 이전 보안 감사와 lazy worker 예산 초과는 S29 실행 결과와 구분한다. 두 Desktop 전달본의 SHA-256은 저장소 원본과 일치한다.
+
+## 첫 실행에서 확인한 제한
+
+- 새 단일 파일은 `file://`에서 학습→실험실 이동, 계산 워커 실행, 새로고침과 실험 내보내기를 통과했다. 복구 단일 파일의 기존 실행 및 워커 fallback smoke도 통과했다.
+- 기존 `npm run budget` 검사 결과는 실패다. 새 단일 파일은 raw 5,893,912, gzip 3,072,899, Brotli 2,782,979바이트다. [ADR 0003](../../adr/0003-standalone-budget-headroom.md)의 상한은 각각 1,484,800, 445,440, 368,640바이트다. 호스팅의 최대 lazy 청크도 3개 지표에서 상한을 초과했다. 예산은 유지했다.
+- 같은 lockfile에 대한 `npm audit` 두 응답은 각각 31건(critical 1, high 12, moderate 18)과 32건(critical 1, high 15, moderate 16)을 보고했다. 결과 파일을 각각 유지한다. 위험 조치 및 수락은 미결이다.
+- 모델 선택 UI의 실제 상태는 확인할 수 없었다.
+
+## 로컬 증거 경로
+
+- `tmp/S29-verification/standalone-exact-bytes.json`에 두 파일 빌드의 정확한 크기와 SHA-256을 기록했다. 두 smoke의 실제 종료 코드는 `standalone-file-exit.json`에 있다.
+- `tmp/S29-standalone-budget-TOHdKs/reports/bundle-budget.json`과 `standalone-byte-attribution.json`은 측정한 호스팅 및 단일 파일 산출물과 결속된 예산 증거다.
+- `tmp/S29-verification/npm-audit.json`과 `npm-audit-bounded.json`은 npm에서 실제 반환한 서로 다른 감사 결과다.
+- `npm audit signatures`는 레지스트리 서명 361개와 출처 증명 138개를 검증하고 종료 코드 0을 반환했다. 기록은 `tmp/S29-verification/npm-audit-signatures.log`에 있다.
+- Chromium과 Pixel 5 에뮬레이션에서 기본 주소, 이전 주소 복구와 공유 주소를 각각 3/3 통과했다. 전체 브라우저 실행의 진단은 `tmp/S29-cutover-browser-final/`에 있다. 일반 Playwright 실행은 네트워크 차단을 명확하게 시험하도록 서비스 워커 차단을 사용하고, 실제 오프라인 설치와 업데이트는 별도 PWA 실행에서 검증한다. [Playwright 네트워크 검증](https://playwright.dev/docs/network#missing-network-events-and-service-workers)
+- 프로덕션 PWA에서 새 앱의 첫 설치와 캐시, 재방문, 오프라인 과정과 실험실을 확인했다. 같은 빌드의 새 앱·기존 앱 업데이트 사례는 시간 제한을 유지한 별도 재실행에서 2/2 통과했다. 호스팅 복구 빌드에서도 기존 앱의 첫 실행, 복구 manifest, 오프라인 `/app.html` 및 `/next.html`을 확인했다. PWA 관련 단위 테스트 40/40이 통과했다. 원문은 `tmp/S29-pwa-preview-r3.json`, `tmp/S29-pwa-preview-r4.json`, `tmp/S29-pwa-rollback-r3-browser.log`에 있다.
+- `npm run typecheck`와 `npm run lint`가 통과했다. 최신 소스로 인벤토리 입력 883개를 재현한 별도 검사에서 원본 S01 JSON·Markdown이 정확히 일치했다. `legacy.html`의 Git blob은 S28 `app.html`의 `965d6af9428cd6f00e5abce963a8641c23943a6e`와 일치한다.
+- 현재 추적되는 2,815개 파일 중 텍스트 2,411개와 새 미추적 경로 7개를 알려진 자격 증명 패턴으로 검사했다. 발견은 0건이었다. 추적 범위 원문 보고서는 `tmp/S29-verification/known-pattern-tracked-secret-scan.json`에 있다.
+
+첫 전체 Vitest 실행은 예산 실패 후 중단했다. 초기 복구 helper fixture 누락을 수정한 뒤 2개 파일을 다시 실행해 54/58건이 통과했고, 실패 4건은 시간 제한을 초과했다. 첫 Firefox 및 WebKit 계열 전환 검사에서도 브라우저 시작 또는 페이지·요소 대기 실패가 9건 발생했다. 재개 검증과 PWA 업데이트 재실행의 결과는 아래에 기록했다.
+
+## 재개 검증
+
+- `origin/codex/redesign`을 다시 fetch했고 로컬·원격·`FETCH_HEAD`가 모두 `8b2e6909dafb9d921fa46faf58007bdf454f3561`임을 확인했다. 계획 검사는 통과했다. 별도의 clean worktree 사전 검사는 이전 실행에서 보존한 S29 체크포인트를 감지해 중단했다. 그 체크포인트를 그대로 이어서 작업했다.
+- 호스팅 워커의 출력은 초기화 순서를 보존하는 ES 모듈 청크로 분할했다. 동일한 예산 검사에서 가장 큰 지연 로드 JavaScript가 raw 948,332, gzip 301,257, Brotli 236,167바이트에서 각각 388,628, 121,627, 98,647바이트로 줄었다. 호스팅 9개 지표가 기존 상한을 통과했다. `tmp/S29-hosted-worker-final/reports/bundle-budget.json`을 보존한다.
+- 실제 호스팅 빌드에서 Chromium, Firefox, WebKit, Pixel 5 에뮬레이션, iPhone 13 에뮬레이션의 기본 주소·기존 주소·공유 주소 전환 검사 15/15가 통과했다. 기존 시간 제한과 재시도 설정을 사용했다. `tmp/S29-hosted-cutover-all5/results.json`에 빌드 및 검사 입력 해시를 연결했다.
+- 원본 서버를 차단한 Chromium에서 6.1·8.7 단원 계산, 이중진자 실행과 에너지 진단, 연구 ZIP 캡처·내보내기·가져오기·채택이 분할 워커에서 동작했다. 앱 응답 317건을 모두 서비스 워커가 제공했다. `tmp/S29-hosted-worker-pwa-verify-evidence-r2.json` 및 `tmp/S29-hosted-worker-pwa-verify-evidence-r3.json`.
+- 단일 HTML에서 워커를 제외한 실험도 약 911KB gzip이었다. 무손실 공유 모듈, 재압축, 큰 사전 Brotli 및 LZMA 실험도 기존 상한을 충족하지 못했다. 용량 결정을 위임받아 전체 오프라인 기능과 단일 파일을 유지하는 범위에서 중복을 줄이고, 실측한 Learn/Lab 산출물에 별도 상한을 적용하기로 했다. 기존 복구 파일에는 원래 상한을 적용한다.
+- 최종 단일 HTML은 워커 25개가 공유하는 바이트 배열 구간을 재사용한다. 빌드가 각 워커의 원래 바이트와 복원한 바이트를 비교한다. 최적화 후 raw 4,147,328, gzip 1,756,979, Brotli 1,493,722바이트다. [ADR 0003](../../adr/0003-standalone-budget-headroom.md)의 새 Learn/Lab 상한은 각각 4,200,000, 1,780,000, 1,510,000바이트다.
+- 최종 예산 검사는 12/12를 통과했다. 첫 S29 산출물의 `tmp/S29-standalone-budget-TOHdKs/reports/standalone-byte-attribution.json`과 최적화 후 `tmp/S29-budget-final-r2/reports/standalone-byte-attribution.json`에 각 HTML의 전체 바이트 귀속 및 SHA-256이 있다. 최종 검사 원문은 `tmp/S29-budget-final-r2/budget.log`에 있다.
+- Chromium, Firefox, WebKit에서 격리된 폴더의 단일 파일을 열고 6.1 단원 워커 계산, Lab 상태 전달, 다시 열기와 JSON 내보내기를 확인했다. 기존 복구 단일 파일은 원래 용량 상한과 워커 fallback 검사를 통과했다. 동일 호스팅 설정의 복구 빌드에서도 오프라인 기존 앱 실행과 오프라인 6.1 단원 워커 계산을 확인했다. `tmp/S29-verification/standalone-optimized-bytes.json`, `tmp/S29-verification/standalone-optimized-cross-engine.json`, `tmp/S29-hosted-split-rollback-pwa-evidence-r2.json`.
+- 로컬 Chromium에서 경로마다 독립 컨텍스트 3개로 첫 방문과 새로고침을 측정했다. 준비 표시까지 걸린 시간의 중앙값은 배우기 821/433ms, 이중진자 Lab 1,259/977ms, 기존 앱 981/432ms였다. 각 화면의 준비 표시는 서로 다른 동작을 측정한다. 18개 표본의 전송량과 JS 힙을 `tmp/S29-resume-verification/startup-memory.json`에 기록했다.
+- 기존 npm 감사의 치명적 항목은 개발 도구의 간접 의존성 `cross-spawn@7.0.6`이었다. 두 감사에서 높음 이상으로 분류된 항목은 개발 의존성이며, 설치된 프로덕션 패키지 목록에는 하위 의존성이 없었다. 개발·CI 위험의 조치와 수락은 S30에서 다룬다. [GitHub 보안 권고](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+- 전체 브라우저 실행 첫 실패는 기존 `experimentGoal` 선택기의 접근성 이름 누락이었다. 이전·현재 호스팅 산출물 모두에서 동일하게 재현했다. 한국어·영어 이름을 추가한 후 기존 axe 검사 4/4가 통과했고 언어 전환에서 선택값을 유지했다. 복구 단일 파일은 로컬 실행에 쓰이지 않는 소셜 미리보기 메타데이터를 제거해 1,472,207 raw, 445,293 gzip, 346,979 Brotli바이트로 원래 세 상한을 지킨다. 기존 HTML 원본과 이전 산출물을 보존했다. `tmp/S29-verification/legacy-a11y-four-case-report.json`, `tmp/S29-resume-verification/standalone-final-bytes.json`.
+- 첫 전체 Vitest 실행은 7,309건 중 7,293 통과, 4 실패, 12 실행 대기였다. 현재 Vite CSP와 동결된 S22 입력을 각각 검사하도록 수정했다. S01/S24 인벤토리 재현과 S28 증거 재검증에는 측정된 33–62초 실행을 수용하는 120초 한도를 적용한다. 수치·브라우저 단언 및 제한은 유지했다. `tmp/S29-resume-verification/vitest-full.json`.
+- 실제 화면을 대조해 Lab·Learn 스냅샷 18개를 갱신했다. 새 셸의 기존 앱 바로가기 제거와 S28에서 도입된 가져오기 패널·단위 컨트롤을 반영했다. 단원의 초기각은 `1.2 rad`와 `0.6 rad`로 일치했고 수치 기준을 보존했다. 갱신을 끈 재검증에서 Chromium·Pixel 5의 시각·접근성 검사 16/16이 통과했다. `tmp/S29-hosted-visual-candidate/review.md`, `tmp/S29-hosted-visual-final/results.json`.
+- 학생 모드의 선로딩을 확인한 결과 S28 프로덕션은 시작 DOM 1,808개, 분할 전후 S29는 1,809개였다. 본문 DOM, 폼 컨트롤 295개, 지연 컨트롤러 0개는 같았다. 복구 페이지에는 HTML 모듈 선로딩 힌트를 붙이지 않도록 변경했고 실제 1,800개 예산과 정상 모듈 로딩을 유지했다. 힙 검사는 호스트 중단으로 첫 시도에서 페이지 생성에 실패했으며 같은 30초 한도로 단독 재실행해 통과했다. `tmp/S29-verification/legacy-startup-dom-hosted-diagnostic.json`, `tmp/S29-hosted-checkpoint/results.json`.
+- 동일한 보호 정책으로 S28 감사 결과를 다시 검사해 S29의 새 복구 CLI 4개를 예상된 변경으로 확인했다. 다른 선언되지 않은 변경은 계속 거부한다. 감사 JSON 직렬화 검사에서 서로 다른 진단 문자열을 중복으로 취급하던 오류를 수정하고 실제 중복 거부 검사를 유지했다. 해당 단위 검사 12/12가 통과했다. `tmp/S29-resume-verification/vitest-parity-r3.json`.
+- 현재 CI와 동일한 `npm run audit:deps`는 32개 항목(치명적 1, 높음 15, 보통 16)으로 종료 코드 1을 반환했다. `tmp/S29-resume-verification/audit-deps-required.json`에 원본을 보존했다. 검증 워크플로가 이 단계에서 시작하므로 호스팅 CI로 전체 브라우저 검증을 대체할 수 없다.
+- 게시 후보의 동일한 호스팅 산출물 407개로 브라우저 5개 프로필의 전환 검사 15/15와 Chromium 지연 로딩·성능 검사 4/4를 통과했다. 같은 빌드의 PWA 수명주기 3/3도 재시도 없이 한 번에 통과했다. `tmp/S29-final-checkpoint-cross-engine/results.json`, `tmp/S29-final-checkpoint-performance/results.json`, `tmp/S29-verification/hosted-checkpoint-pwa-suite.json`. 게시 후보 예산 원문은 `tmp/S29-hosted-checkpoint/reports/bundle-budget.json`에 있다.
+- 직전 전체 Vitest에서 7,308/7,309건이 통과했다. 한 건은 같은 S28 증거를 두 번 읽는 감사 검사에서 30초를 초과했다. 아카이브 비교에만 같은 120초 한도를 사용한 뒤 해당 감사 파일을 다시 실행해 기존 단언 12/12를 통과했다. `tmp/S29-resume-verification/vitest-checkpoint.json`, `tmp/S29-resume-verification/vitest-parity-checkpoint.json`.

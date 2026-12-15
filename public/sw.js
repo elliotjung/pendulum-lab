@@ -7,7 +7,21 @@ const RUNTIME_CACHE_LIMIT = 96;
 const MAX_RUNTIME_RESPONSE_BYTES = 25 * 1024 * 1024;
 const RUNTIME_CACHE_MAX_BYTES = 64 * 1024 * 1024;
 const BUILD_ASSETS = [/* __BUILD_ASSETS__ */];
-const SHELL = ['./', './index.html', './app.html', './offline.html', './manifest.webmanifest', ...BUILD_ASSETS];
+const BUILD_ASSET_URLS = new Set(BUILD_ASSETS.map((asset) => new URL(asset, self.location.href).href));
+const SHELL = [
+  './',
+  './index.html',
+  './app.html',
+  './next.html',
+  './legacy.html',
+  './offline.html',
+  './manifest.webmanifest',
+  './manifest.ko.webmanifest',
+  './icons/pendulum-lab-192.png',
+  './icons/pendulum-lab-512.png',
+  './icons/pendulum-lab-maskable.svg',
+  ...BUILD_ASSETS
+];
 const CACHE_BYPASS_MODES = new Set(['no-store', 'reload', 'no-cache']);
 const STATIC_DESTINATIONS = new Set(['script', 'style', 'image', 'font', 'manifest', 'worker']);
 const STATIC_PATH = /\.(?:avif|css|gif|html?|ico|jpe?g|m?js|otf|png|svg|ttf|wasm|webmanifest|webp|woff2?)$/i;
@@ -128,6 +142,13 @@ async function matchCurrentCaches(request) {
   const shell = await caches.open(SHELL_CACHE);
   const shellMatch = await shell.match(request);
   if (shellMatch) return shellMatch;
+  // Precache fetches use the build URL without request variant headers. Module
+  // loads can add an Origin header, which servers may include in Vary.
+  const url = runtimeRequestKey(request);
+  if (BUILD_ASSET_URLS.has(url)) {
+    const built = await shell.match(url);
+    if (built) return built;
+  }
   const runtime = await caches.open(RUNTIME_CACHE);
   const runtimeMatch = await runtime.match(request);
   if (runtimeMatch) await touchRuntimeEntry(request);

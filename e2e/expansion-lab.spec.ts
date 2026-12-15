@@ -5,7 +5,7 @@ test('expansion lab runs a worker-backed model suite and records the result', as
   await page.addInitScript(() => {
     localStorage.setItem('pendulum-lab/ui/audience-mode', 'research');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'expansion', '#tab-expansion');
   await page.waitForFunction(() =>
     Boolean((window as unknown as { __modernTabs?: { expansion?: unknown } }).__modernTabs?.expansion)
@@ -48,7 +48,7 @@ test('expansion lab restores a shared hash into controls', async ({ page }) => {
     localStorage.setItem('pendulum-lab/ui/audience-mode', 'research');
   });
   await page.goto(
-    '/#expansion=eyJtb2RlbCI6ImNhcnRwb2xlIiwiaG9yaXpvbiI6NCwiZHQiOjAuMDA2LCJwYXJhbWV0ZXJPdmVycmlkZXMiOnsiZm9yY2UiOjAuNX19'
+    '/legacy.html#expansion=eyJtb2RlbCI6ImNhcnRwb2xlIiwiaG9yaXpvbiI6NCwiZHQiOjAuMDA2LCJwYXJhbWV0ZXJPdmVycmlkZXMiOnsiZm9yY2UiOjAuNX19'
   );
   await openModernTab(page, 'expansion', '#tab-expansion');
   await page.waitForFunction(() =>

@@ -13,9 +13,10 @@ interface StandaloneManifest {
 }
 
 async function generatedManifest(): Promise<StandaloneManifest> {
-  const names = (await readdir('standalone'))
-    .filter((name) => name === 'index.html' || /\.worker.*\.js$/i.test(name))
-    .sort();
+  const names = await readdir('standalone');
+  if (names.length !== 1 || names[0] !== 'index.html') {
+    throw new Error('standalone must contain only its self-contained index.html; run npm run build:standalone first');
+  }
   const artifacts: StandaloneArtifact[] = [];
   for (const name of names) {
     const bytes = await readFile(`standalone/${name}`);
@@ -24,9 +25,6 @@ async function generatedManifest(): Promise<StandaloneManifest> {
       bytes: bytes.byteLength,
       sha256: createHash('sha256').update(bytes).digest('hex')
     });
-  }
-  if (!artifacts.some((artifact) => artifact.path === 'standalone/index.html')) {
-    throw new Error('standalone/index.html is missing; run npm run build:standalone first');
   }
   return { schemaVersion: 'pendulum-standalone-manifest/v1', artifacts };
 }

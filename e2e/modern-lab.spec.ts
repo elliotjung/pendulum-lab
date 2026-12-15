@@ -27,7 +27,7 @@ function readSnapshot(): ProbeSnapshot | null {
 }
 
 test('modern Lab probe animates, advances time, and conserves energy', async ({ page }) => {
-  await page.goto('/?modernLabProbe=1');
+  await page.goto('/legacy.html?modernLabProbe=1');
 
   // The probe canvas and handle must come up.
   await expect(page.locator('#modern-lab-probe')).toBeVisible();

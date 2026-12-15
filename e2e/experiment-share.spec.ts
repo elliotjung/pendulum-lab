@@ -49,7 +49,7 @@ test('V4 setup link restores exact perturbation and workflow state in a fresh co
 }) => {
   const exactEpsilon = 0.00012345678901234567;
   expect(Object.is(exactEpsilon, 10 ** Math.log10(exactEpsilon))).toBe(false);
-  await page.goto('/?audience=research&tab=lab', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?audience=research&tab=lab', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await page.evaluate(() => {
     const value = (id: string, next: string): void => {

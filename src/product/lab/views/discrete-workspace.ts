@@ -105,8 +105,7 @@ export function createDiscreteWorkspace(document: Document, system: SystemDefini
         : spectral
           ? '복소 주기 연산자를 한 번 평가합니다. 고유위상은 rad, 준에너지는 정규화 값입니다. raw 고유값·유니터리 결함을 표시합니다.'
           : '한 iteration은 한 킥 주기입니다. 운동량 격자 인덱스 m은 정수이고 p=ℏm입니다. 복소 상태와 확률 norm을 자동으로 재정규화하지 않습니다.'
-    ),
-    link(document, '기존 앱 열기', './app.html')
+    )
   );
   if (warning) view.append(element(document, 'p', 'lab-preview-note', warning));
   if (experiment)

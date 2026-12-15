@@ -55,7 +55,7 @@ export function createWorkspace(document: Document, system: SystemDefinition, ex
     'lab-muted',
     '시스템별 설정은 현재 페이지에서 유지됩니다. 다른 화면으로 이동하면 실행을 취소합니다. 새로고침하면 설정과 보관함이 초기화됩니다.'
   );
-  view.append(help, link(document, '기존 앱에서 실험하기', './app.html'));
+  view.append(help);
   if (experiment) {
     const shared = createSection(document, { id: 'lab-shared', title: '공유된 실험 설정을 확인했습니다' });
     shared.body.append(

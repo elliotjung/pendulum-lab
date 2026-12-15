@@ -11,6 +11,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   retries: 0,
+  outputDir: 'tmp/pwa-playwright-results',
   reporter: [['list'], ['html', { outputFolder: 'reports/playwright-pwa', open: 'never' }]],
   webServer: {
     command: `npm run preview -- --port ${port} --strictPort`,

@@ -133,7 +133,7 @@ describe('session safety and interactive Lab contracts', () => {
   });
 
   it('keeps the app markup synchronized with the declared Lab contract', () => {
-    const html = readFileSync(resolve(import.meta.dirname, '..', 'app.html'), 'utf8');
+    const html = readFileSync(resolve(import.meta.dirname, '..', 'legacy.html'), 'utf8');
     const tag = (id: string): string => html.match(new RegExp(`<input[^>]+id="${id}"[^>]*>`))?.[0] ?? '';
     const attr = (input: string, name: string): number => Number(input.match(new RegExp(`${name}="([^"]+)"`))?.[1]);
     expect(attr(tag('dt'), 'min')).toBe(LAB_CONTROL_BOUNDS.dt.min);

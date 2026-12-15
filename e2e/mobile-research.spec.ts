@@ -12,7 +12,7 @@ test('mobile: Check > Research+ is reachable and fits the viewport', async ({ pa
   await page.addInitScript(() => {
     window.localStorage.removeItem('pendulum-lab/research-workbench/v1');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   // The Check rail section opens and exposes the Research+ tab on a phone

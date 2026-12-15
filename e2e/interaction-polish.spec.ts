@@ -5,7 +5,7 @@ test('custom selects stay anchored, keyboard accessible, and synchronized with n
   // Cold Vite compilation of the large modular workspace can take longer than
   // the default test budget before this deliberately thorough interaction runs.
   test.slow();
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await waitForModernShell(page);
 
   const native = page.locator('#timeMode');
@@ -81,7 +81,7 @@ test('custom selects stay anchored, keyboard accessible, and synchronized with n
 });
 
 test('graphs expose collision-aware contextual help and surfaces use calm entrance motion', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await waitForModernShell(page);
 
   const energy = page.locator('#energy');

@@ -11,7 +11,7 @@ function canvasSum(id: string): number {
 }
 
 test('modern 3D phase tab renders a rotatable point cloud', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'phase3d', '#tab-phase3d');
 
   await page.waitForTimeout(500);
@@ -23,7 +23,7 @@ test('modern 3D phase tab renders a rotatable point cloud', async ({ page }) => 
 });
 
 test('modern density tab accumulates a phase-density field', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'density', '#tab-density');
 
   await page.waitForTimeout(700);

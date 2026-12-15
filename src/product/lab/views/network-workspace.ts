@@ -87,8 +87,7 @@ export function createNetworkWorkspace(document: Document, system: SystemDefinit
         ? '자기 모델의 위치·속도·시간·에너지는 모두 정규화 값입니다. SI 단위로 해석하지 마세요.'
         : '위상은 rad, 시간은 s입니다. Huygens는 위상 축약 모델이며 진폭·지지대 반동·탈진기 접촉을 포함하지 않습니다.'
     ),
-    element(document, 'p', 'lab-muted', '화면을 떠나면 계산을 종료합니다. 저장하거나 보관한 초기조건은 유지합니다.'),
-    link(document, '기존 앱 열기', './app.html')
+    element(document, 'p', 'lab-muted', '화면을 떠나면 계산을 종료합니다. 저장하거나 보관한 초기조건은 유지합니다.')
   );
   if (warning) view.append(element(document, 'p', 'lab-preview-note', warning));
   if (experiment)

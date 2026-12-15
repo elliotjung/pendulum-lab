@@ -12,9 +12,9 @@ import { preview } from 'vite';
 // contexts. Writes only ignored dist output and the two performance reports.
 // Run from the repository: node scripts/redesign/measure-performance.mjs
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const reportDirectory = resolve(root, 'documents/redesign/baseline');
+const reportDirectory = resolve(root, 'tmp/legacy-performance-replay');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true }).trim();
-const sourcePaths = ['src', 'css', 'public', 'app.html', 'package.json', 'package-lock.json', 'vite.config.ts'];
+const sourcePaths = ['src', 'css', 'public', 'legacy.html', 'package.json', 'package-lock.json', 'vite.config.ts'];
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const median = (values) => {
   const sorted = [...values].sort((a, b) => a - b);
@@ -62,7 +62,7 @@ async function collectSample(browser, origin, index) {
       };
       requestAnimationFrame(observeReady);
     });
-    await page.goto(`${origin}/app.html`, { waitUntil: 'load', timeout: 30000 });
+    await page.goto(`${origin}/legacy.html`, { waitUntil: 'load', timeout: 30000 });
     await page.waitForFunction(() => Number.isFinite(window.__s01ReadyMs), undefined, { timeout: 30000 });
     const startup = await page.evaluate(() => {
       const nav = performance.getEntriesByType('navigation')[0];
@@ -163,7 +163,7 @@ function markdown(report) {
   return [
     '# S01 legacy 앱 성능 기준선',
     '',
-    `실측 UTC: ${report.measuredAt}. 대상: 기존 app.html, production build, ${report.samples.length}개 독립 browser context.`,
+    `실측 UTC: ${report.measuredAt}. 대상: legacy.html, production build, ${report.samples.length}개 독립 browser context.`,
     '',
     '## 재실행',
     '',
@@ -182,7 +182,7 @@ function markdown(report) {
     `- OS: ${e.os}; arch: ${e.arch}; CPU: ${e.cpu}; 논리 CPU: ${e.logicalCpus}; RAM: ${(e.totalMemoryBytes / 2 ** 30).toFixed(2)} GiB.`,
     `- Browser: headless Chromium ${e.browser}; 1440×900 CSS px; DPR 1; locale en-US; research audience, 나머지 fresh storage.`,
     `- lockfile SHA-256: \`${e.lockfileSha256}\`.`,
-    `- 빌드 app.html SHA-256: \`${e.builtAppSha256}\`.`,
+    `- 빌드 legacy.html SHA-256: \`${e.builtAppSha256}\`.`,
     '- 전체 설정, 런타임 품질/backend, 20개 개별 프레임 진단, raw 메모리와 RQA 결과는 performance-baseline.json에 보존한다.',
     '',
     '## 측정 결과',
@@ -247,7 +247,7 @@ try {
       applicationInputsMatchHead: true,
       packageVersion: JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8')).version,
       lockfileSha256: sha256(await readFile(resolve(root, 'package-lock.json'))),
-      builtAppSha256: sha256(await readFile(resolve(root, 'dist/app.html'))),
+      builtAppSha256: sha256(await readFile(resolve(root, 'dist/legacy.html'))),
       os: `${os.type()} ${os.release()}`,
       arch: os.arch(),
       cpu: os.cpus()[0]?.model ?? 'unavailable',
@@ -273,7 +273,7 @@ try {
       diagnosticSamples: 20,
       intervalMs: 250,
       audience: 'research',
-      url: `${origin}/app.html`
+      url: `${origin}/legacy.html`
     },
     aggregates: {
       startupMs: aggregate((s) => s.startup.engineAdvancingMs),

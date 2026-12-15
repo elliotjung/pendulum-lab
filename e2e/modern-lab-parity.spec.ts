@@ -6,7 +6,7 @@ import { waitForModernShell } from './shell';
  * presets, data export (JSON/CSV download), and live Poincaré accumulation.
  */
 test('modern Lab presets, export, and Poincaré work by default', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
 
   // Preset application: clicking "periodic" sets θ1 ≈ 0.5 (the legacy app adds a

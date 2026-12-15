@@ -92,8 +92,7 @@ export function createConstraintWorkspace(
         : double
           ? '이중 줄의 느슨한 구간과 재포획은 기존 근사 모델을 사용합니다. 모드 전환과 위치 보정에서 총에너지가 증가할 수도 있으므로, 기록된 포획 손실을 전체 에너지 차이와 동일시하지 마세요. 길이와 힘은 m·N, 에너지는 J입니다. 화면 이동 시 계산을 종료하고 설정만 보존합니다.'
           : '줄은 당기는 힘만 지지합니다. 느슨한 구간에는 자유 비행하며 다시 팽팽해질 때 에너지를 잃습니다. 길이와 힘은 m·N, 에너지는 J입니다. 화면 이동 시 계산을 종료하고 설정만 보존합니다.'
-    ),
-    link(document, '기존 앱 열기', './app.html')
+    )
   );
   if (warning) view.append(element(document, 'p', 'lab-preview-note', warning));
   if (experiment)

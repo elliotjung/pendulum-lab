@@ -387,7 +387,7 @@ export function validateParityAudit(value: unknown, expected: ParityAudit): stri
       const ids = candidates.map((row: unknown) =>
         row && typeof row === 'object'
           ? ((row as Record<string, unknown>).id ?? (row as Record<string, unknown>).path ?? JSON.stringify(row))
-          : null
+          : row
       );
       if (new Set(ids).size !== ids.length) errors.push('Duplicate audit rows: ' + key);
       if (JSON.stringify(candidates) !== JSON.stringify(rows))

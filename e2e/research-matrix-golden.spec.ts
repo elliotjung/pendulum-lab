@@ -5,7 +5,7 @@ test('research matrix compares experiments and renders diagnostic maps', async (
   await page.addInitScript(() => {
     localStorage.setItem('pendulum-lab/ui/audience-mode', 'research');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'matrix', '#tab-matrix');
   await page.waitForFunction(() =>
     Boolean((window as unknown as { __modernTabs?: { matrix?: unknown } }).__modernTabs?.matrix)
@@ -46,7 +46,7 @@ test('golden center runs integrator threshold checks in its own tab', async ({ p
   await page.addInitScript(() => {
     localStorage.setItem('pendulum-lab/ui/audience-mode', 'research');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'golden', '#tab-golden');
   await page.waitForFunction(() =>
     Boolean((window as unknown as { __modernTabs?: { golden?: unknown } }).__modernTabs?.golden)

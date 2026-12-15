@@ -9,7 +9,7 @@ test.use({
 
 test('real WebGPU ensemble reduction matches the CPU oracle', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
-  await page.goto('/');
+  await page.goto('/legacy.html');
   const result = await page.evaluate(async () => {
     if (!(navigator as unknown as { gpu?: unknown }).gpu) {
       throw new Error('navigator.gpu unavailable; this runner is not a WebGPU hardware CI target.');
@@ -46,7 +46,7 @@ test('real WebGPU ensemble reduction matches the CPU oracle', async ({ page, bro
 
 test('real WebGPU full-spectrum Lyapunov candidate passes CPU oracle promotion gate', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
-  await page.goto('/');
+  await page.goto('/legacy.html');
   const result = await page.evaluate(async () => {
     if (!(navigator as unknown as { gpu?: unknown }).gpu) {
       throw new Error('navigator.gpu unavailable; this runner is not a WebGPU hardware CI target.');
@@ -83,7 +83,7 @@ test('real WebGPU CLV and variational-FTLE candidates pass CPU oracle promotion 
   browserName
 }) => {
   test.skip(browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
-  await page.goto('/');
+  await page.goto('/legacy.html');
   const result = await page.evaluate(async () => {
     if (!(navigator as unknown as { gpu?: unknown }).gpu) {
       throw new Error('navigator.gpu unavailable; this runner is not a WebGPU hardware CI target.');
@@ -133,7 +133,7 @@ test('real WebGPU CLV and variational-FTLE candidates pass CPU oracle promotion 
 
 test('real WebGPU N-chain tiled STM/QR pipeline passes its f64 oracle gate', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'WebGPU hardware validation is Chromium-only.');
-  await page.goto('/');
+  await page.goto('/legacy.html');
   const result = await page.evaluate(async () => {
     if (!(navigator as unknown as { gpu?: unknown }).gpu) {
       throw new Error('navigator.gpu unavailable; this runner is not a WebGPU hardware CI target.');

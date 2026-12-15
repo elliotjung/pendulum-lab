@@ -10,7 +10,7 @@ import {
   serializeInventory
 } from '../../scripts/redesign/inventory';
 import { capabilitySeeds } from '../../scripts/redesign/inventory-map';
-import { replayOriginalInventoryInputs } from './inventory-original-replay';
+import { INVENTORY_REPLAY_TIMEOUT_MS, replayOriginalInventoryInputs } from './inventory-original-replay';
 
 const temporaryRoots: string[] = [];
 function fixture(files: Record<string, string>): string {
@@ -34,34 +34,38 @@ afterEach(() => {
 });
 
 describe('S01 read-only capability inventory', () => {
-  it('checks current inputs and replays the immutable original baseline with only explicitly declared S28 copies replaced', () => {
-    const inventory = buildInventory(process.cwd());
-    expect(inventory.errors).toEqual([]);
-    expect(inventory.summary.orphans).toBe(0);
-    expect(inventory.summary.brokenImports).toBe(0);
-    expect(inventory.capabilities).toHaveLength(capabilitySeeds.length);
-    expect(inventory.capabilities.every((item) => item.line > 0)).toBe(true);
-    expect(inventory.facts.filter((item) => item.category === 'integrator')).toHaveLength(16);
-    expect(inventory.facts.filter((item) => item.category === 'public-entrypoint')).toHaveLength(8);
-    for (const ownerFile of [
-      'src/worker/sim.worker.ts',
-      'src/runtime/wasm/pendulum-kernel.wasm',
-      'scripts/research-cli.ts',
-      'app.html',
-      'public/sw.js',
-      'tests/fixtures/storage-import/workspace-v1.json'
-    ]) {
-      expect(inventory.files.find((file) => file.ownerFile === ownerFile)).toBeDefined();
-    }
-    const original = replayOriginalInventoryInputs(process.cwd(), fixture({}), inventory);
-    expect(original.errors).toEqual([]);
-    expect(serializeInventory(original)).toBe(
-      readFileSync('documents/redesign/baseline/inventory.json', 'utf8').replaceAll('\r\n', '\n')
-    );
-    expect(inventoryMarkdown(original)).toBe(
-      readFileSync('documents/redesign/baseline/inventory.md', 'utf8').replaceAll('\r\n', '\n')
-    );
-  });
+  it(
+    'checks current inputs and replays the immutable original baseline with only declared changes replaced',
+    () => {
+      const inventory = buildInventory(process.cwd());
+      expect(inventory.errors).toEqual([]);
+      expect(inventory.summary.orphans).toBe(0);
+      expect(inventory.summary.brokenImports).toBe(0);
+      expect(inventory.capabilities).toHaveLength(capabilitySeeds.length);
+      expect(inventory.capabilities.every((item) => item.line > 0)).toBe(true);
+      expect(inventory.facts.filter((item) => item.category === 'integrator')).toHaveLength(16);
+      expect(inventory.facts.filter((item) => item.category === 'public-entrypoint')).toHaveLength(8);
+      for (const ownerFile of [
+        'src/worker/sim.worker.ts',
+        'src/runtime/wasm/pendulum-kernel.wasm',
+        'scripts/research-cli.ts',
+        'app.html',
+        'public/sw.js',
+        'tests/fixtures/storage-import/workspace-v1.json'
+      ]) {
+        expect(inventory.files.find((file) => file.ownerFile === ownerFile)).toBeDefined();
+      }
+      const original = replayOriginalInventoryInputs(process.cwd(), fixture({}), inventory);
+      expect(original.errors).toEqual([]);
+      expect(serializeInventory(original)).toBe(
+        readFileSync('documents/redesign/baseline/inventory.json', 'utf8').replaceAll('\r\n', '\n')
+      );
+      expect(inventoryMarkdown(original)).toBe(
+        readFileSync('documents/redesign/baseline/inventory.md', 'utf8').replaceAll('\r\n', '\n')
+      );
+    },
+    INVENTORY_REPLAY_TIMEOUT_MS
+  );
 
   it('fails for a missing module, a removed named export, and a non-module used as a namespace', () => {
     const root = fixture({

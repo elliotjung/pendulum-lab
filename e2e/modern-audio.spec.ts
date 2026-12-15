@@ -19,7 +19,7 @@ test('modern audio toggles without errors and keeps the sim running', async ({ p
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
 
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
 
   // Enable audio via the real control (synthetic gesture).

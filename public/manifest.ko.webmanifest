@@ -1,10 +1,10 @@
 {
-  "name": "Pendulum Lab 비선형 동역학 실험실",
+  "name": "Pendulum Lab 배우기와 실험실",
   "short_name": "Pendulum Lab",
   "id": "./",
   "lang": "ko",
   "dir": "ltr",
-  "description": "검증된 수치 근거와 오프라인 실행을 지원하는 비선형 동역학 실험실입니다.",
+  "description": "진자 역학을 배우고 자유롭게 실험하세요. 오프라인에서도 이용할 수 있습니다.",
   "start_url": "./?source=pwa&lang=ko",
   "scope": "./",
   "display": "standalone",
@@ -46,15 +46,15 @@
   ],
   "shortcuts": [
     {
-      "name": "시뮬레이터 열기",
-      "short_name": "시뮬레이터",
-      "url": "./?audience=beginner&tab=lab&lang=ko",
+      "name": "배우기 열기",
+      "short_name": "배우기",
+      "url": "./app.html?lang=ko#/learn",
       "icons": [{ "src": "./icons/pendulum-lab-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "연구 작업공간 열기",
-      "short_name": "연구",
-      "url": "./?audience=research&tab=research&lang=ko",
+      "name": "실험실 열기",
+      "short_name": "실험실",
+      "url": "./app.html?lang=ko#/lab",
       "icons": [{ "src": "./icons/pendulum-lab-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

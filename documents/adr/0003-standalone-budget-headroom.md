@@ -1,23 +1,56 @@
 # ADR 0003: Standalone budget headroom exception and ratchet
 
 - Status: Accepted
-- Scope: the portable `file://` release artifact for the 10.36 release line
+- Scope: the Learn/Lab portable `file://` artifact and the legacy rollback artifact
 - Decision owner: repository maintainer
 - Review trigger: any standalone raw/gzip budget increase or a move below the 85% target
 
 ## Context
 
-The standalone build is intentionally a self-contained offline application. It
-contains the application JavaScript and CSS in one HTML file and ships worker
-fallback files beside it. At the audited baseline, raw and gzip use more than
-85% of their ceilings. Raising the ceilings without attribution would hide
-growth; removing advanced panels only from the offline build would make the
-standalone and hosted products behave differently.
+The portable release is a self-contained offline application. The Learn/Lab
+artifact contains its application JavaScript, CSS, and worker programs in one
+HTML file. The legacy rollback keeps the original HTML and worker fallback
+packaging. Size decisions use exact artifact attribution and preserve the
+offline workflows available in each product.
 
 The preferred outcome remains raw and gzip usage at or below 85%. That outcome
 is not claimed for the current release line.
 
-## Decision
+## Learn/Lab cutover in S29
+
+The maintainer delegated the size decision during the S29 continuation. The
+cutover keeps one double-clickable file with the same Learn/Lab workflows
+available offline. It adds eight courses and 86 lessons, the new workspaces,
+and the worker programs that execute their experiments and research workflows.
+
+| Artifact | Raw bytes | Gzip bytes | Brotli bytes |
+| --- | ---: | ---: | ---: |
+| Retained legacy artifact before the accessibility change | 1,473,043 | 445,436 | 347,112 |
+| S29 legacy rollback with accessible control name | 1,472,207 | 445,293 | 346,979 |
+| Initial S29 Learn/Lab file | 5,893,912 | 3,072,899 | 2,782,979 |
+| Optimized S29 Learn/Lab file | 4,147,328 | 1,756,979 | 1,493,722 |
+| **Learn/Lab absolute ceilings** | **4,200,000** | **1,780,000** | **1,510,000** |
+
+The optimized file stores repeated byte ranges from 25 worker programs once.
+It reconstructs the original programs at startup and creates each worker URL
+when requested. The optimized HTML SHA-256
+is `d5ac1095917e1bff44b5ab6d735e6252a5317bd921cbe9001422c09c7fd0bcda`.
+
+Delayed worker initialization helps startup. The file still needs to carry the
+full programs. A worker-free sizing probe exceeded the legacy caps by itself.
+Further minification and shared-module experiments remained above the legacy
+caps. Native Brotli decoding did not work on all supported engines in the
+portable smoke environment. Moving code into companion files or requiring a
+previous PWA installation changes the portable delivery contract. The chosen
+packing preserves the delivery contract and saves 1,315,920 gzip bytes from
+the first Learn/Lab candidate.
+
+The existing hosted ceilings stay in effect. The budget command gates the new
+HTML against the absolute ceilings above and requires exact attribution for
+the built file. The 85% headroom target remains open. Artifact measurements and
+the before/after attribution reports are indexed in the [S29 execution record](../redesign/stage-runs/S29-progress.md).
+
+## Legacy rollback decision
 
 The current exception is bounded to these ceilings:
 
@@ -27,12 +60,13 @@ The current exception is bounded to these ceilings:
 | Standalone HTML gzip | 445,440 bytes |
 | Standalone HTML Brotli | 368,640 bytes |
 
-`scripts/bundle-budget.ts` must fail above those ceilings. When raw or gzip is
-above 85%, it must also require this accepted ADR and a complete
-`reports/standalone-byte-attribution.json` whose artifact hash and byte count
-match the exact HTML being gated. The attribution report separates exact HTML
-payload classes and provides a same-source modular-build role proxy so the next
-optimization starts with measured contributors.
+The rollback smoke enforces these ceilings against the legacy HTML. The S29
+rollback includes a localized accessible name for the experiment-goal selector.
+It omits Open Graph and Twitter metadata from the local file, which keeps the
+new label within the original ceiling. The hosted legacy entry retains that
+metadata. The retained legacy artifact remains the reference measurement. The
+attribution report for the Learn/Lab budget separates exact HTML payload
+classes and includes a same-source modular-build role proxy.
 
 ### 2026-08-28 gzip ratchet record
 

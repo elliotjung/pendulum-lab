@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
  * across reloads, and is reversible from the "\" keyboard shortcut.
  */
 test('side-panel toggle collapses, persists, and restores', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   const labControls = page.locator('#tab-lab .controls');
@@ -59,7 +59,7 @@ test('side-panel toggle collapses, persists, and restores', async ({ page }) => 
 });
 
 test('side-panel motion reverses cleanly under rapid toggles', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   const toggle = page.locator('#panelToggle');
@@ -81,7 +81,7 @@ test('side-panel motion reverses cleanly under rapid toggles', async ({ page }) 
 
 test('side-panel honors reduced motion without leaving transient state', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   const toggle = page.locator('#panelToggle');
@@ -97,7 +97,7 @@ test('side-panel honors reduced motion without leaving transient state', async (
 });
 
 test('side-panel and accordion arrows do not restart the live lab simulation', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
   // Establish a meaningful time lead before either layout mutation. With the
   // default 1× real-time clock, a reset cannot regain this lead inside the

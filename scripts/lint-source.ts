@@ -7,7 +7,7 @@ interface Finding {
 }
 
 const SOURCE_ROOTS = ['src', 'scripts', 'tests', 'e2e'];
-const ROOT_TEXT_FILES = ['app.html'];
+const ROOT_TEXT_FILES = ['app.html', 'next.html', 'legacy.html'];
 const TEXT_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.mjs', '.html']);
 const REQUIRED_ROOT_FILES = ['LICENSE', 'CITATION.cff'];
 const AUDIT_TOOL_ALLOWLIST = /scripts[\\/](audit-legacy|worldclass-scorecard|lint-source)\.ts$/;

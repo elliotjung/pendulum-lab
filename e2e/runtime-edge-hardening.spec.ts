@@ -27,7 +27,7 @@ async function chromaticTracePixels(image: Buffer): Promise<number> {
 
 test('mobile Lab keeps essential live controls ahead of the student plot dashboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?audience=student&tab=lab');
+  await page.goto('/legacy.html?audience=student&tab=lab');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
 
   const main = await page.locator('#main').boundingBox();
@@ -51,7 +51,7 @@ test('mobile Lab keeps essential live controls ahead of the student plot dashboa
 test('transferred side-plot canvases keep their worker backend and disclose the page-lifetime lock', async ({
   page
 }) => {
-  await page.goto('/?audience=student&tab=lab');
+  await page.goto('/legacy.html?audience=student&tab=lab');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
   await expect
     .poll(() =>
@@ -99,7 +99,7 @@ test('transferred side-plot canvases keep their worker backend and disclose the 
 });
 
 test('worker-rendered phase portrait stays visible for a long high-energy rotating trajectory', async ({ page }) => {
-  await page.goto('/?audience=student&tab=lab');
+  await page.goto('/legacy.html?audience=student&tab=lab');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
   await page.locator('[data-preset="whirling"]').click();
   await page.locator('#timeMode').selectOption('deterministic');

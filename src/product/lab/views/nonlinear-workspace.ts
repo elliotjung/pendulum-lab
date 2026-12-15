@@ -94,8 +94,7 @@ export function createNonlinearWorkspace(document: Document, system: SystemDefin
       'p',
       'lab-muted',
       '화면을 떠나면 계산을 종료합니다. 저장하거나 보관한 초기조건은 그대로 유지합니다.'
-    ),
-    link(document, '기존 앱 열기', './app.html')
+    )
   );
   if (warning) view.append(element(document, 'p', 'lab-preview-note', warning));
   if (experiment)

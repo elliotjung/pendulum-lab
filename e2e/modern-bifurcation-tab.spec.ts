@@ -6,7 +6,7 @@ import { openModernTab } from './shell';
  * cancellable chunks and render it to #bifCanvas.
  */
 test('modern Bifurcation tab sweeps g and renders the diagram', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'bifurc', '#tab-bifurc');
 
   // Small/fast sweep for the test.
@@ -33,7 +33,7 @@ test('modern Bifurcation tab sweeps g and renders the diagram', async ({ page })
 });
 
 test('Bifurcation tab: driven-orbit Floquet & symmetry-breaking pitchfork', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'bifurc', '#tab-bifurc');
 
   // Floquet: trace the branch to the default A and report stability + multipliers.
@@ -63,7 +63,7 @@ test('Bifurcation tab: driven-orbit Floquet & symmetry-breaking pitchfork', asyn
 });
 
 test('Bifurcation tab: Neimark–Sacker invariant circle is continued and drawn', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'bifurc', '#tab-bifurc');
 
   await page.evaluate(() => document.getElementById('bifTorus')?.click());

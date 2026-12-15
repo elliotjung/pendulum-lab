@@ -7,7 +7,7 @@ test('ZIP research bundle downloads with expected layout, binary PNGs, and valid
   await page.addInitScript(() => {
     window.localStorage.removeItem('pendulum-lab/research-workbench/v1');
   });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   // Let the lab draw a few frames so canvases have content for binary figures.
   await page.waitForTimeout(600);

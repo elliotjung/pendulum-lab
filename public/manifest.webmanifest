@@ -4,7 +4,7 @@
   "id": "./",
   "lang": "en",
   "dir": "ltr",
-  "description": "Offline-capable nonlinear dynamics laboratory with validated numerical evidence.",
+  "description": "Learn pendulum dynamics and run your own experiments, online or offline.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
@@ -46,15 +46,15 @@
   ],
   "shortcuts": [
     {
-      "name": "Open simulator",
-      "short_name": "Simulator",
-      "url": "./?audience=beginner&tab=lab",
+      "name": "Open Learn",
+      "short_name": "Learn",
+      "url": "./app.html?lang=en#/learn",
       "icons": [{ "src": "./icons/pendulum-lab-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Open research workspace",
-      "short_name": "Research",
-      "url": "./?audience=research&tab=research",
+      "name": "Open Laboratory",
+      "short_name": "Laboratory",
+      "url": "./app.html?lang=en#/lab",
       "icons": [{ "src": "./icons/pendulum-lab-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

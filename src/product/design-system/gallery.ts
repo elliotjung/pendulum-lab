@@ -13,7 +13,7 @@ export function mountApplication(root: HTMLElement) {
   const skip = link(document, '본문으로 건너뛰기', '#gallery-main', 'product-skip-link');
   const header = element(document, 'header', 'ds-gallery-header');
   const theme = createThemeControl(document, 'gallery-theme');
-  header.append(link(document, 'Pendulum Lab', './next.html#/learn', 'product-brand'), theme.element);
+  header.append(link(document, 'Pendulum Lab', '?#/learn', 'product-brand'), theme.element);
   const main = element(document, 'main', 'ds-gallery');
   main.id = 'gallery-main';
   main.tabIndex = -1;
@@ -250,7 +250,7 @@ export function mountApplication(root: HTMLElement) {
   grid.append(basics.element, fields.element, choices.element, feedback.element, modalSection.element, layout.element);
   const footer = element(document, 'footer', 'product-footer');
   footer.append(
-    link(document, '배우기로 돌아가기', './next.html#/learn'),
+    link(document, '배우기로 돌아가기', '?#/learn'),
     element(document, 'p', '', '테마는 현재 화면에만 적용됩니다. 새로고침하면 밝은 테마로 시작합니다.')
   );
   const skipToMain = (event: MouseEvent) => {

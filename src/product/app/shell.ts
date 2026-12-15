@@ -17,7 +17,7 @@ export function createShell(root: HTMLElement, document: Document): ProductShell
   const header = element(document, 'header', 'product-header');
   const identity = element(document, 'div', 'product-identity');
   const brand = link(document, 'Pendulum Lab', '#/learn', 'product-brand');
-  identity.append(brand, element(document, 'span', 'product-preview-label', '새 공간 미리보기'));
+  identity.append(brand);
 
   const navigation = element(document, 'nav', 'product-navigation');
   navigation.setAttribute('aria-label', '주요 공간');
@@ -25,19 +25,13 @@ export function createShell(root: HTMLElement, document: Document): ProductShell
   const labLink = link(document, '실험실', '#/lab', 'product-space-link');
   navigation.append(learnLink, labLink);
   const theme = createThemeControl(document, 'product-theme');
-  header.append(
-    identity,
-    navigation,
-    theme.element,
-    link(document, '기존 앱 열기', './app.html', 'product-legacy-link')
-  );
+  header.append(identity, navigation, theme.element);
 
   const outlet = element(document, 'main', 'product-main');
   outlet.id = 'product-main';
   outlet.tabIndex = -1;
   const footer = element(document, 'footer', 'product-footer');
-  footer.append(element(document, 'p', '', 'Pendulum Lab · 움직임을 이해하고, 질문을 실험으로.'));
-  footer.append(link(document, '컴포넌트 갤러리', './next.html?gallery=components'));
+  footer.append(link(document, '컴포넌트 갤러리', '?gallery=components'));
   const commands = createProductCommandPalette(document, root);
   const locale = createProductLocaleControl(document, root);
   const browserApi = createProductBrowserApiControl(document);

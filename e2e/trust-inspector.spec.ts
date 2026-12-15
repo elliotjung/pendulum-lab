@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('Trust Inspector opens from result badges and exposes reproducibility fields', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernTabs?: unknown }).__modernTabs));
   await page.waitForFunction(() =>
     Boolean((window as unknown as { __modernShell?: { switchTo?: unknown } }).__modernShell?.switchTo)

@@ -97,8 +97,7 @@ export function createChainWorkspace(
       'p',
       'lab-muted',
       '기존 물리 엔진으로 계산합니다. θ는 아래 수직선 기준 절대각이며, 모든 링크의 운동·위치에너지를 합산합니다. 화면 이동 시 계산을 종료하고 설정만 보존합니다.'
-    ),
-    link(document, '기존 앱 열기', './app.html')
+    )
   );
   if (warning) view.append(element(document, 'p', 'lab-preview-note', warning));
   if (legacyContext.warning) view.append(element(document, 'p', 'lab-preview-note', legacyContext.warning));

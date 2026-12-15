@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('main trajectory OffscreenCanvas opt-in renders or safely retains Canvas2D', async ({ page, browserName }) => {
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
-  await page.goto('/?mainCanvasWorker=1&webglTrail=1', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?mainCanvasWorker=1&webglTrail=1', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
 
   const first = await page.evaluate(() => {
@@ -39,7 +39,7 @@ test('cinematic WebGL2 trail opt-in executes the batched backend in Chromium', a
     browserName !== 'chromium',
     'WebGL2 promotion probe is Chromium-specific; other engines retain Canvas2D fallback.'
   );
-  await page.goto('/?webglTrail=1', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?webglTrail=1', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
   await page.evaluate(() => {
     const select = document.getElementById('qualityMode') as HTMLSelectElement | null;

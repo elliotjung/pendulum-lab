@@ -39,7 +39,10 @@ describe('PWA assets', () => {
     expect(manifest.lang).toBe('en');
     expect(manifest.icons?.map((icon) => icon.sizes)).toEqual(['192x192', '512x512', 'any']);
     expect(manifest.icons?.at(-1)).toMatchObject({ src: './icons/pendulum-lab-maskable.svg', purpose: 'maskable' });
-    expect(manifest.shortcuts).toHaveLength(2);
+    expect(manifest.shortcuts).toEqual([
+      expect.objectContaining({ url: './app.html?lang=en#/learn' }),
+      expect.objectContaining({ url: './app.html?lang=en#/lab' })
+    ]);
     expect(pngDimensions(await readFile('public/icons/pendulum-lab-192.png'))).toEqual([192, 192]);
     expect(pngDimensions(await readFile('public/icons/pendulum-lab-512.png'))).toEqual([512, 512]);
   });
@@ -62,7 +65,6 @@ describe('PWA assets', () => {
     expect(source).toContain("url.search = ''");
     expect(source).toContain('const BUILD_ASSETS = [/* __BUILD_ASSETS__ */]');
     const buildConfig = await readFile('vite.config.ts', 'utf8');
-    expect(buildConfig).toContain("fileName.startsWith('assets/')");
     expect(buildConfig).toContain("replace('/* __BUILD_ASSETS__ */'");
   });
 
@@ -111,6 +113,7 @@ describe('PWA assets', () => {
       lang?: string;
       start_url?: string;
       screenshots?: unknown[];
+      shortcuts?: unknown[];
     };
     expect(english.screenshots).toContainEqual(
       expect.objectContaining({
@@ -122,6 +125,10 @@ describe('PWA assets', () => {
     expect(korean).toMatchObject({ id: './', lang: 'ko' });
     expect(korean.start_url).toContain('lang=ko');
     expect(korean.screenshots).toHaveLength(1);
+    expect(korean.shortcuts).toEqual([
+      expect.objectContaining({ url: './app.html?lang=ko#/learn' }),
+      expect.objectContaining({ url: './app.html?lang=ko#/lab' })
+    ]);
   });
 
   test('Cloudflare mirror opts into the isolation headers required by SAB', async () => {

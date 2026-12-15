@@ -85,8 +85,7 @@ export function createSpatialWorkspace(document: Document, system: SystemDefinit
       'p',
       'lab-muted',
       '오른손 xyz 좌표계: y는 위쪽, 중력은 −y입니다. 카메라 회전은 관찰 방향만 바꿉니다. 화면 이동 시 계산을 종료하고 초기조건만 보존합니다.'
-    ),
-    link(document, '기존 앱 열기', './app.html')
+    )
   );
   if (warning) view.append(element(document, 'p', 'lab-preview-note', warning));
   if (experiment)

@@ -15,7 +15,7 @@ type Counts = {
 };
 
 const rootDirs = ['js', 'src', 'css'];
-const rootFiles = ['app.html'];
+const rootFiles = ['app.html', 'next.html', 'legacy.html'];
 const standaloneFiles: string[] = [];
 const weights: Counts = {
   innerHTML: 2,

@@ -12,7 +12,7 @@ function runtimeStateHash(state: readonly number[]): string {
 
 test('simulation runs, switches tabs, exports, and runs validation', async ({ page }, testInfo) => {
   test.setTimeout(90_000);
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: /Pendulum Lab/i })).toBeVisible();
 
   // The modern Lab drives the simulation (no legacy runtime).
@@ -121,7 +121,7 @@ test('simulation runs, switches tabs, exports, and runs validation', async ({ pa
 });
 
 test('replay scrubber has a stable live sentinel and rewinds synchronously', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
   const scrubber = page.locator('#scrubber');
   const scrubValue = page.locator('#scrubVal');

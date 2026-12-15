@@ -1,15 +1,11 @@
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { copyFile, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { writeRollbackPwaManifests } from './scripts/redesign/rollback-pwa';
 
 /**
- * In dev, the live module shell lives in `app.html` (it loads `src/main.ts`
- * with HMR). The physical root `index.html` is the self-contained, double-click
- * portable build produced by `npm run build:standalone`. This middleware makes
- * the dev server serve the live `app.html` at `/` (and `/index.html`) so the
- * dev experience and Playwright E2E (which navigate to `/`) always exercise the
- * current source rather than the prebuilt portable file.
+ * In dev, serve the Learn/Lab app at the same URLs as the packaged web build.
  */
 function serveAppShellAtRoot(): Plugin {
   return {
@@ -30,27 +26,39 @@ function serveAppShellAtRoot(): Plugin {
 
 /** Stamp the public service-worker template with the exact emitted bundle. */
 function stampServiceWorkerRevision(): Plugin {
-  let revision = 'development';
-  let buildAssets: string[] = [];
+  let rollback = false;
   return {
     name: 'stamp-service-worker-revision',
     apply: 'build',
-    generateBundle(_options, bundle) {
-      const hash = createHash('sha256');
-      for (const file of Object.values(bundle).sort((a, b) => a.fileName.localeCompare(b.fileName))) {
-        hash.update(file.fileName);
-        hash.update(file.type === 'chunk' ? file.code : typeof file.source === 'string' ? file.source : file.source);
-      }
-      revision = hash.digest('hex').slice(0, 16);
-      buildAssets = Object.values(bundle)
-        .map((file) => file.fileName)
-        .filter((fileName) => fileName.startsWith('assets/'))
-        .sort((a, b) => a.localeCompare(b))
-        .map((fileName) => `./${fileName}`);
+    configResolved(config) {
+      rollback = config.mode === 'legacy-rollback';
     },
     async writeBundle(options) {
       const outputDirectory = resolve(process.cwd(), options.dir ?? 'dist');
+      if (rollback) {
+        await copyFile(resolve(outputDirectory, 'legacy.html'), resolve(outputDirectory, 'app.html'));
+        await writeRollbackPwaManifests(outputDirectory);
+      }
+      // Vite can remove empty HTML wrapper chunks after generateBundle hooks run.
+      // Cache the files actually written, because a missing URL aborts installation.
+      const buildAssets = (await readdir(resolve(outputDirectory, 'assets'), { withFileTypes: true }))
+        .filter((entry) => entry.isFile())
+        .map((entry) => `./assets/${entry.name}`)
+        .sort();
       const template = await readFile(resolve(process.cwd(), 'public/sw.js'), 'utf8');
+      const hash = createHash('sha256').update(template);
+      for (const path of [
+        'app.html',
+        'next.html',
+        'legacy.html',
+        'manifest.webmanifest',
+        'manifest.ko.webmanifest',
+        ...buildAssets
+      ]) {
+        hash.update(path);
+        hash.update(await readFile(resolve(outputDirectory, path)));
+      }
+      const revision = hash.digest('hex').slice(0, 16);
       const worker = template
         .replaceAll('__BUILD_REVISION__', revision)
         .replace('/* __BUILD_ASSETS__ */', buildAssets.map((asset) => JSON.stringify(asset)).join(', '));
@@ -87,14 +95,41 @@ export default defineConfig({
       ].join('; ')
     }
   },
+  worker: {
+    format: 'es',
+    rolldownOptions: {
+      output: {
+        // Bound hosted worker chunks while preserving module initialization order.
+        // The file:// build retains its separate classic-worker configuration.
+        strictExecutionOrder: true,
+        codeSplitting: {
+          groups: [
+            {
+              name: 'worker-runtime',
+              test: /[/\\](?:src|node_modules)[/\\]/,
+              minSize: 25_000,
+              maxSize: 275_000
+            }
+          ]
+        }
+      }
+    }
+  },
   build: {
     sourcemap: false,
-    modulePreload: { polyfill: true },
+    modulePreload: {
+      polyfill: true,
+      resolveDependencies(_filename, dependencies, { hostId, hostType }) {
+        // The recovery shell can use its normal module imports without eager HTML hints.
+        return hostType === 'html' && hostId === 'legacy.html' ? [] : dependencies;
+      }
+    },
     target: 'es2022',
     rollupOptions: {
       input: {
         app: 'app.html',
         next: 'next.html',
+        legacy: 'legacy.html',
         reviewer: 'reviewer.html'
       },
       output: {

@@ -3,7 +3,7 @@ import { openModernTab } from './shell';
 
 test('analysis superpack: Wada convergence, Melnikov, fixed point, shadowing', async ({ page }) => {
   test.setTimeout(150_000);
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchSuperpackCard');
 
   // Melnikov: synchronous, instant.

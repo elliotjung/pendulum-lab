@@ -4,7 +4,7 @@ import { openModernTab } from './shell';
 test.use({ viewport: { width: 390, height: 844 } });
 
 test('Research+ exposes sensor capture and deterministic physics surfaces on a narrow viewport', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#tab-research');
 
   await expect(page.getByTestId('research-camera-card')).toBeVisible();

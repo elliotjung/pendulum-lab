@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('core controls and canvases expose accessible names', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('canvas[role="img"]').first()).toBeVisible();
   await expect(page.locator('button[aria-label]').first()).toBeVisible();
   const viewport = await page.locator('meta[name="viewport"]').getAttribute('content');
@@ -13,7 +13,7 @@ test('core controls and canvases expose accessible names', async ({ page }) => {
 
 test('dynamic canvases and rail controls receive stable accessible names', async ({ page }) => {
   test.setTimeout(90_000);
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await page.locator('.rail-menu-button[data-rail-section-button="analysis"]').click();
@@ -35,7 +35,7 @@ test('dynamic canvases and rail controls receive stable accessible names', async
 
 test('the 3D workspace deep link exposes an accessible canvas', async ({ page }) => {
   test.setTimeout(60_000);
-  await page.goto('/?audience=research&tab=lab3d', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?audience=research&tab=lab3d', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
   await expect(page.locator('#r3Canvas')).toHaveAttribute('role', 'img');
   await expect(page.locator('#r3Canvas')).toHaveAttribute('aria-label', /Rope pendulum/i);
@@ -43,7 +43,7 @@ test('the 3D workspace deep link exposes an accessible canvas', async ({ page })
 
 test('diagnostics drawer manages keyboard focus and system accessibility preferences', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active' });
-  await page.goto('/?audience=student');
+  await page.goto('/legacy.html?audience=student');
   await expect(page.locator('body')).toHaveAttribute('data-audience-mode', 'student');
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   expect(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)).toBe(true);

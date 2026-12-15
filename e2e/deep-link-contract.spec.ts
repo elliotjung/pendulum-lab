@@ -4,9 +4,12 @@ import { waitForModernShell } from './shell';
 test.describe.configure({ timeout: 120_000 });
 
 test('Landing parameters restore exact controls and canonicalize velocity aliases', async ({ page }) => {
-  await page.goto('/?goal=explore&audience=beginner&lang=en&tab=lab&th1=2.18&th2=2.64&w1=3.1&w2=-2.4&g=9.81', {
-    waitUntil: 'domcontentloaded'
-  });
+  await page.goto(
+    '/legacy.html?goal=explore&audience=beginner&lang=en&tab=lab&th1=2.18&th2=2.64&w1=3.1&w2=-2.4&g=9.81',
+    {
+      waitUntil: 'domcontentloaded'
+    }
+  );
   await waitForModernShell(page);
 
   await expect(page.locator('body')).toHaveAttribute('data-audience-mode', 'beginner');
@@ -26,12 +29,12 @@ test('Landing parameters restore exact controls and canonicalize velocity aliase
 });
 
 test('Landing goals choose a safe workspace only when tab is absent', async ({ page }) => {
-  await page.goto('/?goal=classroom&audience=student&lang=ko', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?goal=classroom&audience=student&lang=ko', { waitUntil: 'domcontentloaded' });
   await waitForModernShell(page);
   await expect(page.locator('.tab[data-tab="lyap"]')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#tab-lyap')).toHaveClass(/active/);
 
-  await page.goto('/?goal=classroom&audience=student&tab=lab', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?goal=classroom&audience=student&tab=lab', { waitUntil: 'domcontentloaded' });
   await waitForModernShell(page);
   await expect(page.locator('.tab[data-tab="lab"]')).toHaveAttribute('aria-selected', 'true');
 });

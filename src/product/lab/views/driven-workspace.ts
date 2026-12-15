@@ -83,8 +83,7 @@ export function createDrivenWorkspace(document: Document, system: SystemDefiniti
       'p',
       'lab-muted',
       '시간은 s, 길이는 m, 각도는 rad입니다. 역진자·cart-pole의 θ=0은 수직 위, 나머지 진자의 θ=0은 수직 아래입니다. 화면 이동 시 계산을 종료하고 초기조건만 보존합니다.'
-    ),
-    link(document, '기존 앱 열기', './app.html')
+    )
   );
   if (warning) view.append(element(document, 'p', 'lab-preview-note', warning));
   if (experiment)

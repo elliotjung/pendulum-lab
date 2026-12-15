@@ -431,6 +431,9 @@ function refreshWorkflow(): void {
   const usesEnsemble = recipe.perturbation.count > 0;
   const step = readStep();
   const copy = STEP_COPY[step];
+  const goal = document.getElementById('experimentGoal');
+  const goalLabel = local({ en: 'Experiment goal', ko: '실험 목표' });
+  if (goal && goal.getAttribute('aria-label') !== goalLabel) goal.setAttribute('aria-label', goalLabel);
   const title = document.getElementById('guidedExperimentTitle');
   const intro = title?.nextElementSibling;
   if (title) title.textContent = local(recipe.title);

@@ -19,7 +19,7 @@ interface WorkspaceProbeWindow extends Window {
 }
 
 async function openWorkbench(page: Page): Promise<void> {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchWorkbench');
 }
 

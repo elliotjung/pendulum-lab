@@ -7,7 +7,7 @@ import { openModernTab } from './shell';
  * and fill the result fields + draw the spectrum canvas.
  */
 test('modern Lyapunov tab computes and renders the full spectrum', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'lyap', '#tab-lyap');
   await page.waitForFunction(() =>
     Boolean((window as unknown as { __modernTabs?: { lyapunov?: unknown } }).__modernTabs?.lyapunov)

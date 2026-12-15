@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
  * pointer off the menu must close it so the simulator is visible again.
  */
 test('rail submenu closes when the pointer leaves after selecting a tab', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   // Open the Analysis section and click a submenu tab.
@@ -33,7 +33,7 @@ test('rail submenu closes when the pointer leaves after selecting a tab', async 
 });
 
 test('rail submenu also closes on pointer-leave without a click', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await page.locator('.rail-menu-button[data-rail-section-button="chaos"]').click();
@@ -46,7 +46,7 @@ test('rail submenu also closes on pointer-leave without a click', async ({ page 
 });
 
 test('moving from the button into the submenu across the gap keeps it open', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   const button = page.locator('.rail-menu-button[data-rail-section-button="analysis"]');

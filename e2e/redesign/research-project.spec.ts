@@ -249,7 +249,7 @@ test.describe('S24 research project and reproducible package', () => {
   test('real legacy research export opens through the compatibility adapter without losing any original member', async ({
     page
   }) => {
-    await page.goto('/app.html');
+    await page.goto('/legacy.html');
     await openModernTab(page, 'research', '#researchWorkbench');
     const started = page.waitForEvent('download');
     await page.locator('#rwExportBundleZip').click();

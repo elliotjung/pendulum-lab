@@ -6,7 +6,7 @@ test('long-run: simulation stays healthy and the performance budget panel report
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   // Let the live simulation run for a sustained window (soak slice).

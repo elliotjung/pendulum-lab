@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
  */
 
 test('rail palette launcher opens the command palette', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   const launcher = page.locator('.rail-palette-launcher');
@@ -21,7 +21,7 @@ test('rail palette launcher opens the command palette', async ({ page }) => {
 });
 
 test('command palette uses one modal and closes from search actions', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await page.locator('.rail-menu-button[data-rail-section-button="govern"]').click();
@@ -52,7 +52,7 @@ test('command palette uses one modal and closes from search actions', async ({ p
 });
 
 test('rail search and mode controls do not overlap', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   const layout = await page.evaluate(() => {
@@ -108,7 +108,7 @@ test('rail search and mode controls do not overlap', async ({ page }) => {
 });
 
 test('focusing a rail section button opens its submenu for keyboard users', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await page.locator('.rail-menu-button[data-rail-section-button="analysis"]').focus();
@@ -118,7 +118,7 @@ test('focusing a rail section button opens its submenu for keyboard users', asyn
 });
 
 test('the guide locale switch rewrites descriptions, hints, and tooltips in Korean', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   const labDesc = page.locator('#rail-panel-sim .tab[data-tab="lab"] .tab-desc');
@@ -183,7 +183,7 @@ test('first real visit walks through the onboarding tour once', async ({ page, b
   });
   // Reduced motion keeps the tour and chooser stable on every engine.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   // A returning visitor with a saved mode lands directly in the workspace;

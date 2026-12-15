@@ -45,7 +45,7 @@ test('S28 previews exact UTF-8 backup, explicitly adopts a restart and restores 
 }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/app.html?audience=research&tab=lab');
+  await page.goto('/legacy.html?audience=research&tab=lab');
   await waitForModernShell(page);
   const original = await page.evaluate((snapshot) => {
     const lab = (window as unknown as { __modernLab: LegacyLab }).__modernLab;
@@ -100,7 +100,7 @@ test('S28 previews exact UTF-8 backup, explicitly adopts a restart and restores 
     .poll(async () => Number(await page.locator('#lab-time').getAttribute('data-time')))
     .toBeCloseTo(1.503, 10);
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual(storedBefore);
-  await page.goto('/app.html?audience=research&tab=lab');
+  await page.goto('/legacy.html?audience=research&tab=lab');
   await waitForModernShell(page);
   const restored = await page.evaluate(() => {
     const lab = (window as unknown as { __modernLab: LegacyLab }).__modernLab;
@@ -161,7 +161,7 @@ test('S28 keeps legacy share, expansion and Landing links recoverable without re
     expect((await download(page, '원본 백업 다운로드')).toString('utf8')).toBe(input);
     await expect(page.getByRole('link', { name: '기존 앱에서 원본 복구하기', exact: true })).toHaveAttribute(
       'href',
-      './app.html'
+      './legacy.html'
     );
     await expect(page).toHaveURL(/#\/lab$/);
   }

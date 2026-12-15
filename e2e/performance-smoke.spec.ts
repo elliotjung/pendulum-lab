@@ -15,7 +15,7 @@ test('lab performance diagnostics stay healthy during a short run', async ({ pag
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
   await page.waitForTimeout(3500);
 
@@ -51,7 +51,7 @@ test('lab performance diagnostics stay healthy during a short run', async ({ pag
 });
 
 test('lab heap usage does not grow unbounded when heap metrics are available', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernLab?: unknown }).__modernLab));
   await page.waitForTimeout(1000);
 

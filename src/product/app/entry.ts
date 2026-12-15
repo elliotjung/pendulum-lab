@@ -1,4 +1,5 @@
 import { bootstrap, showBootstrapError } from './bootstrap';
+import { registerProductWorker } from './pwa';
 
 const root = document.getElementById('product-root');
 if (root) {
@@ -10,5 +11,7 @@ if (root) {
         ? import('../design-system/gallery')
         : import('./application'),
     showError: () => showBootstrapError(root, window)
+  }).then((application) => {
+    if (application) void registerProductWorker(window);
   });
 }

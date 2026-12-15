@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('Theory deep link runs the bounded Euler-Lagrange/Hamiltonian comparison', async ({ page }) => {
-  await page.goto('/?audience=student&tab=theory');
+  await page.goto('/legacy.html?audience=student&tab=theory');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await expect(page.locator('#tab-theory')).toHaveClass(/active/);
@@ -40,7 +40,7 @@ test('Theory deep link runs the bounded Euler-Lagrange/Hamiltonian comparison', 
 });
 
 test('Lab controls link directly to the governing theory and measured-order evidence', async ({ page }) => {
-  await page.goto('/?audience=student&tab=lab&lang=en');
+  await page.goto('/legacy.html?audience=student&tab=lab&lang=en');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   await expect(page.locator('#m2TheoryLink')).toHaveAttribute('href', '?tab=theory#theory-mass-matrix-eom');

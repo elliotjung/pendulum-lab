@@ -15,7 +15,7 @@
   ],
   "blockedStage": null,
   "activeStage": 29,
-  "activeStageCheckpoint": "S29-start",
+  "activeStageCheckpoint": "S29-verify",
   "reviewGates": [7, 9, 17, 24, 28],
   "approvedReviewGates": [7, 9, 17, 24, 28],
   "notes": [

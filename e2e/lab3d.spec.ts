@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { openModernTab } from './shell';
 
 test('3D lab: rope pendulum goes slack with warnings and tension readout', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'lab3d', '#lab3dRopeCard');
 
   // θ0 = 2.5 rad above horizontal at rest: string cannot hold — slack immediately.
@@ -27,7 +27,7 @@ test('3D lab: rope pendulum goes slack with warnings and tension readout', async
 });
 
 test('3D lab: double string pendulum exposes tension-gated hybrid dynamics', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'lab3d', '#lab3dDoubleStringCard');
 
   await page.locator('#ds3Reset').click();
@@ -45,7 +45,7 @@ test('3D lab: double string pendulum exposes tension-gated hybrid dynamics', asy
 
 test('3D lab: spherical double pendulum runs in 3D and conserves E and Lz', async ({ page }) => {
   test.setTimeout(60_000);
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'lab3d', '#lab3dChainCard');
 
   await page.locator('#d3Reset').click();
@@ -85,7 +85,7 @@ test('3D lab: spherical double pendulum runs in 3D and conserves E and Lz', asyn
 
 test('3D lab: spherical pendulum conserves E and Lz, orbit camera rotates, snapshot exports', async ({ page }) => {
   test.setTimeout(60_000);
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'lab3d', '#lab3dSphereCard');
 
   await page.locator('#s3Reset').click();

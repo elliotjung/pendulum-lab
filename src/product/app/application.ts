@@ -1,6 +1,7 @@
 import { createErrorView } from './errors';
 import { createRouter } from './router';
 import { createShell } from './shell';
+import { legacyLinkAtEntry } from '../persistence/legacy-link-address';
 import type { ProductSpace, RouteModule } from './types';
 
 const loaders: Record<ProductSpace, () => Promise<RouteModule>> = {
@@ -18,7 +19,7 @@ export function mountApplication(root: HTMLElement, window: Window) {
   const router = createRouter({
     document,
     port: {
-      readHash: () => window.location.hash,
+      readHash: () => (legacyLinkAtEntry(window.location) ? '#/lab' : window.location.hash),
       replaceHash: (hash) => window.history.replaceState(window.history.state, '', hash),
       subscribe: (listener) => {
         window.addEventListener('hashchange', listener);

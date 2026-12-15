@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('fresh guided Lab progresses from reference to one perturbation to the remembered ensemble', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#th1')).toHaveAttribute('data-precision-canonical', '2');
   await expect(page.locator('#th2')).toHaveAttribute('data-precision-canonical', '2.5');
   expect(
@@ -102,7 +102,7 @@ test('fresh guided Lab progresses from reference to one perturbation to the reme
 });
 
 test('reference-only goals skip invented ensemble steps and open their real diagnostic', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html', { waitUntil: 'domcontentloaded' });
   await page.getByTestId('experiment-goal').selectOption('energy-drift', { force: true });
 
   await expect(page.getByTestId('workflow-step')).toHaveValue('reference');
@@ -150,7 +150,7 @@ test('Landing handoff preserves off-step exact state, perturbation, unit, and wo
     workflowStep: 'measure',
     trajectoryStage: 'perturbed'
   });
-  await page.goto(`/?${query.toString()}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`/legacy.html?${query.toString()}`, { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('#handoffContinuity')).toContainText('Continuing your Landing experiment');
   await expect(page.getByTestId('experiment-goal')).toHaveValue('sensitive-dependence');
@@ -257,7 +257,7 @@ test('invalid Landing handoff values remain visible as rejected instead of mutat
     g: '21',
     deltaTheta: '0.0100001'
   });
-  await page.goto(`/?${query.toString()}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`/legacy.html?${query.toString()}`, { waitUntil: 'domcontentloaded' });
 
   expect(Math.abs(Number(await page.locator('#th1').getAttribute('data-precision-canonical')))).toBeLessThanOrEqual(
     Math.PI
@@ -275,7 +275,7 @@ test('an unknown Landing handoff schema is visible and fails closed', async ({ p
     th1: '1.25',
     deltaTheta: '0.001'
   });
-  await page.goto(`/?${query.toString()}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`/legacy.html?${query.toString()}`, { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('#th1')).toHaveAttribute('data-precision-canonical', '2');
   await expect(page.locator('#ensN')).toHaveValue('0');

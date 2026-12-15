@@ -121,8 +121,7 @@ export function createCoreWorkspace(
       'p',
       'lab-muted',
       '기존 물리 엔진으로 계산합니다. θ는 아래 수직선 기준 절대각입니다. 저장한 설정은 초기조건에서 재실행하며, 화면을 이동하면 계산을 멈춥니다.'
-    ),
-    link(document, '기존 앱 열기', './app.html')
+    )
   );
   if (storageWarning) view.append(element(document, 'p', 'lab-preview-note', storageWarning));
   if (legacyContext.warning) view.append(element(document, 'p', 'lab-preview-note', legacyContext.warning));

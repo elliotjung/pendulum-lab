@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
  * been replaced).
  */
 test('modern shell owns tab navigation', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await page.waitForFunction(() => Boolean((window as unknown as { __modernShell?: unknown }).__modernShell));
 
   // Switch through several tabs via the real rail buttons.

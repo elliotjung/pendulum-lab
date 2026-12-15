@@ -2,6 +2,7 @@ import { catalog } from '../../catalog';
 import { createLibrary, rememberSystem } from '../../lab/library';
 import { createWorkspace } from '../../lab/workspace';
 import { createLegacyMigrationPanel } from '../../persistence/legacy-migration-panel';
+import { legacyLinkAtEntry } from '../../persistence/legacy-link-address';
 import { element } from '../dom';
 import { createButton } from '../../design-system/primitives';
 import type { ResolvedRoute, RouteView } from '../types';
@@ -123,9 +124,12 @@ export function createView(context: ResolvedRoute, document: Document): RouteVie
   const { route, experiment } = context;
   if (route.kind === 'lab') {
     const element = createLibrary(document);
-    const migration = createLegacyMigrationPanel(document);
+    const legacySource = legacyLinkAtEntry(document.location);
+    const migration = createLegacyMigrationPanel(document, legacySource);
     const workspaceMigration = createWorkspaceImportEntry(document);
-    element.append(migration.element, workspaceMigration.element);
+    if (legacySource) element.insertBefore(migration.element, element.querySelector('.lab-filters'));
+    else element.append(migration.element);
+    element.append(workspaceMigration.element);
     return {
       element,
       title: '실험실',

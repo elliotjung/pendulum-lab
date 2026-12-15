@@ -6,7 +6,7 @@ test.describe.configure({ timeout: 120_000 });
 async function openResearchShell(page: Page): Promise<void> {
   // The modern shell is ready before every optional image/font/worker has
   // finished. Avoid coupling UI geometry checks to unrelated `load` work.
-  await page.goto('/?audience=research', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?audience=research', { waitUntil: 'domcontentloaded' });
   await waitForModernShell(page);
 }
 
@@ -410,7 +410,7 @@ test('the deployed meta CSP permits WASM while constructable runtime styles stay
 });
 
 test('strict CSP preserves validation rows and modern-lab probe geometry without cssText', async ({ page }) => {
-  await page.goto('/?audience=research&modernLabProbe', { waitUntil: 'domcontentloaded' });
+  await page.goto('/legacy.html?audience=research&modernLabProbe', { waitUntil: 'domcontentloaded' });
   await waitForModernShell(page);
   const probe = page.locator('#modern-lab-probe');
   await expect(probe).toBeVisible();

@@ -39,7 +39,7 @@ describe('UX and accessibility contracts', () => {
 
   it('loads the explicit light/print stylesheet while keeping dark as the product default', () => {
     const root = resolve(import.meta.dirname, '..');
-    const html = readFileSync(resolve(root, 'app.html'), 'utf8');
+    const html = readFileSync(resolve(root, 'legacy.html'), 'utf8');
     const themes = readFileSync(resolve(root, 'css/09-accessibility-themes.css'), 'utf8');
     const daylight = readFileSync(resolve(root, 'css/10-porcelain-daylight.css'), 'utf8');
     expect(html).toContain('./css/09-accessibility-themes.css');

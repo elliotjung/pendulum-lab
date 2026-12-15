@@ -6,7 +6,7 @@ import { openModernTab } from './shell';
  * `src/validation` suites and render results into the existing fields.
  */
 test('modern Validation tab runs the suites and renders results', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'validate', '#tab-validate');
 
   // Run all standard checks: 5 cases, all passing.

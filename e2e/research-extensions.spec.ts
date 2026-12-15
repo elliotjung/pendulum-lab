@@ -9,7 +9,7 @@ import { openModernTab } from './shell';
 
 test('FTLE tab: LCS ridge overlay reports ridge cells alongside the field', async ({ page }) => {
   test.setTimeout(90_000);
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'ftle', '#tab-ftle');
 
   // Smaller grid keeps the worker job quick; the ridge overlay is on by default.
@@ -22,7 +22,7 @@ test('FTLE tab: LCS ridge overlay reports ridge cells alongside the field', asyn
 
 test('codim-2 regime map overlays the Melnikov A_c(γ) threshold curve', async ({ page }) => {
   test.setTimeout(150_000);
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#researchSuperpackCard');
 
   await page.locator('#rwSpCodim2').click();
@@ -32,7 +32,7 @@ test('codim-2 regime map overlays the Melnikov A_c(γ) threshold curve', async (
 
 test('3D chain: full Lyapunov spectrum, Noether scan, and energy-shell monitor', async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'lab3d', '#lab3dChainCard');
 
   // Conserved-quantity scan is pure + fast (no worker): with gravity, energy

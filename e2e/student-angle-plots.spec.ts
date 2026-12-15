@@ -9,7 +9,7 @@ async function openWorkspacePreferences(page: import('@playwright/test').Page): 
 test('student Lab renders dedicated angle projection and time-history plots with localized alternatives', async ({
   page
 }) => {
-  await page.goto('/?audience=student&tab=lab&lang=en');
+  await page.goto('/legacy.html?audience=student&tab=lab&lang=en');
   await expect(page.locator('body')).toHaveAttribute('data-audience-mode', 'student');
 
   const row = page.locator('.student-angle-plots');
@@ -44,7 +44,7 @@ test('student Lab renders dedicated angle projection and time-history plots with
 });
 
 test('angle plots stay out of beginner mode and remain available in research mode', async ({ page }) => {
-  await page.goto('/?audience=beginner&tab=lab');
+  await page.goto('/legacy.html?audience=beginner&tab=lab');
   await expect(page.locator('.student-angle-plots')).toBeHidden();
 
   await openWorkspacePreferences(page);

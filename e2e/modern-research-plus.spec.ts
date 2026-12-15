@@ -7,7 +7,7 @@ import { openModernTab } from './shell';
  * the polynomial-chaos surrogate with its analytic Sobol decomposition.
  */
 test('Research+ tab runs the SDE ensemble, parameter fit, and PCE surrogate', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/legacy.html');
   await openModernTab(page, 'research', '#tab-research');
   await expect(page.locator('#tab-research')).toHaveAttribute('data-research-plus-ready', 'true');
 
