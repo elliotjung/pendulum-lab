@@ -100,3 +100,13 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 갤러리 수정본에서 TypeScript와 린트, 디자인 시스템·S01 원본 재현·S24 연결 검사 7개 파일의 136건을 통과했다. 최신 정식 빌드의 교육·물리 진단·연구 내보내기 오프라인 분석에는 서비스 워커 응답 111개와 오류 0개가 기록됐다. `tmp/S29-r6-final-candidate/{targeted-unit,pwa-offline-workers}.json`.
 - 별도 Vite 개발 캐시로 정식 WebGPU 경로를 다시 준비했다. `/legacy.html`과 Vite 클라이언트는 응답했으며 첫 레거시 CSS가 120초 준비 제한 안에 처리되지 않아 테스트 프로세스가 시작되지 않았다. `tmp/S29-r6-native-gpu-warm/run-l8Qa4h/dev-readiness.json`.
 - 전체 수집 목록의 WebGPU 엔진 가드 12건을 실행했다. Firefox와 WebKit 계열은 가드 실행 전에 페이지 fixture가 Chrome 채널을 시작하면서 12건 모두 실패했다. 파일 수준 가드로 옮긴 뒤 같은 프로필과 사례 12건이 모두 Chromium 전용 사유로 건너뛰었고 실행 오류는 0건이었다. 네 수치 검사 본문과 Chromium 설정을 보존했으며 수정 파일 린트와 S01·S24 인벤토리 재현 21/21이 통과했다. `tmp/S29-r6-final-candidate/{gpu-guards,gpu-guards-fixed}/results.json`, `tmp/S29-r6-final-candidate/gpu-guard-inventory.json`.
+
+## 최신 정식 빌드 재검증
+
+- 갤러리 구현 `12a74524ee0e9a7cdd3fe7c8031691c5a1e5714d`와 WebGPU 테스트 가드 `c91b56b2390f625310eb3ab934f0f601e379baf4`를 순차 게시했다. `git ls-remote`에서 매번 동일한 해시를 확인했고 마지막 커밋의 계획 검사와 S29 preflight가 통과했다.
+- 마지막 커밋에서 정식 배포 파일 442개를 전후 대조하고 Chromium 시작·메모리를 측정했다. 18개 표본의 첫 방문/재방문 준비 시간 중앙값은 Learn 537.0/258.6ms, 이중진자 Lab 598.6/421.3ms, 기존 앱 999.1/648.0ms였다. 브라우저 힙 중앙값 10,000,000바이트는 상한 13,440,000바이트 이내였다. `tmp/S29-final-perf-run-rnvDLL/{summary,startup-memory}.json`.
+- 같은 정식 파일에서 다섯 프로필의 전환·공유 15건, 갤러리 기능 10건과 기존 시각 기준 8건, WebKit 계열 계산·320px 회귀 6건을 실행했다. 첫 보고서에서 38건이 통과했고 연결 중단과 겹친 iPhone 13 Focus 검사 한 건은 axe와 컨텍스트 정리에서 제한을 초과했다. 같은 파일, 동일한 60초 제한으로 재실행해 31.3초에 통과했다. 두 실행의 산출물 해시가 일치했으며 기준 이미지를 갱신하지 않았다. `tmp/S29-r6-final-candidate/{priority,priority-replay}/results.json`.
+- 일반 기능 후보 3,795개를 134개 묶음으로 나누고 `c91b56b` 및 동일한 442개 배포 파일에 결속했다. `tmp/S29-r6-functional-queue/epochs/published-02/plan.json`.
+- 지원되는 Node 24에서 정식 Vite 개발 서버를 재시도했다. 준비 보고서가 생성되지 않아 218.9초 뒤 해당 프로세스를 종료했다. GitHub API의 최신 조회는 사용 가능한 저장소 러너 목록 0건을 반환했다. 별도 실행에서 정식 파일 442개의 해시, 수치 소스 32개와 네 수치 검사 본문의 동일성을 확인하고 로컬 Intel Arc 140V로 데스크톱 Chrome과 Pixel 5 에뮬레이션의 8/8을 통과했다. `tmp/S29-r6-final-candidate/supplementals/canonical-gpu-watchdog.json`, `tmp/S29-r6-hosted-gpu/numerical-WnAFUb/{summary,adapter}.json`.
+- 개발 전용 S05 접근성 검사는 Vite가 변환한 원본 TypeScript와 바이트가 동일한 HTML·CSS를 제공하는 격리 서버에서 실행했다. 518개 입력 해시를 대조하고 기존 다섯 프로필, 사례별 시간 제한, 키보드·포커스 단언을 적용해 30/30을 통과했다. 정식 개발 서버 준비 제한 결과도 기록에 남겼다. `tmp/S29-r6-source-fixture/test-compiled-aRx5db/{summary,playwright-results}.json`, `tmp/S29-r6-final-candidate/supplementals/summary.json`.
+- Chromium의 일반 기능 회귀는 첫 30건을 시작했다. 4,195개 전체 수집 목록이 아직 검증 중이므로 원격 상태의 다음 단계는 S29다. `tmp/S29-r6-functional-queue/epochs/published-02/attempts/`.
