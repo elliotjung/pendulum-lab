@@ -1,0 +1,11 @@
+{
+  "schema": "pendulum-s28-collection-provenance/v1",
+  "source": "tmp/S28-final-browser-scope.json",
+  "retained": {
+    "path": "documents/redesign/parity/evidence/browser-case-collection.json",
+    "sha256": "0ac77f4c4fe7795d445b92659ca47e043303a4767fc3ca906a50150a5e968da9",
+    "bytes": 818246
+  },
+  "collectedCases": 1120,
+  "scope": "Original Playwright collection only, not an execution or pass report. Final actual case identities are validated independently against every successful capture."
+}

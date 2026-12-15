@@ -1,0 +1,2503 @@
+{
+  "schema": "pendulum-s28-selected-execution-scope/v1",
+  "stage": 28,
+  "scope": "All seven current tests/product/persistence *.test.ts files, including ordinary/boundary/malicious/cancellation/roundtrip/storage fixtures. Derived from the actual successful whole unit execution; not a new process or every possible legacy file.",
+  "capture": {
+    "path": "documents/redesign/parity/evidence/final-unit-r4.capture.json",
+    "sha256": "1bb9368b0edfe264cd1bd6d0ab68d0afab1183e2a1c9fd31356b833732e93f09"
+  },
+  "report": {
+    "path": "documents/redesign/parity/evidence/final-unit-r4.report.json",
+    "sha256": "2df1499b4b17e1162c2242f82e0d0b1ea248f378e9d846ad3cd09e25a2e65b5b"
+  },
+  "actualCases": 212,
+  "passed": 212,
+  "failed": 0,
+  "pending": 0,
+  "files": [
+    "tests/product/persistence/legacy-link-consumer.test.ts",
+    "tests/product/persistence/legacy-link-session.test.ts",
+    "tests/product/persistence/legacy-migration.test.ts",
+    "tests/product/persistence/legacy-query-base.test.ts",
+    "tests/product/persistence/legacy-workspace-store.test.ts",
+    "tests/product/persistence/legacy-workspace.test.ts",
+    "tests/product/persistence/product-setup-legacy.test.ts"
+  ],
+  "sources": [
+    {
+      "path": "src/app/DomBinder.ts",
+      "sha256": "ce2784b277599be4987071352316c257330a6f23415e762f22e762c9669de751"
+    },
+    {
+      "path": "src/app/LabQualityBudget.ts",
+      "sha256": "f8d8ae57d0a998f39cdbaed4a306bdb7e56f31c8c2d04b79e9907401eebb2809"
+    },
+    {
+      "path": "src/app/LabRenderPolicy.ts",
+      "sha256": "baef38b8335dc5a2a5fdebe3482acd4364bfe168520fa4a8665d04410faa70db"
+    },
+    {
+      "path": "src/app/LabRenderer.ts",
+      "sha256": "8de375f9af4febf24682274eae045a044a335e15bf7610b28a12df03bbb1c20c"
+    },
+    {
+      "path": "src/app/LabSimulation.ts",
+      "sha256": "f351517c9bd7816f4a194e0a7408e87db9a590e5cf48b6cb26fa6d084534f4d8"
+    },
+    {
+      "path": "src/app/PoincareAccumulator.ts",
+      "sha256": "1f5de6db7d6c9aef34ce8f5b57c93601de3a6c23ba53f9f98b33b5d831f207bc"
+    },
+    {
+      "path": "src/app/SimulationClock.ts",
+      "sha256": "f1198ad55f87fde974c0119bccd58c4f6e4e73d8cd648a900879b8f5a8bc6327"
+    },
+    {
+      "path": "src/app/audienceChooser.ts",
+      "sha256": "57ca62924feae39e34412e4b13ae9d86c62ea50d131256b83d7f7e425b0b24e4"
+    },
+    {
+      "path": "src/app/audienceMode.ts",
+      "sha256": "78457d18e72133f0f7fe36a02e9230923e92134eeac692f3b0fd3c1c6508a466"
+    },
+    {
+      "path": "src/app/audienceModeContent.ts",
+      "sha256": "a1d7b445b5239bf2f0487b2d7598f5ee39a664c22e383244a9b7c5e7e45442ba"
+    },
+    {
+      "path": "src/app/audienceModePolicy.ts",
+      "sha256": "406eaf7d875c32dc69f147ae6bafd2a5c0bbc836a1807dca6f68e909632cb612"
+    },
+    {
+      "path": "src/app/audienceModeStyles.ts",
+      "sha256": "2ea9c71bf000387082de60cb8c8835b3bbd6295a9c162a4f76337e751c638972"
+    },
+    {
+      "path": "src/app/audienceModeSurface.ts",
+      "sha256": "b07935219c978faa839e009eb8de83ef0bb47c5ab1106c8aebfaf1d2b966de60"
+    },
+    {
+      "path": "src/app/audienceNavigation.ts",
+      "sha256": "fb189d99347de6d89d641d80a5a7f7ea5ac7e0c755c121531ccc5207b7ea2fb7"
+    },
+    {
+      "path": "src/app/audiencePreferences.ts",
+      "sha256": "02161ab55d2cd8e9846397aaffd3c3985eea373372fffb644d4b60b38ec6f7b9"
+    },
+    {
+      "path": "src/app/base64UrlText.ts",
+      "sha256": "d4ad0c60e5ade1022c0b3e535f8cff3c2c9992ac56064e5106c281a7cc5d8695"
+    },
+    {
+      "path": "src/app/canvasQuality.ts",
+      "sha256": "b895207c2cd8f6a973d5deeaf671dbb184f760f4d95926fc981a8c4879e1432e"
+    },
+    {
+      "path": "src/app/controlCommit.ts",
+      "sha256": "f68e16db4056fb8400f7b32447ae1f19e821f849c29b74016b4b83a58a7a6b45"
+    },
+    {
+      "path": "src/app/deepLinkControls.ts",
+      "sha256": "5c1eb4af925045c04e739ae232b7c40697c9f3065bf7a5794db8bce8a88e3224"
+    },
+    {
+      "path": "src/app/ensemblePerturbation.ts",
+      "sha256": "cbffbf80fd19c756c90dbc935fa9c0220e36571199786e057758b4e6d7acb1c6"
+    },
+    {
+      "path": "src/app/experimentRecipes.ts",
+      "sha256": "d979005b6aff07dee3f797eaebe3bdd159288ef6e8821a15a1c54bed2eb7eb64"
+    },
+    {
+      "path": "src/app/experimentShareCodec.ts",
+      "sha256": "8be6dcfa917e449b8cf3ab620a217fb595cea5f4debd6bd57e86f66b78f320fa"
+    },
+    {
+      "path": "src/app/experimentShareRuntime.ts",
+      "sha256": "24825e1b2cc1d8a70a1efadff7f40b02b949df98cab248b9dfc461c05bca6543"
+    },
+    {
+      "path": "src/app/experimentShareTypes.ts",
+      "sha256": "0cea4450277afe0e714731f7859645dace3e44725ecc05d7f78cfbdcedbc5659"
+    },
+    {
+      "path": "src/app/experimentWorkflow.ts",
+      "sha256": "7cff26b73080878d7506c255dc39ac4a30ea0b57eb87c6951b6d2cda4ea64e89"
+    },
+    {
+      "path": "src/app/experimentWorkflowContract.ts",
+      "sha256": "2dc0787605abbd79c4a76007175e6b5e2e51f7d8d7897f53b979eceaf4c4b9ed"
+    },
+    {
+      "path": "src/app/experimentWorkflowControls.ts",
+      "sha256": "1605a11e09a8c5b061c706b570cfc51ea23e48f92b13540c952115cf94fe2d51"
+    },
+    {
+      "path": "src/app/experimentWorkflowNavigation.ts",
+      "sha256": "c5a32629a08515e429408ba368c68a334f8ea0ddcf62bb60f7a1bd7ac34d9567"
+    },
+    {
+      "path": "src/app/experimentWorkflowPolicy.ts",
+      "sha256": "85a646b263245d5f28b33c3b46cde206ffa83bdcfa7b85202fd7a54c71fa8a13"
+    },
+    {
+      "path": "src/app/experimentWorkflowPresentation.ts",
+      "sha256": "99aa04edb007d2b4d8999baa25fc7f9d8a15429c383d7ec8060682019e08cb91"
+    },
+    {
+      "path": "src/app/labExport.ts",
+      "sha256": "ad9d0dd62f8b6facf25331ff26bb5849ed24e6ae1d940dc4a28b55f4c09f819b"
+    },
+    {
+      "path": "src/app/modalSurface.ts",
+      "sha256": "4ae3b9a9307881062e56c338f7c44b823e04d2e1ec356265e4641365e4beac57"
+    },
+    {
+      "path": "src/app/navGuide.ts",
+      "sha256": "8d4cbe2cce10f887d40c7cc8705d7dcb7bbe1b9701d7a1ccd3a4ee440db6ee5e"
+    },
+    {
+      "path": "src/app/parity/shared-types.ts",
+      "sha256": "c65361b5e94841106d3c1dd8049f575bff9753f7436f5aedd6b441b7629b71d3"
+    },
+    {
+      "path": "src/app/parity/storage-import-guards.ts",
+      "sha256": "50246e2e1a45e9d3bce2015617d9a446dd253eec2d4a19d729b0643b8c6310d4"
+    },
+    {
+      "path": "src/app/parity/storage-json-resource-scanner.ts",
+      "sha256": "5e46dbda1890b7db9646f32e5137476cdc75f36896f3e33d6b9b061bce3d535d"
+    },
+    {
+      "path": "src/app/pendulumGeometry.ts",
+      "sha256": "236a1bd9d3dddd5f8dc74637e065534a36e80151de4cf557fd6a4947ca305671"
+    },
+    {
+      "path": "src/app/precisionControls.ts",
+      "sha256": "4f05b3189f907f060579c2ba698d3ab003ec7e239cdcf728722b671451738625"
+    },
+    {
+      "path": "src/app/renderInterpolation.ts",
+      "sha256": "a83b81781744d31e19f6dabcdf1ce8ec18c9a740837e138a0fd8f54cbd367ac4"
+    },
+    {
+      "path": "src/app/tabRouting.ts",
+      "sha256": "c81251cad4f4284e6b8c27a616437c814dc4aa42b2820c32fadfd223f111ef7a"
+    },
+    {
+      "path": "src/chaos/chaosControl.ts",
+      "sha256": "2db495e45a4a3e50d0930ee7da0058512cb9b3303a1376ae6c4273d1a4943059"
+    },
+    {
+      "path": "src/chaos/chimera.ts",
+      "sha256": "1cc9d5b4b973ee7aa01c6612155009fa4c0460ae39106d1dda20548dd7bb70e1"
+    },
+    {
+      "path": "src/chaos/floquetLinear.ts",
+      "sha256": "4728de1960af21124027f6b770d94d6965e79794277a96a78694697bb890d388"
+    },
+    {
+      "path": "src/chaos/mathieuStability.ts",
+      "sha256": "359cbb0d294bb4d34e77965d7b8dca9d8a8912d8d137c84300ec096ce2af2f7c"
+    },
+    {
+      "path": "src/physics/adaptive.ts",
+      "sha256": "33b4b565e29608cc1f01e4977552237c6e290df78219c2d9bdb07680e999a264"
+    },
+    {
+      "path": "src/physics/adaptiveController.ts",
+      "sha256": "eb219628225e8fd33297bff8fab3741bda20b45a17b7ebef65747903cb8d92a4"
+    },
+    {
+      "path": "src/physics/autodiff.ts",
+      "sha256": "49b9f6f647d4a05d98be0c26fa66b674417ede567e4d27062f93861a612d7518"
+    },
+    {
+      "path": "src/physics/canonical.ts",
+      "sha256": "5bc27587bc6f3e1296f7ed762a7784ca56285fe4f73e4a6791a17370c8e8a842"
+    },
+    {
+      "path": "src/physics/compoundDouble.ts",
+      "sha256": "15af2a169bf9a4cbd409903c4de14bbbe05ffea1d95995aee6e8bf76e79e485c"
+    },
+    {
+      "path": "src/physics/conservedQuantities.ts",
+      "sha256": "9a71d9ea137c878687abd51b8804dba79d0d54c97930948c0a92fe6e9c52fcd5"
+    },
+    {
+      "path": "src/physics/constants.ts",
+      "sha256": "cf86dd95feb05e85181124c2a33a35bba9364d4a2b122c31cf07e9105ff5ed6b"
+    },
+    {
+      "path": "src/physics/double.ts",
+      "sha256": "4bee8160a46c5181d0a709707dd4ba009e79c54873db6930d475e130055e5660"
+    },
+    {
+      "path": "src/physics/doubleString.ts",
+      "sha256": "829d53cdee77b3c3b8db5f26e191bebe41b37a4db2cc67851de7efa649450a26"
+    },
+    {
+      "path": "src/physics/driven.ts",
+      "sha256": "99418e023bd24702e5f9d0b643978c0092e67f8306d25374760912e5b5216b68"
+    },
+    {
+      "path": "src/physics/duffing.ts",
+      "sha256": "ef7cee32ebbbc50394c99e7a05596be666ef11b35c0dd4d3a4d1d47cbdfd9e10"
+    },
+    {
+      "path": "src/physics/embeddedIntegrators.ts",
+      "sha256": "ae89dc46cecf98c1daf7dab39a46b5dc15c1f37a581196bce07a3f5f3f711b7a"
+    },
+    {
+      "path": "src/physics/energy.ts",
+      "sha256": "45e86f85cf0d7f7b71d8d130d42570e3d81edf692dd3d37f920d984883806d04"
+    },
+    {
+      "path": "src/physics/errors.ts",
+      "sha256": "0ddcfda6d80b0760fd8597e53adf3d55fe03da30bc96a9ff4a7a832883ecf998"
+    },
+    {
+      "path": "src/physics/eventLocator.ts",
+      "sha256": "9572724bf335f3492c7495ec89e970f294bd8c2913e55312a3718fc3869ea926"
+    },
+    {
+      "path": "src/physics/events.ts",
+      "sha256": "67400faacc2f6d612c447dbe460f816ff21e0687e3c7bd6fd573af1b4d75cf12"
+    },
+    {
+      "path": "src/physics/expandedModels-factory.ts",
+      "sha256": "a6e0bc79b61a42eb184374558f3f847ca82fc88fc332ad53f56b85d76fdaa6d6"
+    },
+    {
+      "path": "src/physics/expandedModels-lyapunov.ts",
+      "sha256": "0462dde854db12246e0aaf1d7ad1036bea11c12e466a7a19cbac4f76c74bd431"
+    },
+    {
+      "path": "src/physics/expandedModels-research-presets.ts",
+      "sha256": "74f1ee5d1c84242119f3e1f1f9bb34c6adcce239fc42ca3c1a229959dd002f4c"
+    },
+    {
+      "path": "src/physics/expandedModels-research.ts",
+      "sha256": "4688cce09f3d90977fac06f1c41f62d7b024fc62a9c0ac1c8e27cb28a9fbab1f"
+    },
+    {
+      "path": "src/physics/expandedModels-runners.ts",
+      "sha256": "94d0c5a441e75174f74e06975e8424738dfb0c2622d71930cab599e0a10d70a6"
+    },
+    {
+      "path": "src/physics/expandedModels-types.ts",
+      "sha256": "89b5bdca04455557ef361386fcdd7975cc4a2031cc657e9a1ec010a7b74654a7"
+    },
+    {
+      "path": "src/physics/expandedModels.ts",
+      "sha256": "dfbd673f1c852aa683f9b5af641ed3cb5ea522c2ce6278ed83d7334c66523aae"
+    },
+    {
+      "path": "src/physics/fft.ts",
+      "sha256": "584d04cd45fccee3337d000e9a671da47b7382fa48d2e580238abc2ad1632942"
+    },
+    {
+      "path": "src/physics/fput.ts",
+      "sha256": "9e3f41ad824747abcc6fcc22f63981ed4202efa3196472a561ef36bfd57d62ce"
+    },
+    {
+      "path": "src/physics/friction.ts",
+      "sha256": "b40cc80073789503af172c2f34146933270ec5a738cb55a6e8b3feb6ab5bd2d1"
+    },
+    {
+      "path": "src/physics/implicitDiagnostics.ts",
+      "sha256": "ab37ff5ffe50e8f1081549128ca738989e1eaff710f33f4ae98f625082bc3304"
+    },
+    {
+      "path": "src/physics/index.ts",
+      "sha256": "a686a8de1e610917237672e49fce4b0ce50b92c74c500b13d67f764bbcb43806"
+    },
+    {
+      "path": "src/physics/integratorRegistry.ts",
+      "sha256": "a9c39d330a502249d2c15b4509cb27a192cf1b8779cade36e7587f9b2fc25718"
+    },
+    {
+      "path": "src/physics/integratorScratch.ts",
+      "sha256": "1220e7fcf241db47a5e03483b5ce3c0f75801de47cdfb015f6ea58fd9fbef917"
+    },
+    {
+      "path": "src/physics/integrators.ts",
+      "sha256": "4d5fc4ea4630f66e0b8ceec8eb6a5c73cb80f05f9e760ccef6ebd08d31a8c5ed"
+    },
+    {
+      "path": "src/physics/jacobians.ts",
+      "sha256": "c127c8e2a3e5bf584687c2c3390c76096f7a9e8e44456e44aa17309b8217411c"
+    },
+    {
+      "path": "src/physics/kapitza.ts",
+      "sha256": "ff3b0160b29bd5c2ec4b3c5c447abda24a8c6c58f74c8be202fa1e47fe33c4d2"
+    },
+    {
+      "path": "src/physics/kramersEscape.ts",
+      "sha256": "b2e8c67b20a8c7b8b46ebf53bdb94828de7d5931089b5490a9a88209954e0a38"
+    },
+    {
+      "path": "src/physics/kuramoto.ts",
+      "sha256": "5cec6a7352e16068b1d30a400f853e262d8f113bf7eaac536e437ed3343737e8"
+    },
+    {
+      "path": "src/physics/latticeDispersion.ts",
+      "sha256": "5c56ae54cbf919335303538e6872bd2767ca961d9da2f038c6277ebaba4254d7"
+    },
+    {
+      "path": "src/physics/linearSolve.ts",
+      "sha256": "ddd04cb3d8ab01ce5b4f9d5355c4f1d253d307ad728fd53ba7ee98c39389ad26"
+    },
+    {
+      "path": "src/physics/magneticPendulum.ts",
+      "sha256": "e5f9674f5ce856c6fc09b02be78bfb11feeeaea274cbfbd7e38449b3cefafbb9"
+    },
+    {
+      "path": "src/physics/nPendulum.ts",
+      "sha256": "6fbe06a91001c7351bbf67e8e7e753c29bc340a8cdbee64edd49559568a3b316"
+    },
+    {
+      "path": "src/physics/pendulumNetwork.ts",
+      "sha256": "c55f0b343141dffab468516ab6c2be00c605ae6866ae1b8c1f11ce08fae2f678"
+    },
+    {
+      "path": "src/physics/pyragasDde.ts",
+      "sha256": "f89f2ec3d91df0996ce427aa3cbcc0e16f65187e105aeb3c84efea7566428d91"
+    },
+    {
+      "path": "src/physics/quantumKickedRotor.ts",
+      "sha256": "a989c2dd6043946d40b7ab3ada03cd93a4fba5f58cb269fd2d93b6e98cd3796b"
+    },
+    {
+      "path": "src/physics/rope.ts",
+      "sha256": "542573f72561eb4d3e3f4cecc2ba94199e5a04713a2c179fdd11cb402ef2e800"
+    },
+    {
+      "path": "src/physics/sineGordon.ts",
+      "sha256": "12537b421e79c54cd21fa3a23b56c0b1d2b091f7713c5a326fcef5f8e1531b3c"
+    },
+    {
+      "path": "src/physics/spectrumConsistency.ts",
+      "sha256": "2f9d6a02a72816a243e7d0009deab0bb29b62f2fe37ba8a02a04921e878c4813"
+    },
+    {
+      "path": "src/physics/spherical.ts",
+      "sha256": "bfde3c2c1c9635d0bf8027914ac60c0f9128d132b045d86187807daf63c89938"
+    },
+    {
+      "path": "src/physics/sphericalAutoChart.ts",
+      "sha256": "16889c7b8f5f5b5cbc6bffc07bf4cc6b7fce8f09f62c518705f25ce9c71e1429"
+    },
+    {
+      "path": "src/physics/sphericalChain.ts",
+      "sha256": "a7fcabebb4aca5636efe0ede676f28b270c9bbfd7d9289934beeccdebee0a972"
+    },
+    {
+      "path": "src/physics/sphericalChainValidation.ts",
+      "sha256": "b4ae6bc3ace4eb550acb8665a2b352aa6ea4732a3e1fecd33bc48cd492e4c805"
+    },
+    {
+      "path": "src/physics/sphericalEmbedded.ts",
+      "sha256": "fe751856d1e101d60be33da14b3f75823cd658f28a94200ab7bd4f1a843472c1"
+    },
+    {
+      "path": "src/physics/sphericalEmbeddedChain.ts",
+      "sha256": "2a476d5dbd8b8fbb9e133b26517a4421d51fb0448d108f2c94e8f44d2535feb7"
+    },
+    {
+      "path": "src/physics/spring.ts",
+      "sha256": "198eb09e65b3af1e2d58b74ca2c2d452255ad6384f732e633b49a4ff2ba0c0a7"
+    },
+    {
+      "path": "src/physics/standardMap.ts",
+      "sha256": "eb73dc133acacaf18caeae0f00b1ceaf573076993956550cc1e513fe205789f5"
+    },
+    {
+      "path": "src/physics/stiff.ts",
+      "sha256": "f6c3a244d13e80eae9fb0c64a807176e7bf21043183438bcebc5a7064c80914a"
+    },
+    {
+      "path": "src/physics/stochastic.ts",
+      "sha256": "0982b101f9a7f7b2c4024552c8ef8108ef3ba4fa17136fafdbb3d7eaafeba59c"
+    },
+    {
+      "path": "src/physics/stochasticAdditive.ts",
+      "sha256": "6e8ae72aa6bb6df86b5256b0f0821d2a874bd76db9c7a8c928c7c6b9944424e8"
+    },
+    {
+      "path": "src/physics/stochasticMatrixNoise.ts",
+      "sha256": "2588f756e20272a59bb0b96181c7b1f8cf96f93868d58ad66a9b56151ed7b823"
+    },
+    {
+      "path": "src/physics/stochasticMetadata.ts",
+      "sha256": "24dcf1d616ecddb3f6297a0c908f6e39a75e28195a0322efca634fa9bf966bd5"
+    },
+    {
+      "path": "src/physics/stochasticMultiplicative.ts",
+      "sha256": "89c2a44cdd1105e8a63136b7f9cdc75a78747b2d1338dd3077f956271d13a3f8"
+    },
+    {
+      "path": "src/physics/stochasticResonance.ts",
+      "sha256": "7e47038d2dc5252a0f13fa13dfc0306c45e42b93ecc168ee455c3dcc9b9b123a"
+    },
+    {
+      "path": "src/physics/stochasticStepperShared.ts",
+      "sha256": "7dd4004b9d7038802941df3fa6dd6dd2de820bcf2bd64ff7729f6fe22cf2325f"
+    },
+    {
+      "path": "src/physics/stochasticSteppers.ts",
+      "sha256": "ba4a9c0514820bee961ff82ebf589fbd952c51e037f787f5cdb3dae44f665b7c"
+    },
+    {
+      "path": "src/physics/systemSpec.ts",
+      "sha256": "c756fdb678056e51a2d5f33cd668a4402abb52e3052760803d83208250e0ad98"
+    },
+    {
+      "path": "src/physics/triple.ts",
+      "sha256": "22adcd5ae1f2617ebe56d88236f93c22448cc356d1db66a00b212ce16558b53b"
+    },
+    {
+      "path": "src/physics/types.ts",
+      "sha256": "9f565d79e6077ee50319215737c1b8ba1cf82c7b691b7dbf4a57b38f2d243ab0"
+    },
+    {
+      "path": "src/physics/vanDerPol.ts",
+      "sha256": "54d278926e77bd220d54ee0843fadc9009bdf5dc8c1e95b59f57349ed2adc038"
+    },
+    {
+      "path": "src/physics/variational.ts",
+      "sha256": "64b43267d328b959379342a8eebd30748bd35a008868e699538a247eee8ec47f"
+    },
+    {
+      "path": "src/product/adapters/analysis/advanced/artifact-detail-validation.ts",
+      "sha256": "152dcfef5cdfa56ef6a281695e94f55e31b25e25fcc3eee42bcca4d85ef47e1e"
+    },
+    {
+      "path": "src/product/adapters/analysis/advanced/artifact-validation.ts",
+      "sha256": "85b8895b0003c3414490e26519c152c2ca96bb009696a6b6b227ae75d433aa1a"
+    },
+    {
+      "path": "src/product/adapters/analysis/advanced/artifact.ts",
+      "sha256": "19d41f4b972562f6033325c2767532e90116d935489c754ddca849a3aab6babc"
+    },
+    {
+      "path": "src/product/adapters/analysis/advanced/contracts.ts",
+      "sha256": "8ceae3220f49ed9ee47296a49bde4babebff8ca29bc08d37f776bf61abf831b9"
+    },
+    {
+      "path": "src/product/adapters/analysis/advanced/result.ts",
+      "sha256": "a124e33d052ea5555a86714a69880f5e921321bc8e511f963f9eda52f206930d"
+    },
+    {
+      "path": "src/product/adapters/analysis/advanced/settings.ts",
+      "sha256": "e92ff6bbd090e783fa383534ec04005c6597bf2894dd8efcbd297bde15ba331c"
+    },
+    {
+      "path": "src/product/adapters/analysis/advanced/validation.ts",
+      "sha256": "6bb58f5aa838513261b8aa2cef8abf876483ea04c7d5c4cc038a46943eb99dd6"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/artifact-validation.ts",
+      "sha256": "18e9a345064db2809f1923e2e70366eb85bc9a6e1565cc01ae87861ee2abd6f4"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/artifact.ts",
+      "sha256": "235c7326c3bb5846beecd848c768b18b0321a1a0444f812c65b8f444e2b79af7"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/contracts.ts",
+      "sha256": "ee91e4b4103f184f558826a8af8493aea6afa4413aa0af562ca0850237270e50"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/result.ts",
+      "sha256": "97b69b9a35a3aae2b8396ea109a0acba72f296f15bd2af2d1868ddbbb5b4b6c3"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/settings.ts",
+      "sha256": "d0059ef4e031a92790e43c2194494defe3a12136b248fdf17377377359d86ceb"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/signature.ts",
+      "sha256": "a2c0222e8f904fef18674bd287bf48d3c653fc5561857723c94755c83c558cd9"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/source-config.ts",
+      "sha256": "4093fb454d7be3db3c49355f5e820fa124134c82657e3853b084f141c5c2fd3b"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/source-flow.ts",
+      "sha256": "eee7de5723d76d65ac95d07a3e934b016e54137bd8086b61d0beec0649d74bd3"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/source.ts",
+      "sha256": "4b3304c1aa6f6ca2cb21134f27d6368de75535201b19eeb92488289ca34aaa9c"
+    },
+    {
+      "path": "src/product/adapters/analysis/core/validation.ts",
+      "sha256": "9647704c042b3d665128ebe046cd118c9e57e6ac2b07fd3ae577aa40c796211d"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/artifact.ts",
+      "sha256": "e53ad7b889c26cd1eca76fdc7b1efd8f5c6d4c8a1c7d6bda8f25fe1254c573a0"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/contracts.ts",
+      "sha256": "a557d749072a9007f5cf3fba220ef555c82386e03b358aba87974296a7b9c3e4"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/eigen-contracts.ts",
+      "sha256": "913c49145cd27930e378d7a78938e943f58f3b8185a0f1a96eefeb39e0481cb1"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/eigen-validation.ts",
+      "sha256": "8bbb6395c62a47775f897b0b41f9e8c74da2c8808fd8c72bff4f8bb90041b169"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/eigen.ts",
+      "sha256": "5a19ec7fe1a718530643c6641ecfea963d38dd95a8144e74468afaf353a28470"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/execute.ts",
+      "sha256": "bf1b5273c962e39209c3bfcc6a7fcff9ea876e33ebf6f21fb783f0820aefb32f"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/learning-contracts.ts",
+      "sha256": "68b18054e9854dbced30c5a5d27753800f96063ca536533875867380935ddc1c"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/learning-diagnostics.ts",
+      "sha256": "3130df266c1af5f03f69134f1fcae72036048353de5a0aaef1ad5256f4e8ef43"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/learning-havok.ts",
+      "sha256": "5b6763e201c069ee4aadc1184b4aa7d1cae32858833aea45528d547a43d7a73b"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/learning-math.ts",
+      "sha256": "ffcef9d84b0142a09abde32725849881c960b34ff3cc8740ba28f3907ed506b2"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/learning-model.ts",
+      "sha256": "8bb67a3fd80daf49abf57c037f8d3b6dff71a9f7e5e6f502fadf43e7b12ad7d0"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/learning-validation.ts",
+      "sha256": "3a44ff27199a134967d41f2773092f98cacdeacaba99230691a57443b4b79157"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/learning.ts",
+      "sha256": "2d13b5887b75ec690ca1f2b3be8ebffc1c29c872c7a19a7037548ed8e792b9f7"
+    },
+    {
+      "path": "src/product/adapters/analysis/data-driven/safe.ts",
+      "sha256": "141dbb6db41420ad830c496a96aefa88f5ed8f34956c5253691786ba60dca63a"
+    },
+    {
+      "path": "src/product/adapters/analysis/inverse/artifact.ts",
+      "sha256": "ae0ad4016a5c6508e2202e3b294d1ba1b6d1212ebe92aa146724c3e2946ebb8e"
+    },
+    {
+      "path": "src/product/adapters/analysis/inverse/contracts.ts",
+      "sha256": "09b5d76541789d213d2c43f44d7dee8d160c12c5e88e6843997bc3e66eafc25a"
+    },
+    {
+      "path": "src/product/adapters/analysis/inverse/data.ts",
+      "sha256": "a2311cdf47e0399a6cd7375b328ff09640291632ed92ecb44fef5f29dd08aa7e"
+    },
+    {
+      "path": "src/product/adapters/analysis/inverse/estimate.ts",
+      "sha256": "e537fe482cd272ed6882c4ada9f8cc38f09a42749fc210c2ff585b011120c5af"
+    },
+    {
+      "path": "src/product/adapters/analysis/inverse/execute.ts",
+      "sha256": "cf29c156995e482940cd43cda0744fa3cf5019cea1ea9fab885a9e882d4a3680"
+    },
+    {
+      "path": "src/product/adapters/analysis/inverse/uq.ts",
+      "sha256": "386964ac25e1e4e35e248d25a8abd005ea0216e2e718d51e75f717d9ac981725"
+    },
+    {
+      "path": "src/product/adapters/analysis/inverse/validation.ts",
+      "sha256": "ddae8144e7de49f1b6c6986968c178cccdabdfdc5bd525da18227f8de46fbf62"
+    },
+    {
+      "path": "src/product/adapters/analysis/stability/artifact-validation.ts",
+      "sha256": "97c35faceaf9b46c4dfcd38913c4f6a77348e38d760a6a51a55ed66f9b884e12"
+    },
+    {
+      "path": "src/product/adapters/analysis/stability/artifact.ts",
+      "sha256": "6def24990ef570f1a35800fe290264cc283879fc95de889e3268d185ea8a2bea"
+    },
+    {
+      "path": "src/product/adapters/analysis/stability/contracts.ts",
+      "sha256": "37ea52ee58486ae98e41affaf52827d7f7a05fe4dcebe48b9fedfc8a19146373"
+    },
+    {
+      "path": "src/product/adapters/analysis/stability/result.ts",
+      "sha256": "e70bcca335ccde9f75feb819522e08d419227e88842da23b1b1416cf93b6ef56"
+    },
+    {
+      "path": "src/product/adapters/analysis/stability/settings.ts",
+      "sha256": "74a4421cd3d3872333b3ca7a098570d24753ebec0677db0a5cb39d7fb0051861"
+    },
+    {
+      "path": "src/product/adapters/analysis/stability/source.ts",
+      "sha256": "ab221d34c4a28df3babcd17db35f34f461e0e8fee5bec33b2eae1153faf0d244"
+    },
+    {
+      "path": "src/product/adapters/analysis/stability/validation.ts",
+      "sha256": "0349b187a7ab52ab0ccf96fca3fc930cd19bb4c71de8c14cdeb42391e36cdace"
+    },
+    {
+      "path": "src/product/adapters/physics/chain-schema.ts",
+      "sha256": "f543129e003311146bfbd6e3bb0f6019e317249c7025e15b1869f5ca4b27dca4"
+    },
+    {
+      "path": "src/product/adapters/physics/chain.ts",
+      "sha256": "8779678f34d123e368f946d11391073631b6449b0ab9f8fab7acdff5b4d24ecd"
+    },
+    {
+      "path": "src/product/adapters/physics/constraint-schema.ts",
+      "sha256": "f23ac748ca1979c4e10963c51b1937649a5418bd2d14e54263b7c094ba639e79"
+    },
+    {
+      "path": "src/product/adapters/physics/constraint.ts",
+      "sha256": "8cf5ce2da4bfc01d23f37f0ad90e228e906f436bf21a68c04b7d22311ad56c9b"
+    },
+    {
+      "path": "src/product/adapters/physics/discrete-contract.ts",
+      "sha256": "e1f08c6346a844755daaf9aca89eae35386441642162186e6cca5b3da9f6e823"
+    },
+    {
+      "path": "src/product/adapters/physics/discrete-engine.ts",
+      "sha256": "9589dfa21a53382eefe5a5605ea204b58a48022214a478d4546c924d4ba9593e"
+    },
+    {
+      "path": "src/product/adapters/physics/discrete-schema.ts",
+      "sha256": "bbefd92c4ba420fd8c9609eff81fdc259933f93c0d2c3838c83f3dd697c05a9a"
+    },
+    {
+      "path": "src/product/adapters/physics/driven-schema.ts",
+      "sha256": "030c6a3fe4edf72fd19a80855be341fbbd4fba2a2d1521f98540b2a51e6bfd19"
+    },
+    {
+      "path": "src/product/adapters/physics/driven.ts",
+      "sha256": "46e29b6418ec33bc713f3b201b837acfe32ad1069494d97f5ed0d99197286e03"
+    },
+    {
+      "path": "src/product/adapters/physics/field-contract.ts",
+      "sha256": "84c7df97353831dc3646753288e1a7b0b173abaa241464afc2b711d9f582021f"
+    },
+    {
+      "path": "src/product/adapters/physics/field-schema.ts",
+      "sha256": "7b747343732e04e266610f58e29ab8b0ab9ed7ed338ab54c2fab612cfa924d04"
+    },
+    {
+      "path": "src/product/adapters/physics/field-stochastic.ts",
+      "sha256": "3d3c967a5a14ab837fc351251af0ad1103f40855f98d039bdc865fee99d3483d"
+    },
+    {
+      "path": "src/product/adapters/physics/field.ts",
+      "sha256": "50bc0d5806591bae68523c0a19521d841797534631ad939713c83b0dac880186"
+    },
+    {
+      "path": "src/product/adapters/physics/network-contract.ts",
+      "sha256": "393c8ee89c21e54b7ddb5916063c3083c170fb4ef6ef640c9a90f457984abf05"
+    },
+    {
+      "path": "src/product/adapters/physics/network-schema.ts",
+      "sha256": "bc724f2b792eeb8d3daf0a017ef5a4af2e1ca234c4d6516fdb41b2629eb2dbf4"
+    },
+    {
+      "path": "src/product/adapters/physics/network.ts",
+      "sha256": "388c386759ea9ac1f0d17ef6fc037c59f2c3cf36240738a41acdeb5611a26be7"
+    },
+    {
+      "path": "src/product/adapters/physics/nonlinear-contract.ts",
+      "sha256": "23322ab0a019813fb208fb15fbaf520a6f94cc090ed92d72cb6dba39ce1b6bca"
+    },
+    {
+      "path": "src/product/adapters/physics/nonlinear-schema.ts",
+      "sha256": "9c67a4b189903dca6787844370f66c4ca7bef80d05ac92c215b364168a5a4447"
+    },
+    {
+      "path": "src/product/adapters/physics/nonlinear.ts",
+      "sha256": "db0165d47fcfe61970dcf0fbee54df6c23d0f4a9cbc74a1e1d97834ff0c06470"
+    },
+    {
+      "path": "src/product/adapters/physics/planar-integrators.ts",
+      "sha256": "495fcbf861841b83794a617277539aba5ec540cb4d8594d518caeca7658dc905"
+    },
+    {
+      "path": "src/product/adapters/physics/planar-schema.ts",
+      "sha256": "ac58a40880877ea93d024627a3ad8bc225fa5daddcb33feaf44091717e4d8d16"
+    },
+    {
+      "path": "src/product/adapters/physics/planar-step-policy.ts",
+      "sha256": "edd754dacabef967e2d4e91082bfab7b7ccaaffb0fb3c2570d7953db4ef3ef04"
+    },
+    {
+      "path": "src/product/adapters/physics/planar.ts",
+      "sha256": "dedb5bbcc8fc4b5d0f2036033a35e72f80a0ad44de2a28c13d1d0bbc2b69665c"
+    },
+    {
+      "path": "src/product/adapters/physics/spatial-schema.ts",
+      "sha256": "7e253c522f16d022dc9277eb7413f9f33dac9bbe5ed09554a472b5e664a387b0"
+    },
+    {
+      "path": "src/product/adapters/physics/spatial.ts",
+      "sha256": "c9477deadee36289928127fe1f06f6049708df0e999ad4222f9d5c0094fe49ee"
+    },
+    {
+      "path": "src/product/app/dom.ts",
+      "sha256": "684a754b813b1256f0f87ef08cf017afc70d4e8ff98ed6ffcb14797da8f966af"
+    },
+    {
+      "path": "src/product/catalog/analyses-core.ts",
+      "sha256": "7690d843a8609467f51186842cfa997b226e1ef76a2e26496d7155b5a096a3a3"
+    },
+    {
+      "path": "src/product/catalog/analyses-geometry.ts",
+      "sha256": "209ee0ca66f1b33837a2888893fd61296e9ef9cb2b39e2b28a7819bed1016130"
+    },
+    {
+      "path": "src/product/catalog/analyses-helpers.ts",
+      "sha256": "20c4420b7b11f7f10735668845e51833a32c6015f5bbd080945e8caff0bb5a2e"
+    },
+    {
+      "path": "src/product/catalog/analyses-physical.ts",
+      "sha256": "bf1bdf8eec4c80d2a175404a51eebabec71208f2977c4dbc0ef57859cff6229e"
+    },
+    {
+      "path": "src/product/catalog/analyses-research.ts",
+      "sha256": "4f01c14f461cddfa577cc1bcb0658f1fd98d315444e623d42017343d9ab68905"
+    },
+    {
+      "path": "src/product/catalog/analyses-stability.ts",
+      "sha256": "2bb81c4c76c4bf4e01cba397275c3cdfe1a84749897176178d2b07c17d9d8879"
+    },
+    {
+      "path": "src/product/catalog/analyses.ts",
+      "sha256": "6d09a96c852553e822e8cc4bc17797dd4d6fddd4363cb0efe15ff90a347067b6"
+    },
+    {
+      "path": "src/product/catalog/auxiliary.ts",
+      "sha256": "de879d40e3a7cd81ce422496ce41bc68d930a05787d334bb9e11658a35b0f3f0"
+    },
+    {
+      "path": "src/product/catalog/index.ts",
+      "sha256": "4d563fece15bad27013720fcfa3cbcf6aaf603b2fe3d2c93dd95f3a6699cbd32"
+    },
+    {
+      "path": "src/product/catalog/integrators.ts",
+      "sha256": "871b2363fab178355aeebccbfdc511e1add82ce09c738c244b075067b15b5d8c"
+    },
+    {
+      "path": "src/product/catalog/predicates.ts",
+      "sha256": "62a46a43c5858d627a9a43494155e4adc0737847c06d768db219428af6de3d67"
+    },
+    {
+      "path": "src/product/catalog/systems-classical.ts",
+      "sha256": "2c5a20857bad22d4354c11e095707b9e13450020f678f89ad92001df17d958d3"
+    },
+    {
+      "path": "src/product/catalog/systems-driven.ts",
+      "sha256": "e154854e686746614ef3339e7b024fdbd6f94d3fb855b9840d5a0613a0433b9f"
+    },
+    {
+      "path": "src/product/catalog/systems-extended.ts",
+      "sha256": "ae1e9c879d8de6c6ac25a9a9483524a55ed7d69b446f184cfcde0deb070fa941"
+    },
+    {
+      "path": "src/product/catalog/systems-helpers.ts",
+      "sha256": "c6a1fb62ac09e725d01a2528f9de986bcdb52161aa8d44cda6e2407de24709d6"
+    },
+    {
+      "path": "src/product/catalog/systems-network.ts",
+      "sha256": "73094713db5127521400d36e4a5084a01f47b6bc5806c13414c0122e1329c6fd"
+    },
+    {
+      "path": "src/product/catalog/systems.ts",
+      "sha256": "7606a318fc1c5fdc405960467a902698e7583da0b98dc489420bf7c375d82a28"
+    },
+    {
+      "path": "src/product/catalog/validation.ts",
+      "sha256": "01fdc1573b1f29a76a4ac355c4509f4288a9653c9cbf1a7a4431b26480d9e03b"
+    },
+    {
+      "path": "src/product/contracts/catalog.ts",
+      "sha256": "453d18aff09a8278654898d60707454e932e3d94ac7d013d7721013a0667c36c"
+    },
+    {
+      "path": "src/product/contracts/contract-checks.ts",
+      "sha256": "af2caeab8362a5d523342b09c0c3f31629cb86cbde2b186699f3d2725f2e6dc3"
+    },
+    {
+      "path": "src/product/contracts/experiment-validation.ts",
+      "sha256": "a2d2f359d8e5190a47d443d782e030c4cd9b882e35001a70d0f77ac485622ef4"
+    },
+    {
+      "path": "src/product/contracts/experiment.ts",
+      "sha256": "b82321c9646658d9261afc9ad8dd43c0b6e2963acd3765f8fff6790b2cc015a8"
+    },
+    {
+      "path": "src/product/contracts/network-topology.ts",
+      "sha256": "dee362b0cfa315c0a31257957c223767db0d763b2703c7d34de7a2f19e117f7a"
+    },
+    {
+      "path": "src/product/contracts/playback.ts",
+      "sha256": "0fee2461ae120b80a8e1ab1fe5da2b0cead8106e00b23d10f4e47b7708965fa6"
+    },
+    {
+      "path": "src/product/contracts/provenance-validation.ts",
+      "sha256": "cddfe4fba2c9418ca769826af43619aae019ccfd43914a9e955a6244c6d11a5f"
+    },
+    {
+      "path": "src/product/contracts/quantities.ts",
+      "sha256": "e05923487209487cd9337856a181d1ba6beecc2b49cf269d30fa96f947d77d50"
+    },
+    {
+      "path": "src/product/contracts/routes.ts",
+      "sha256": "033d5f2d005855561038367adf9eb9514932e00b6c9250e48178f60d0b187828"
+    },
+    {
+      "path": "src/product/contracts/ui-state.ts",
+      "sha256": "0096a819389cd82583913f910336d3b13e7a4e6359e5a00bbbdb15e5619abab0"
+    },
+    {
+      "path": "src/product/contracts/validation.ts",
+      "sha256": "6bd15636c141d715eaa4d69331f4ec9c4bfe3bb602cab6cb33b95b3176478ad0"
+    },
+    {
+      "path": "src/product/design-system/primitives.ts",
+      "sha256": "cbc2e1dde141a5a811c68862ebd0894c9fa3d2b4ba33c4ef6ac0d572fe097dfb"
+    },
+    {
+      "path": "src/product/lab/experiments/aggregate.ts",
+      "sha256": "54682caf11f95e191b82f1fd2ebf31d2681189a9b85eb13e01738a4d3eec9682"
+    },
+    {
+      "path": "src/product/lab/experiments/artifact.ts",
+      "sha256": "be9405bfda378e28c92e900197490f14a1bfa6f1820255bc09862eee1557dc46"
+    },
+    {
+      "path": "src/product/lab/experiments/builders.ts",
+      "sha256": "116c1636ad0a945e6b257a4153c316e2bdcc80162782ccba4ea7a40ccb2351a3"
+    },
+    {
+      "path": "src/product/lab/experiments/contracts.ts",
+      "sha256": "43e09f87098a81cda11f647b09a63a4cc78ee25c7748dedc5309aae077f4188c"
+    },
+    {
+      "path": "src/product/lab/experiments/execute.ts",
+      "sha256": "c4ba123ee9474dbc51dbe7f47499cae5c70e9040ee483f5fa9beb75e34c48a2b"
+    },
+    {
+      "path": "src/product/lab/experiments/metadata.ts",
+      "sha256": "7f9145d99bdc824bebd68bcb246a05e9d17f9a8cb208c23f56e8e3a039cae6bc"
+    },
+    {
+      "path": "src/product/lab/experiments/safe.ts",
+      "sha256": "2827e12dacde6598d1a101f30933b33e63971540a49ee2723ea7d222d5aa706c"
+    },
+    {
+      "path": "src/product/lab/experiments/validation.ts",
+      "sha256": "b61605bf568c1b7031a6f0a0f6914ecca6eb54c8da1325d61735d1843d045248"
+    },
+    {
+      "path": "src/product/lab/views/core-plots.ts",
+      "sha256": "45934ac9c7ac1371799bf0b3e5243c15a7d0cecb1ca7ad83ab87f21149fc7a15"
+    },
+    {
+      "path": "src/product/lab/views/native-display-renderer.ts",
+      "sha256": "dfebe23bddc9bbbf8211d6462ea1e2650c60b0981d768a840dd5a304376523c2"
+    },
+    {
+      "path": "src/product/lab/views/native-display.ts",
+      "sha256": "fe0d33b593c8de925369d71f2a9835b4cbae50133454347e777c498e5930f481"
+    },
+    {
+      "path": "src/product/lab/views/playback-clock.ts",
+      "sha256": "ccca23b53f391eaa30d27624145df77a0dbed4c0adcdf2c0eb2708012bfa213f"
+    },
+    {
+      "path": "src/product/observations/artifact.ts",
+      "sha256": "14bd8b85ea94258d35e78a32c9029785f16564ca83bfe8ed1edc5ff20f23df31"
+    },
+    {
+      "path": "src/product/observations/csv.ts",
+      "sha256": "be41c8fd25c91d17efd454ff77cf13240ae26f6b6377187d657319c02be15460"
+    },
+    {
+      "path": "src/product/observations/index.ts",
+      "sha256": "3f8dc20c7de7054d96d0369892c027c1d2938f197e29e43c44e68cfcf50bb0d3"
+    },
+    {
+      "path": "src/product/observations/types.ts",
+      "sha256": "542a92415be6d40d5838f9046dd713b1df1ad0e0c76fa4f58c864e01d0c93507"
+    },
+    {
+      "path": "src/product/observations/video.ts",
+      "sha256": "28f1d9784355b7ad7c131d3740a27761637aec531f8e1372cc793abd751246dd"
+    },
+    {
+      "path": "src/product/persistence/json.ts",
+      "sha256": "b86b96c92b12e6352cb2df60ac0beff30ea5c6252851b5346b0c2d51bb77a4c8"
+    },
+    {
+      "path": "src/product/persistence/legacy-link-consumer.ts",
+      "sha256": "2aa0fbfbfa1b4ce8f8da76e066fb7826263afe519dc333cd18613808204863d9"
+    },
+    {
+      "path": "src/product/persistence/legacy-link-contracts.ts",
+      "sha256": "b09d4d4b43d87174c8821a0c3a05b6a4288a4ed08da6851061300147363eb5af"
+    },
+    {
+      "path": "src/product/persistence/legacy-link-expansion.ts",
+      "sha256": "2b70bc8f75d36e5bd722788b4aa1d40b6b7026da3e97f9ff875a28208fb1814c"
+    },
+    {
+      "path": "src/product/persistence/legacy-link-query.ts",
+      "sha256": "9f71620041230694001edc69aaadf724784f9866ecc2f5aa3157a83fb653477a"
+    },
+    {
+      "path": "src/product/persistence/legacy-link-session.ts",
+      "sha256": "228c1bea7ddcf8809dc577e6707eb4a5bdad427ac2a6aba4507e721ad075aa4e"
+    },
+    {
+      "path": "src/product/persistence/legacy-link-share.ts",
+      "sha256": "6839c89efd1f4a8a3d00bbaaa91e19ff9d2208433ef783a28fbd7b959a53c333"
+    },
+    {
+      "path": "src/product/persistence/legacy-link.ts",
+      "sha256": "328b8fe191a03895224503935fc0589a3b8e63c7cd8d07874d2e95b71ee1120d"
+    },
+    {
+      "path": "src/product/persistence/legacy-migration-session.ts",
+      "sha256": "2d1f263a0432f77e946b45b8b1ab210f6f839a1899b729477093ba3eb1b5d93d"
+    },
+    {
+      "path": "src/product/persistence/legacy-migration.ts",
+      "sha256": "9114e073bd243a83cf91134c9064e4f3a6b1670d5c94ab6c2ce47ae0e1ef2c64"
+    },
+    {
+      "path": "src/product/persistence/legacy-workspace-contracts.ts",
+      "sha256": "47be1e43bebd6af57444dead1e6ff90e8d338b9e8a4a65ccc45c443a0cf2c0a0"
+    },
+    {
+      "path": "src/product/persistence/legacy-workspace-project.ts",
+      "sha256": "800319bbad06b737aaac955b774a64fd3ffe7c973b868bf3906e16e5c3fef08e"
+    },
+    {
+      "path": "src/product/persistence/legacy-workspace-records.ts",
+      "sha256": "460bcc737255df4862241fc51efb3c73e5bcf45ff389b8b64a8e88f56543ee1e"
+    },
+    {
+      "path": "src/product/persistence/legacy-workspace-store.ts",
+      "sha256": "c07b2a91ecd1aca4d6290740415cf22a5c7b1db7f8ada1db564e7d3dda0693b0"
+    },
+    {
+      "path": "src/product/persistence/legacy-workspace.ts",
+      "sha256": "7961818e04fa3cb659442da59977dabc4c08880ac3f7239ff3f71b5bcdaf7d85"
+    },
+    {
+      "path": "src/product/persistence/product-setup-codec.ts",
+      "sha256": "29896055d4d44b21c5bede902603310096c8b776a02bf9f115b145e60b82558c"
+    },
+    {
+      "path": "src/product/persistence/product-setup-legacy.ts",
+      "sha256": "67b4a3a87595d5dfa8454ade4cf9617e6130fe5c428bbc8cc78c667be673ddc1"
+    },
+    {
+      "path": "src/product/persistence/product-setup.ts",
+      "sha256": "7f5117f1bd9b7b1999154f605db7bdae0ff6933693ddc05052fa1d6be4a1cc2a"
+    },
+    {
+      "path": "src/product/persistence/safe-data.ts",
+      "sha256": "080d8ea6c90c61c3f3292aa42856478ce6949bdb8ec15af7765eb5317de9d95e"
+    },
+    {
+      "path": "src/product/persistence/serialization.ts",
+      "sha256": "a6e2723489ec05e8c7c849427aaef887dbe9c21dd0bb28cff0e0ab949bc5b411"
+    },
+    {
+      "path": "src/product/persistence/share-route.ts",
+      "sha256": "da2ec2883f8259e0568e1eaff0494835e34759a585037ee5dbd453d22c64882c"
+    },
+    {
+      "path": "src/product/persistence/share.ts",
+      "sha256": "80485d5c071574b14e5297d83f72e11347a7b072a2fa819fed5041dab4577a21"
+    },
+    {
+      "path": "src/product/provenance/contracts.ts",
+      "sha256": "e3fdbcd7a2bb932149ead566967be02b217821d7e3f1d02dba15b19d0053f017"
+    },
+    {
+      "path": "src/product/provenance/package.ts",
+      "sha256": "82a9a5c902e214b31adff68ff9116e10a73c339c663b983cc8098554be8467b6"
+    },
+    {
+      "path": "src/product/provenance/project.ts",
+      "sha256": "c5ebb44d03865e0ebe7626d4e0f59d42d808a0d44d2fcbf1f2d2d204a0a94d24"
+    },
+    {
+      "path": "src/product/provenance/validation.ts",
+      "sha256": "c2e8d851923d8f72703e5043be1bbc5861a87b7ea6d13c3586b5618d0ef67781"
+    },
+    {
+      "path": "src/render/webglTrailRenderer.ts",
+      "sha256": "f97bce41dd182309b94bc1c81caef9d6fc15eda0a2be635901d6e7e6252d3062"
+    },
+    {
+      "path": "src/research/arnoldi.ts",
+      "sha256": "cc67549f8fd6cba75be9ed4dce8ec1c1991f8ab3e75a5752b222ec5b4befbfaa"
+    },
+    {
+      "path": "src/research/complexEig.ts",
+      "sha256": "c883f977bfc78938a4cd464293faaf60118b89f48f4a33165b0fee9951ebd980"
+    },
+    {
+      "path": "src/research/dmd.ts",
+      "sha256": "188b4b0f95fab529f6919775b1839097330f5e2caedf3067ebbd097f7f8bed26"
+    },
+    {
+      "path": "src/research/eigenGeneral.ts",
+      "sha256": "9a2119a48cbb5ca67fad73ff53a5e177456be47e622fdc801f6c0211268343f8"
+    },
+    {
+      "path": "src/research/experimentDesign.ts",
+      "sha256": "a9c16150a01cf570a1e3e6eb4ccc97009bd9ab678807133e30e965f119c77a59"
+    },
+    {
+      "path": "src/research/experimentalDataImport.ts",
+      "sha256": "66e23eefd47b22a3b946635bf939d6a0c3734449f26e8ca9c2010b5619e6e25d"
+    },
+    {
+      "path": "src/research/hamiltonianLearning.ts",
+      "sha256": "5e6a1da319e1e26fbdf302705c0f5a8d7ea5e02242de9548afac179bf66f612a"
+    },
+    {
+      "path": "src/research/havok.ts",
+      "sha256": "0f291dfffd9df9c667c9557611785c26a6772619f6ece41238335aba55118295"
+    },
+    {
+      "path": "src/research/lanczos.ts",
+      "sha256": "e707fda2834fbd272520cda6c3804a9206d26ddbdbd109dc37a423171f873e21"
+    },
+    {
+      "path": "src/research/parameterEstimation.ts",
+      "sha256": "0f4b518c8d62ef11240880c2d7f5cc58c9b44db359cc147fc550afdc8e4c2cdb"
+    },
+    {
+      "path": "src/research/qkrFloquet.ts",
+      "sha256": "8b831a877fba72d3922f66dd239e6d5f29de9f7290b030f7815e04bc300d4478"
+    },
+    {
+      "path": "src/research/researchDb.ts",
+      "sha256": "04f6a9d298a48efac874a621526a9a1b2667d282827d504b53817d5315a3338a"
+    },
+    {
+      "path": "src/research/researchDbArchiveValidation.ts",
+      "sha256": "ce862b2baa8e4cb26e1398df480eba1da263837e910b3144631c8d93bbde1610"
+    },
+    {
+      "path": "src/research/researchSampling.ts",
+      "sha256": "5dd548ac93af81ad54b4ce046b9b4fb284861e38f3f29b9a7a37a27073425922"
+    },
+    {
+      "path": "src/research/reservoir.ts",
+      "sha256": "64f1527b8cc32bd340de269eb5c02f8e0e9bbde5eff0c52b9cfa2072e0756dca"
+    },
+    {
+      "path": "src/research/sindy.ts",
+      "sha256": "e17fc77e0e418203b9fce63c4fd265bde602719fd9ac132d2b8b16f4b279ac01"
+    },
+    {
+      "path": "src/research/sobolSensitivity.ts",
+      "sha256": "60c72799de987a15a6cc7dce5290650ddf1297790c8015f7282eb9814074acee"
+    },
+    {
+      "path": "src/research/surrogate.ts",
+      "sha256": "a2913aca0f35024e75f84ac2f314bf267b0851ab86c2747024447dcb71b4cec6"
+    },
+    {
+      "path": "src/research/svd.ts",
+      "sha256": "ca24c097cd36d652cbc411ea37a531cfd67a51a44552a86b54e507aac6f28230"
+    },
+    {
+      "path": "src/research/unitaryFloquet.ts",
+      "sha256": "41eaee69064be76d6df11c27edc140d68f2a58b520cf2a274c9eacfbd626299b"
+    },
+    {
+      "path": "src/research/videoTracking.ts",
+      "sha256": "e8cc4aa6742cc82cbc04d23a78c921ee6bdf58363fd5be279a9b641e6fd238df"
+    },
+    {
+      "path": "src/research/zipBundle.ts",
+      "sha256": "8abc75d8691e2932e9683a1318b709d843eae70cfc411156df868c52691e5fe5"
+    },
+    {
+      "path": "src/runtime/EventBus.ts",
+      "sha256": "b4f09eb3ac5087a4d44450c9265a871092fde1140be16a055d736a9d53ac32df"
+    },
+    {
+      "path": "src/runtime/legacyCompat.ts",
+      "sha256": "67169c839fbcbf6bbaddc564ed20fef99788d4fccaca9bfec53e5ceb8946883c"
+    },
+    {
+      "path": "src/runtime/version.ts",
+      "sha256": "d21b4c83cd7108ff71edfa8dfb0286c720b66ddbb3ef06346403a5e624e301d1"
+    },
+    {
+      "path": "src/state/StateStore.ts",
+      "sha256": "4133747034f3cc3a27bc471c7242f873f473d2ae27146b4f60707b8429d3025c"
+    },
+    {
+      "path": "src/state/sessionSchema.ts",
+      "sha256": "b1377292bfe25cdb2d0e9a328468bdc3b8224f08bb2fc9e5e1c8540fc6c3ba26"
+    },
+    {
+      "path": "src/types/domain.ts",
+      "sha256": "77094034fa4b6a3035e57ed1e43e1553c5c3a60193fe231112dc1eb66df3941b"
+    },
+    {
+      "path": "src/types/globals.d.ts",
+      "sha256": "e50e99535c0ac07f9dbdaea8d48f46f77b0dddd0c39c7fdfcff630c13d17577a"
+    },
+    {
+      "path": "src/ui/adoptedStyles.ts",
+      "sha256": "37759c816638f2b1545b0500ad2cc23b1788c54845ad5cd133e1f277761f096d"
+    },
+    {
+      "path": "src/validation/numericalBudgets.ts",
+      "sha256": "418dca8c0f5c2dbd69a3e895eae198e7dadf3db42fd46a688d2cbd17ff3d1d38"
+    },
+    {
+      "path": "src/validation/sessionConstraints.ts",
+      "sha256": "a2d073b164a1a441d8349e992e2fd5d98f8fe8dfcbe7498a33c81516a151ba1d"
+    },
+    {
+      "path": "src/viz/palette.ts",
+      "sha256": "52b9efa25697b2c95f985344dedf475986f61667e938f275f1963f3667916839"
+    },
+    {
+      "path": "src/viz/poincare.ts",
+      "sha256": "79079b3d6ec5e2d1e6093650b5a09eca440bf2844347a66a510ca4ffd977819f"
+    },
+    {
+      "path": "src/viz/scales.ts",
+      "sha256": "689c21efaa648a43896675fd69d8f90a7de393bc09e8f5f258dcc501fdcb2bb2"
+    },
+    {
+      "path": "src/viz/types.ts",
+      "sha256": "724cc00de612da9317f81cd067f0ebc0029a8f5db146e68e9a74d878784224cd"
+    },
+    {
+      "path": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "sha256": "ab8b349311d3ac29cd821d395d72d3cd3b06c943f7a2beace6ddbbbe343fa358"
+    },
+    {
+      "path": "tests/product/persistence/legacy-link-session.test.ts",
+      "sha256": "2156261fa1cb2574b640634255b6d25a77166eed2b5f66eda8536b7101678225"
+    },
+    {
+      "path": "tests/product/persistence/legacy-migration.test.ts",
+      "sha256": "47a643c278157e3b9eba5504adb1ee6142f6e803d893d098caf4751d3e5c4d70"
+    },
+    {
+      "path": "tests/product/persistence/legacy-query-base.test.ts",
+      "sha256": "178b2ed6f77694a56efbbef88d1822a12875a4aa1b2bb18e03f02ccdd80124d1"
+    },
+    {
+      "path": "tests/product/persistence/legacy-workspace-fixtures.ts",
+      "sha256": "0ff183562c22ac22da92cd34687fdd5f55e447280f897298ea1f9ed29ed72a20"
+    },
+    {
+      "path": "tests/product/persistence/legacy-workspace-store.test.ts",
+      "sha256": "2078060e132152e3ced8ff79e4bdcb8134430d1c7389f3ef2b60cbd77564c22b"
+    },
+    {
+      "path": "tests/product/persistence/legacy-workspace.test.ts",
+      "sha256": "d3a30412e70bfe3afa4de72d899f6bd84dd36b65a2866cab7644bd571203b7e5"
+    },
+    {
+      "path": "tests/product/persistence/product-setup-legacy.test.ts",
+      "sha256": "4ed1d711b6f8c00dd9d0baa11385dc5ace412bdbb73052f7e1fe01dd2a9285d6"
+    }
+  ],
+  "currentSourceHelperClosureMatchesActualCapture": true,
+  "cases": [
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers double alternating preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers double symmetric preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers double random preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers double normalized preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers compound-double alternating preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers compound-double symmetric preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers compound-double random preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers compound-double normalized preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers triple alternating preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers triple symmetric preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers triple random preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers triple normalized preserves native ensemble member inputs, order and context",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-consumer.test.ts",
+      "title": "S28 exact legacy context consumers refuses repairs and out-of-family perturbations instead of inventing member states",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-session.test.ts",
+      "title": "S28 complete legacy link handoff requires issued preview and stores only explicit, strictly revalidated full transfer",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-session.test.ts",
+      "title": "S28 complete legacy link handoff refuses corrupt source, mismatched canonical, conflicting IDs and quota without touching originals",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-session.test.ts",
+      "title": "S28 complete legacy link handoff reopens a full query envelope through a new preview without losing its explicit base or original source",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-link-session.test.ts",
+      "title": "S28 complete legacy link handoff keeps a valid complete expansion suite pending for the native consumer even when its first method has no canonical projection",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rk4 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rk2 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:euler preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:verlet preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:leapfrog preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:symplectic preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida4 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida6 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida8 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:hmidpoint preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:gauss2 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rkf45 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:dopri5 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:dop853 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:gbs preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:bdf2 preserves the exact double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rk4 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rk2 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:euler preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:verlet preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:leapfrog preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:symplectic preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida4 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida6 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida8 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:hmidpoint preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:gauss2 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rkf45 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:dopri5 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:dop853 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:gbs preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:bdf2 preserves the exact compound-double legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rk4 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rk2 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:euler preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:verlet preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:leapfrog preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:symplectic preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida4 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida6 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:yoshida8 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:hmidpoint preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:gauss2 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:rkf45 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:dopri5 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:dop853 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:gbs preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration integrator:bdf2 preserves the exact triple legacy method ID and tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration double preserves physical inputs, winding, time and exact signed seed",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration compound-double preserves physical inputs, winding, time and exact signed seed",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration triple preserves physical inputs, winding, time and exact signed seed",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration reads historical v10 double without pretending it is the compound model",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration reads historical v10 triple without pretending it is the compound model",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration retains seed null without uint32 coercion",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration retains seed 0 without uint32 coercion",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration retains seed -1 without uint32 coercion",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration retains seed 4294967295 without uint32 coercion",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration retains seed 9007199254740991 without uint32 coercion",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration retains seed -9007199254740991 without uint32 coercion",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration double executes the migrated restart through the unchanged native stepper",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration compound-double executes the migrated restart through the unchanged native stepper",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration triple executes the migrated restart through the unchanged native stepper",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration retains exact supplied text including BOM, CRLF, whitespace and escaped Unicode before and after confirmation",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration makes restart horizon, output sampling and backup-only metadata explicit",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration requires an issued frozen ready preview and the matching explicit confirmation ID",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 explicit source-preserving legacy restart migration never accesses or writes browser storage during preview, backup or confirmation",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary reads the actual runJson exporter and keeps its original results as backup-only data",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits schemaVersion",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits systemType",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits method",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits mode",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits dt",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits tolerance",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits stepsPerFrame",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits damping",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits parameters",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits state",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits simTime",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits seed",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary fails recoverably when nested snapshot omits hash",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"system\":\"triple\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"method\":\"euler\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"dt\":0.003}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"gamma\":0.2}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"simTime\":0}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"physicalModel\":\"uniform-rigid-rods\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"finalState\":[0,0,0,0]}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"parameters\":{\"m1\":3}}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"runtimeSnapshot\":[]}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"runtimeSnapshot\":null}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"runtimeSnapshot\":{\"state\":{}}}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 modern run snapshot restart boundary refuses inconsistent or hostile run metadata {\"unexpected\":1}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"schemaVersion\":\"pendulum-session/v12-ts\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"schemaVersion\":\"pendulum-session/v9-ts\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"method\":\"unsupported-solver\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"method\":\"RK4\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"tolerance\":0}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"tolerance\":2}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"systemType\":\"spherical\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"mode\":null}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"hash\":123}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"seed\":9007199254740992}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"state\":[0,1,2]}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"state\":[10000000,0,0,0]}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"parameters\":{\"m1\":100000,\"m2\":0.8,\"l1\":1.1,\"l2\":0.9,\"g\":9.81}}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"dt\":1e-12}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"unexpected\":1}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery keeps source on unrepresentable session {\"schemaVersion\":\"pendulum-session/v10-ts\",\"systemType\":\"compound-double\"}",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery does not invent or clamp restart duration undefined",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery does not invent or clamp restart duration 0",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery does not invent or clamp restart duration -1",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery does not invent or clamp restart duration NaN",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery does not invent or clamp restart duration Infinity",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery does not invent or clamp restart duration 10000",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery returns a recoverable untouched backup for malformed/resource-limited input",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery recognizes share v1 but refuses incomplete execution/ensemble/workflow migration",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery recognizes share v2 but refuses incomplete execution/ensemble/workflow migration",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery recognizes share v3 but refuses incomplete execution/ensemble/workflow migration",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery recognizes share v4 but refuses incomplete execution/ensemble/workflow migration",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery rejects corrupted shared payloads without running the lossy decoder",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery rejects corrupted shared payloads without running the lossy decoder",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery rejects corrupted shared payloads without running the lossy decoder",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery rejects corrupted shared payloads without running the lossy decoder",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery rejects corrupted shared payloads without running the lossy decoder",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery rejects corrupted shared payloads without running the lossy decoder",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery gives explicit recovery for workspace while retaining its complete source",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery gives explicit recovery for research while retaining its complete source",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery gives explicit recovery for research while retaining its complete source",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery gives explicit recovery for legacy-url while retaining its complete source",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery gives explicit recovery for expansion while retaining its complete source",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery gives explicit recovery for legacy-url while retaining its complete source",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery does not evaluate programmatic accessors at the internal session boundary",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-migration.test.ts",
+      "title": "S28 unsupported and hostile input recovery refuses backup export from fabricated preview objects",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options uses a complete explicit double default without guessing a URL family",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options uses a complete explicit compound-double default without guessing a URL family",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options uses a complete explicit triple default without guessing a URL family",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options keeps default double behavior and rejects unsupported family choices",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options separates legitimate base-specific product keys and preserves every original key without overwrite",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options hashes detached canonical values rather than key insertion order or caller identity",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options reopens original v1 envelope IDs and old product storage without rewriting either",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options rejects an options durationSeconds getter without evaluating it",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options rejects an options queryBase getter without evaluating it",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options rejects nested base accessors, toJSON and incomplete canonical input without invoking or repairing them",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options retains the rejection contract for duration undefined even with an explicit base",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options retains the rejection contract for duration 0 even with an explicit base",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options retains the rejection contract for duration -1 even with an explicit base",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options retains the rejection contract for duration NaN even with an explicit base",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options retains the rejection contract for duration Infinity even with an explicit base",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-query-base.test.ts",
+      "title": "S28 explicit legacy query base identity and strict options retains the rejection contract for duration 10000 even with an explicit base",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace-store.test.ts",
+      "title": "separate product workspace adoption store does not open databases during pure preview and durably reconstructs all parts from exact source on reload",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace-store.test.ts",
+      "title": "separate product workspace adoption store uses real native ResearchDb writer archives without opening or overwriting that legacy DB during migration/adoption",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace-store.test.ts",
+      "title": "separate product workspace adoption store atomically retains neither an index nor partial source after a quota/write failure",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace-store.test.ts",
+      "title": "separate product workspace adoption store rejects cancellation and unknown IDs without creating an archive or changing existing records",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration reads a native-writer-shaped complete workspace and converts real project/session/run/configuration records",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration maps all16 original double integrator IDs with tolerance, winding, signed seed and time",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration maps all16 original compound-double integrator IDs with tolerance, winding, signed seed and time",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration maps all16 original triple integrator IDs with tolerance, winding, signed seed and time",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration maps all7 native DB stores, image/ZIP bytes, joined IDs and unknown setting values without opaque-only success",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration partitions beyond S24 bounds with every original record and real run still present exactly once",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration round-trips a real S24 project package with recognized runnable configurations",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration records missing external artifact references without reading paths or inventing bytes",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration marks sparse or unsupported snapshots and invalid media unresolved while retaining typed data and exact source",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration keeps missing reference IDs and design points without saved input explicitly unresolved",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration requires issued confirmation and detects mutated binary project data before adoption",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration rejects ambiguous/unsafe/type-confused data without normalizing it (0)",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration rejects ambiguous/unsafe/type-confused data without normalizing it (1)",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration rejects ambiguous/unsafe/type-confused data without normalizing it (2)",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration rejects ambiguous/unsafe/type-confused data without normalizing it (3)",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration rejects duplicate native DB record IDs and unknown stores",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration honors original8/64MiB import bounds and cancellation without fake empty success",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/legacy-workspace.test.ts",
+      "title": "S28 real workspace and research database record migration preserves BOM and all original bytes, rejects unknown export IDs, and does not evaluate option getters",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup preserves the supported historical double schema/model without guessing execution metadata",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup preserves the supported historical triple schema/model without guessing execution metadata",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup preserves the supported historical compound-double schema/model without guessing execution metadata",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup adopts exact original demo mode/SPF and keeps other controls explicit",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup adopts exact original education mode/SPF and keeps other controls explicit",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup adopts exact original research mode/SPF and keeps other controls explicit",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup adopts exact original benchmark mode/SPF and keeps other controls explicit",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup adopts exact original performance mode/SPF and keeps other controls explicit",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup adopts exact original recovery mode/SPF and keeps other controls explicit",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup reads mode/SPF from the real runJson runtimeSnapshot while retaining prior results only in the original backup",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup requires issued matching confirmation and does not read forged preview accessors",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup does not evaluate accessors in chosen controls during explicit adoption",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup does not overwrite or repair invalid current controls or unsupported source SPF",
+      "project": null,
+      "status": "passed"
+    },
+    {
+      "file": "tests/product/persistence/product-setup-legacy.test.ts",
+      "title": "S28 explicit session mode/SPF adoption into a public full setup keeps link compatibility handoff and corrupted source recovery outside the session adoption helper",
+      "project": null,
+      "status": "passed"
+    }
+  ]
+}

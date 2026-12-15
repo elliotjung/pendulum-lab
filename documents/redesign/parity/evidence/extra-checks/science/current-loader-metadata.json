@@ -1,0 +1,1130 @@
+{
+  "schema": "pendulum-s28-science-review-state/v1",
+  "generatedAtUtc": "2026-11-10T01:13:20.666Z",
+  "basis": "Actual loadLearnUnit validation of all declared unit modules; declared source/automated flags are metadata, not fresh external or human review.",
+  "units": 86,
+  "automatedVerified": 86,
+  "sourceChecked": 86,
+  "humanReviewed": 0,
+  "expertReviewPerformedByThisHelper": false,
+  "rows": [
+    {
+      "courseId": "course-1",
+      "unitId": "1.1",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-1.1.1.review.note",
+        "ko": "구조·기호·단위·예제와 공용 엔진 Focus fixture를 자동 검증하고 아래 1차 자료와 대조했습니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Structure, symbols, units, examples and shared-engine Focus fixtures are automatically verified and checked against the primary sources below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-1",
+      "unitId": "1.2",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-1.1.2.review.note",
+        "ko": "구조·기호·단위·예제와 공용 엔진 Focus fixture를 자동 검증하고 아래 1차 자료와 대조했습니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Structure, symbols, units, examples and shared-engine Focus fixtures are automatically verified and checked against the primary sources below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-1",
+      "unitId": "1.3",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-1.1.3.review.note",
+        "ko": "구조·기호·단위·예제와 공용 엔진 Focus fixture를 자동 검증하고 아래 1차 자료와 대조했습니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Structure, symbols, units, examples and shared-engine Focus fixtures are automatically verified and checked against the primary sources below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-1",
+      "unitId": "1.4",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-1.1.4.review.note",
+        "ko": "구조·기호·단위·예제와 공용 엔진 Focus fixture를 자동 검증하고 아래 1차 자료와 대조했습니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Structure, symbols, units, examples and shared-engine Focus fixtures are automatically verified and checked against the primary sources below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-1",
+      "unitId": "1.5",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-1.1.5.review.note",
+        "ko": "구조·기호·단위·예제와 공용 엔진 Focus fixture를 자동 검증하고 아래 1차 자료와 대조했습니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Structure, symbols, units, examples and shared-engine Focus fixtures are automatically verified and checked against the primary sources below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-1",
+      "unitId": "1.6",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-1.1.6.review.note",
+        "ko": "구조·기호·단위·예제와 공용 엔진 Focus fixture를 자동 검증하고 아래 1차 자료와 대조했습니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Structure, symbols, units, examples and shared-engine Focus fixtures are automatically verified and checked against the primary sources below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-1",
+      "unitId": "1.7",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-1.1.7.review.note",
+        "ko": "구조·기호·단위·예제와 공용 엔진 Focus fixture를 자동 검증하고 아래 1차 자료와 대조했습니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Structure, symbols, units, examples and shared-engine Focus fixtures are automatically verified and checked against the primary sources below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-1",
+      "unitId": "1.8",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-1.1.8.review.note",
+        "ko": "구조·기호·단위·예제와 공용 엔진 Focus fixture를 자동 검증하고 아래 1차 자료와 대조했습니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Structure, symbols, units, examples and shared-engine Focus fixtures are automatically verified and checked against the primary sources below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.1",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.1.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.2",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.2.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.3",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.3.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.4",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.4.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.5",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.5.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.6",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.6.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.7",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.7.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.8",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.8.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-2",
+      "unitId": "2.9",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-2.2.9.review.note",
+        "ko": "식·기호·단위·공용 엔진 fixture와 경계 사례를 자동 검사하고 아래 저자 교재·논문·공식 문서 또는 보존된 원 소스와 대조합니다. 사람 또는 물리 전문가 검토는 아직 완료되지 않았습니다.",
+        "en": "Equations, symbols, units, shared-engine fixtures and boundary cases are checked automatically and compared with the author texts, papers, official documentation or preserved source listed below. Human or physics-expert review is still pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.1",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.1.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.2",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.2.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.3",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.3.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.4",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.4.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.5",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.5.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.6",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.6.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.7",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.7.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.8",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.8.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-3",
+      "unitId": "3.9",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-3.3.9.review.note",
+        "ko": "식·단위·유효 범위를 보존된 실제 엔진과 아래 1차 자료에 대조했습니다. 자동 과학 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units and validity limits were checked against the preserved engine and cited primary sources. Scientific fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.1",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.1.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.2",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.2.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.3",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.3.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.4",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.4.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.5",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.5.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.6",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.6.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.7",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.7.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.8",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.8.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.9",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.9.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-4",
+      "unitId": "4.10",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-4.4.10.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.1",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.1.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.2",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.2.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.3",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.3.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.4",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.4.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.5",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.5.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.6",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.6.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.7",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.7.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.8",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.8.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.9",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.9.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.10",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.10.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.11",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.11.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.12",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.12.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-5",
+      "unitId": "5.13",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-5.5.13.review.note",
+        "ko": "식·단위·공용 분석 fixture와 실패 조건을 자동 검사하고 아래 원저자 논문·공식 문서와 대조했습니다. 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, units, shared-analysis fixtures and failure conditions are automatically checked and compared with the author paper or official documentation below. Human or physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.1",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.1.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.2",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.2.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.3",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.3.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.4",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.4.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.5",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.5.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.6",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.6.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.7",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.7.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.8",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.8.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.9",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.9.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.10",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.10.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.11",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.11.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-6",
+      "unitId": "6.12",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-6.6.12.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.1",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.1.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.2",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.2.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.3",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.3.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.4",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.4.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.5",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.5.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.6",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.6.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.7",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.7.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.8",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.8.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.9",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.9.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.10",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.10.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.11",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.11.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.12",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.12.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-7",
+      "unitId": "7.13",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-7.7.13.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.1",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.1.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.2",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.2.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.3",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.3.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.4",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.4.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.5",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.5.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.6",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.6.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.7",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.7.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.8",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.8.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.9",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.9.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.10",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.10.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.11",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.11.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    },
+    {
+      "courseId": "course-8",
+      "unitId": "8.12",
+      "schemaVerified": true,
+      "automatedVerified": true,
+      "sourceChecked": true,
+      "humanReviewed": false,
+      "note": {
+        "key": "learn.course-8.8.12.review",
+        "ko": "식·부호·단위와 실패 조건을 보존된 실제 소스 및 명시된 1차 자료와 대조했습니다. 자동 수치 fixture와 전달 검증 대상이며 사람·물리 전문가 검토는 미완료입니다.",
+        "en": "Equations, signs, units and failure conditions were checked against preserved native sources and identified primary references. Numerical fixtures and transfer checks are automated; human and physics-expert review remains pending."
+      }
+    }
+  ]
+}

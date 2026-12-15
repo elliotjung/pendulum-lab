@@ -1,0 +1,16 @@
+JSON report written to C:/Users/junge/Desktop/pendulum_lab_modular/documents/redesign/parity/evidence/final-positive-parity-20261117-r2.report.json
+Actual child runner exited 1.
+Runner report: Vitest report has failed/pending/todo suites or cases.
+Runner report: Vitest suite did not pass cleanly.
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets pins the original S01 inventory instead of regenerating its byte identities
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets retains every baseline file/capability/fact and all134 executable IDs with derived counts
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets keeps changed native/tool bytes separate from tested exception coverage and added AST observations
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets publishes actual unit/build/browser case facets only for validated executable rows
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets rejects omitted/duplicate files ledger rows
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets rejects omitted/duplicate capabilities ledger rows
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets rejects omitted/duplicate facts ledger rows
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets rejects omitted/duplicate executable ledger rows
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets rejects stale source/input fingerprints, invented routes and manually promoted summaries
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets cannot certify catalog-only statuses, test filenames or a serialized positive claim
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets preserves individual unapproved source/fact drift even when source counts match
+Runner report: Vitest case is not passed: S28 exhaustive preservation and actual source-bound facets serializes deterministically and rejects malformed/additional fields

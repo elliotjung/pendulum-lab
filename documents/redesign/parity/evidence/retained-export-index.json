@@ -1,0 +1,383 @@
+{
+  "schema": "pendulum-executed-export-index/v1",
+  "browserCollection": {
+    "plan": {
+      "path": "tmp/S28-final-browser-capture-plan-r8.json",
+      "sha256": "f057da39db2ba3b7915b7953cfa9bea80c563cd3c9673b7062522f85e053e169"
+    },
+    "actualCases": 1120,
+    "actualGroupCount": 12,
+    "expectedCasesByProject": {
+      "chromium": 560,
+      "mobile-chrome": 560
+    }
+  },
+  "uiRouteAnnotations": {
+    "lookupPlan": {
+      "path": "tmp/S28-certificate-case-plan.json",
+      "sha256": "b12b8f4c821a2d91bad734b262c8806e1b08fc371df25aa551ca216172e0cfb3"
+    },
+    "overlay": {
+      "path": "tmp/S28-ui-route-overlay-20261117.json",
+      "sha256": "b52514118d64fe1dbc50fbbbce30f3f00c54158ef6b60cf1c135cdca516660bc"
+    },
+    "count": 148,
+    "scope": "Producer-only concrete route annotations reviewed against exact unchanged captured test source SHA and callback lines; original lookup plan, validator and raw execution artifacts are unchanged."
+  },
+  "browserConfigurations": {
+    "scope": "Explicit producer command/report/current-config precheck receipts; not a claim of an additional core-validator check.",
+    "actualBrowserCaptures": 12,
+    "receipts": [
+      {
+        "captureId": "chromium-g01",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g01.capture.json",
+          "sha256": "aff526d20f5ea30362720967ade4fd6b25e9be5c7ac0943ce6d3fc3a5bb42872"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g01.report.json",
+          "sha256": "9d1542b8d7aa1ccefb16a0d850e5047e685681478eb89a244b8f1b9a41bb8937"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-playwright.config.ts",
+          "sha256": "05ea4ef1d46ac868aad6889f21f99326cda022d1742f1193f9b74acaa0048be2"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "chromium-g02",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g02.capture.json",
+          "sha256": "1cd1e08c2e6e54d339ac6665eb29252a8a0374716e620f2edb20e9547d608cc5"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g02.report.json",
+          "sha256": "50dc9c27e1f81bac3ad5b053f1c441db432e30c1c4f4f373a57393baa0393117"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-playwright.config.ts",
+          "sha256": "05ea4ef1d46ac868aad6889f21f99326cda022d1742f1193f9b74acaa0048be2"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "chromium-g03",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g03.capture.json",
+          "sha256": "0c84291c107ad6d3ff173334ce881717b734a2dc5e4c9ff9df3ef26e4396d537"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g03.report.json",
+          "sha256": "a6293e85a9adb6d6778652a14e1916792b44191aae61d940af9cf94109d93abb"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-playwright.config.ts",
+          "sha256": "05ea4ef1d46ac868aad6889f21f99326cda022d1742f1193f9b74acaa0048be2"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "chromium-g04",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g04-r5.capture.json",
+          "sha256": "8a30ab7048d4be6091b4b1d558ede732333ab0e930ca526535cd5869624d6486"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g04-r5.report.json",
+          "sha256": "3afd8bfce43b935c80870f6f40a13fe86e05fee00581c1dfddc686d0408866d8"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "chromium-g05",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g05.capture.json",
+          "sha256": "bc3a823d0b0d05b4d11b27c67482ec373bd9bdc4cb43561242b0e496327cf00f"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g05.report.json",
+          "sha256": "bb5666dcc159ca3ec56d727f9c88d80cdbeb9874f2d0e91bc06eb50f58f6908d"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "chromium-g06",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g06-r3.capture.json",
+          "sha256": "d05ea2167dffbfa2e3e103a50c2c828679ffe1a12eadc898a8b69d911ff9aef3"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-chromium-g06-r3.report.json",
+          "sha256": "27f4b80d0c77df30a98f0f5ae0f5887e5f4e0dd90165f5702da3f5b28ceeb6d8"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "mobile-g01",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g01.capture.json",
+          "sha256": "2a59d7964dff1d791b95b4b9acf73af6b7f345304c8d8a71507a26223d778e86"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g01.report.json",
+          "sha256": "0fe79868c348ed2b487577ba2b7d0b833ee48b7061e90d4cf587a0576ddacf84"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "mobile-g02",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g02.capture.json",
+          "sha256": "524283c4da7401adaf3919475846633d24baaae8f502eba8516b182b9d847181"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g02.report.json",
+          "sha256": "8839a15871670b77da4c6a5d04ea2278bf22cbf52a6042bac18bc78bfbc0ec86"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "mobile-g03",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g03-r2.capture.json",
+          "sha256": "0a9d07e83e7426c420ef3abb2ff6c6e6f4d3c56fc8772724969b3acc7808e581"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g03-r2.report.json",
+          "sha256": "1724ae5ae9ccfe69f2b00902b29d37de894adba838a9ee715738d00e0aae3ffa"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "mobile-g04",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g04.capture.json",
+          "sha256": "4dbfffcdcaf9704d57c85ba1d68ae74611ae5b17bee9b6d872c7093654c9e746"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g04.report.json",
+          "sha256": "12d106aff6241e492c2c1406e0efb0c2b0f30c083e352b5fb0f962ce8671c061"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "mobile-g05",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g05.capture.json",
+          "sha256": "b4a794b5f968086ccd1f2c225b6cf2e8ef905ddc20aab3c029948cb831fde07f"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g05.report.json",
+          "sha256": "8bedd73e2364311c8ff96440541382c1da46a2109239c5c8886a8df88fc96a61"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      },
+      {
+        "captureId": "mobile-g06",
+        "capture": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g06.capture.json",
+          "sha256": "bddd9c6a2e3ff90372178757c81ad0b00632409b103571723da7dcfd0d2b923c"
+        },
+        "report": {
+          "path": "documents/redesign/parity/evidence/final-browser-mobile-g06.report.json",
+          "sha256": "cccf771f417f2b7c5a175076371bf2a77386190097580f7dc086737f4d2b34ac"
+        },
+        "configuration": {
+          "path": "tmp/s28-release-no-video-playwright.config.ts",
+          "sha256": "1d7120e437a7bd59d6c298a8cf945b81875a6e2e5e9d36a47aa250a43fab40e8"
+        },
+        "reportConfigFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-no-video-playwright.config.ts",
+        "verification": "Producer precheck: exact actual command config path equals unchanged raw report configFile; its uniquely captured LF-normalized SHA-256 equals current config bytes. The independent core certificate validator does not separately repeat this current-config precheck."
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "rowId": "analysis:experiment-design",
+      "captureId": "chromium-g02",
+      "file": "e2e/redesign/native-design.spec.ts",
+      "title": "actual native multi-variable design and studyPoint UI › generates and refines actual native points, evaluates real workers and preserves full exported outputs",
+      "project": "chromium",
+      "attachmentName": "native-design-complete-export",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/S28-final-chromium-g02-20261110-browser-output/redesign-native-design-act-0e8dc-erves-full-exported-outputs-chromium/attachments/native-design-complete-export-e76277ca1cb38055dbd0da3cf3b0c5623414ed26.json",
+        "sha256": "72e11172598a493d92b47dfc16899c3b2cb55152fd11ed67124bfca1afda4bce"
+      },
+      "provenance": "Exact actual runner attachment path; file bytes are independently pinned."
+    },
+    {
+      "rowId": "analysis:integrator-comparison",
+      "captureId": "chromium-g01",
+      "file": "e2e/redesign/legacy-expansion.spec.ts",
+      "title": "complete native expansion compatibility consumer › executes all16 original methods, plots complete diagnostics, and previews/adopts exact exported outputs",
+      "project": "chromium",
+      "attachmentName": "native-expansion-export",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/S28-final-chromium-g01-20261110-browser-output/redesign-legacy-expansion--9b8f2-opts-exact-exported-outputs-chromium/attachments/native-expansion-export-9698ccc8881f4ebe211cfb20c3fc3ef725c6b9a5.json",
+        "sha256": "07d204fefd76952d70bbabda3fce058c4d1dcc61f0ed9ace5f0bff0bbf3c7619"
+      },
+      "provenance": "Exact actual runner attachment path; file bytes are independently pinned."
+    },
+    {
+      "rowId": "exporter:figure",
+      "captureId": "chromium-g02",
+      "file": "e2e/redesign/research-api.spec.ts",
+      "title": "S28 separately opted-in versioned research namespace over actual live providers › captures actual S24 recorded run bytes, guards busy work and exports all six genuine versioned artifacts",
+      "project": "chromium",
+      "attachmentName": "pendulum-product-research-figures-v1.html",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/exports/exporter-figure-85b970ea1050.html",
+        "sha256": "85b970ea1050b52e5b2901c05b6de9285d1187f7b89bbf3e5372c60152c6fcc8"
+      },
+      "provenance": "Exact canonical base64 bytes embedded by the actual runner; capture/report remain unchanged."
+    },
+    {
+      "rowId": "exporter:notebook",
+      "captureId": "chromium-g02",
+      "file": "e2e/redesign/research-api.spec.ts",
+      "title": "S28 separately opted-in versioned research namespace over actual live providers › captures actual S24 recorded run bytes, guards busy work and exports all six genuine versioned artifacts",
+      "project": "chromium",
+      "attachmentName": "pendulum-product-research-v1.ipynb",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/exports/exporter-notebook-bffbfd5a917e.ipynb",
+        "sha256": "bffbfd5a917e941f088dd099dc3815a751f160a7e740af7477c8e7efc1e367ce"
+      },
+      "provenance": "Exact canonical base64 bytes embedded by the actual runner; capture/report remain unchanged."
+    },
+    {
+      "rowId": "exporter:package",
+      "captureId": "chromium-g02",
+      "file": "e2e/redesign/research-api.spec.ts",
+      "title": "S28 separately opted-in versioned research namespace over actual live providers › captures actual S24 recorded run bytes, guards busy work and exports all six genuine versioned artifacts",
+      "project": "chromium",
+      "attachmentName": "pendulum-project-4674dcac-8800-4f78-bcbf-b5b48dfcf117.zip",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/exports/exporter-package-e4993cdc260d.zip",
+        "sha256": "e4993cdc260db3b0f7afcb127024b946890288d946c863cd2d323da342d57435"
+      },
+      "provenance": "Exact canonical base64 bytes embedded by the actual runner; capture/report remain unchanged."
+    },
+    {
+      "rowId": "exporter:zip",
+      "captureId": "chromium-g02",
+      "file": "e2e/redesign/research-api.spec.ts",
+      "title": "S28 separately opted-in versioned research namespace over actual live providers › captures actual S24 recorded run bytes, guards busy work and exports all six genuine versioned artifacts",
+      "project": "chromium",
+      "attachmentName": "pendulum-project-4674dcac-8800-4f78-bcbf-b5b48dfcf117.zip",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/exports/exporter-package-e4993cdc260d.zip",
+        "sha256": "e4993cdc260db3b0f7afcb127024b946890288d946c863cd2d323da342d57435"
+      },
+      "provenance": "Exact canonical base64 bytes embedded by the actual runner; capture/report remain unchanged."
+    },
+    {
+      "rowId": "importer:workspace",
+      "captureId": "chromium-g06",
+      "file": "e2e/redesign/legacy-workspace.spec.ts",
+      "title": "source-preserving workspace migration and adoption › previews typed records, adopts actual multipart projects, reopens a canonical run and survives reload",
+      "project": "chromium",
+      "attachmentName": "original-workspace-backup",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/exports/importer-workspace-1ce396a9a010.json",
+        "sha256": "1ce396a9a010f056ab4e3ec3b831542b04b0544b8a33aa31dae026eb8120eb5b"
+      },
+      "provenance": "Exact canonical base64 bytes embedded by the actual runner; capture/report remain unchanged."
+    },
+    {
+      "rowId": "route:tabs",
+      "captureId": "chromium-g03",
+      "file": "e2e/redesign/legacy-tabs.spec.ts",
+      "title": "S28 legacy tab lab preserves its source and opens 작업 공간",
+      "project": "chromium",
+      "attachmentName": "tab-lab-original-envelope",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/exports/route-tabs-c290edee66af.json",
+        "sha256": "c290edee66af6603fde3483b8c8baa29887e2adb073ce823dfb1528771b99141"
+      },
+      "provenance": "Exact canonical base64 bytes embedded by the actual runner; capture/report remain unchanged."
+    },
+    {
+      "rowId": "runtime:jobs",
+      "captureId": "chromium-g02",
+      "file": "e2e/redesign/native-design.spec.ts",
+      "title": "actual native multi-variable design and studyPoint UI › generates and refines actual native points, evaluates real workers and preserves full exported outputs",
+      "project": "chromium",
+      "attachmentName": "native-design-complete-export",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/S28-final-chromium-g02-20261110-browser-output/redesign-native-design-act-0e8dc-erves-full-exported-outputs-chromium/attachments/native-design-complete-export-e76277ca1cb38055dbd0da3cf3b0c5623414ed26.json",
+        "sha256": "72e11172598a493d92b47dfc16899c3b2cb55152fd11ed67124bfca1afda4bce"
+      },
+      "provenance": "Exact actual runner attachment path; file bytes are independently pinned."
+    },
+    {
+      "rowId": "storage-schema:research-db",
+      "captureId": "chromium-g06",
+      "file": "e2e/redesign/legacy-workspace.spec.ts",
+      "title": "source-preserving workspace migration and adoption › imports all native research DB stores, reads exact backup and typed assets, then restores adoption after reload",
+      "project": "chromium",
+      "attachmentName": "original-research-db-backup",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/exports/storage-schema-research-db-976298f2c87d.json",
+        "sha256": "976298f2c87de41540a8dbd79b76978de0cb4217661aaeaf9a3393f2eaa0fc34"
+      },
+      "provenance": "Exact canonical base64 bytes embedded by the actual runner; capture/report remain unchanged."
+    }
+  ],
+  "archiveDerivatives": [
+    {
+      "container": {
+        "path": "documents/redesign/parity/evidence/exports/exporter-package-e4993cdc260d.zip",
+        "sha256": "e4993cdc260db3b0f7afcb127024b946890288d946c863cd2d323da342d57435"
+      },
+      "entryPath": "figures/figure-mwa8k2ko-2.csv",
+      "digest": {
+        "path": "documents/redesign/parity/evidence/exports/executed-archive-source-731f6b21a41a.csv",
+        "sha256": "731f6b21a41a371796f3bc126a15288a76a0fbf1e294ee7cfb7b19c9526fdf27"
+      },
+      "provenance": "Exact CSV entry bytes decoded from the actual executed ZIP export. This is an archive derivative, not a separately asserted browser download or a fabricated source capture."
+    }
+  ]
+}

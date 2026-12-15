@@ -2,9 +2,17 @@
 
 이 폴더는 실제 실행에 사용한 임시 생산 도구와 검토된 입력 계획의 원본 바이트를 보존한다. `manifest.json`은 각 파일의 SHA-256과 크기를 기록한다. 계획의 `executionStatus: unexecuted`는 수집 당시 상태이며 실행 성공 기록이 아니다. 최종 실행 결과와 판정은 이 폴더 밖의 실제 capture/report와 독립 인증 검사에서 확인한다.
 
-최신 binder 기본 입력은 `S28-final-browser-capture-plan-r5.json`이다. 원래 계획·r2/r3/r4 계획·실행기와 실패 증거는 역사적 입력으로 그대로 보존한다. r2 계획은 Chromium g04의 capture/report/runName 세 필드를 새 시도 경로로 바꾸고, 향후 실행용 `configPath`를 별도 no-video config로 지정했다. r3는 r2에서 g04의 capture/report/runName 세 필드만 다시 새 경로로 바꾸며 config와 모든1,120개 identity는 같다. r4는 r3에서 g06의 capture/report/runName 세 필드만 새 별도 시도로 바꾸고, r5는 r4의 g06 세 필드만 다시 새 이름으로 바꾼다. 원래 실패 capture/report를 수정하거나 성공으로 바꾸지 않는다.
+원래 `S28-certificate-case-plan.json`은 lookup 당시의 route 표기까지 그대로 보존한다. 별도 `S28-ui-route-overlay-20261117.json`의148개 UI annotation만 exact rowId/file/title/project/oldRoute로 일치시켜, 해당 테스트가 실제 방문한 구체적인 `/next.html#/lab/<system>` 경로로 보정한다. 일부 lookup 값은 `next.html` 접두사가 없거나 시스템 선택지를 placeholder로 적은 것이었으며, 실행 결과나 제품 구현의 변경이 아니다. 각 보정에는 현재 원본 test source SHA와 실제 goto/helper/loop 근거 행이 들어 있다. 생산기는 source/행·유일 키·기존 값·구체 canonical route를 검사한 뒤 기존 독립 validator에 넘긴다. 원본 계획·validator·정책·raw report/capture는 수정하지 않으며, 임의의 dummy route로 대체하지 않는다.
 
-기존 `s28-run-browser-groups-r2.ps1`를 재사용하되 `-PlanPath tmp/S28-final-browser-capture-plan-r5.json -ProgressPath tmp/S28-final-browser-group-progress-r5.json`을 명시한다. 실행기 자체의 기본 PlanPath는 여전히 역사적 r2이므로 최신 계획을 생략해서 실행하지 않는다. 기존 성공 실행은 원래 capture의 시작·종료 시각과 결과를 `retained-existing-actual-execution`으로 기록하며 재사용을 새 실행으로 세지 않는다.
+최신 binder 기본 입력은 `S28-final-browser-capture-plan-r8.json`이다. 원래 계획·r2/r3/r4/r5/r6/r7 계획·실행기와 실패 증거는 역사적 입력으로 그대로 보존한다. r2 계획은 Chromium g04의 capture/report/runName 세 필드를 새 시도 경로로 바꾸고, 향후 실행용 `configPath`를 별도 no-video config로 지정했다. r3는 r2에서 g04의 capture/report/runName 세 필드만 다시 새 경로로 바꾸며 config와 모든1,120개 identity는 같다. r4는 r3에서 g06의 capture/report/runName 세 필드만 새 별도 시도로 바꾸고, r5는 r4의 g06 세 필드만 다시 새 이름으로 바꾼다. r6는 r5에서 g04의 세 실행 경로만 `final-browser-chromium-g04-r4`와 `S28-final-chromium-g04-r4-20261116`로 바꾼다. r7는 r6에서 mobile g03의 세 필드만 `final-browser-mobile-g03-r2`와 `S28-final-mobile-g03-r2-20261116`로 바꾼다. r8는 r7에서 g04의 세 필드만 `final-browser-chromium-g04-r5`와 `S28-final-chromium-g04-r5-20261117`로 바꾼다. 원래 실패 capture/report를 수정하거나 성공으로 바꾸지 않는다.
+
+기존 `s28-run-browser-groups-r2.ps1`를 재사용하되 `-PlanPath tmp/S28-final-browser-capture-plan-r8.json -ProgressPath tmp/S28-final-browser-group-progress-r8.json`을 명시한다. 실행기 자체의 기본 PlanPath는 여전히 역사적 r2이므로 최신 계획을 생략해서 실행하지 않는다. 기존 성공 실행은 원래 capture의 시작·종료 시각과 결과를 `retained-existing-actual-execution`으로 기록하며 재사용을 새 실행으로 세지 않는다.
+
+R5가 실행 중이면 그 계획·runner·capture 입력을 변경하거나 R6 브라우저를 병렬로 시작하지 않는다. R5의 나머지 그룹이 끝난 뒤 R6에서 g04 전체93건을 새로 실행한다. 검토된 migration source group은 `legacy-workspace.spec.ts`를 기존 saved-run/session 행의 의존성으로 포함하므로, workspace 테스트 동기화 한 줄이 바뀐 뒤 이전 g04를 그대로 재사용할 수 없다. 해당 파일의16개 migration 바인딩은 Chromium8개와 mobile8개다. 이미 보존된 첫5개 Chromium 그룹에서는 g04의8개 바인딩이 영향을 받고, mobile8개는 R5에서 새 epoch로 실행한다. 이전467통과는 당시 test epoch의 실제 결과이며 최신 의존성이 모두 유효하다는 뜻이 아니다. 이 시점에 의존성 영향이 없는 보존 그룹은 g01/g02/g03/g05의374건이고, g04의93건은 새 실행이 필요하다. 정책의 의존성을 삭제하거나 완화하지 않는다.
+
+R5는 mobile g03에서62통과·1timeout·30미실행으로 종료했다. 실패한 canonical-tab case는 원래30초 한도에서 최초 `#legacy-migration > summary` 클릭을 기다리던 중 종료했다. 원시 report는 해당 result2,820,697ms, 전체 group14,697,510.556ms를 기록하며 trace에는 클릭2,817,160.527ms와 후속 browser fixture 정리11,438,617.377ms라는 긴 간격이 남아 있다. 이 기록만으로 host 중단·리소스·제품 원인을 단정하지 않는다. R7는 그 실패를 보존하고 같은 조건·timeout·93개 case로 mobile g03을 새 별도 경로에서 실행하며, 보류된 g04 새 검증도 그대로 포함한다. 자동 retry나 timeout 변경은 하지 않는다.
+
+R7의 Chromium g04 새 실행은5통과·1실패·87미실행으로 종료했고 원시 실패에 `ERR_NETWORK_IO_SUSPENDED`8개가 기록됐다. 이는 관찰된 browser/network 오류이며 이 기록만으로 제품 구현이나 host 기전을 단정하지 않는다. R8는 이 raw capture/report를 보존하고 g04 전체93건을 새 경로에서 같은 조건으로 실행한다. 소스·config·assertion·timeout은 이 시도 전환으로 바뀌지 않는다.
 
 g06 첫 실행의 실제 결과는0통과·1실패·92미실행이다. 기록된 제품 assertion8개는 완료됐지만 context fixture 정리의 `browserContext.close: Test ended.` 오류로 전체 case는 실패했다. suite13.457초와 해당 result5.306초는 서로 다른 시간이며 기존60초 case timeout 실패가 아니다. 보관된 trace만으로 정리 실패의 외부 원인은 확정할 수 없다. r4는 원래 실패를 보존하는 새93-case 전체 실행 계획이며 자동 retry·실패 무시·timeout/assertion 변경을 뜻하지 않는다.
 
@@ -36,7 +44,7 @@ Windows에서 원시 Playwright 첨부 경로가 기본 Git 경로 길이를 넘
 
 ```powershell
 $env:S28_CERTIFICATE_OUTPUT = 'tmp/S28-certificate-replay-review'
-$env:S28_BROWSER_CAPTURE_PLAN = 'tmp/S28-final-browser-capture-plan-r5.json'
+$env:S28_BROWSER_CAPTURE_PLAN = 'tmp/S28-final-browser-capture-plan-r8.json'
 node node_modules/tsx/dist/cli.mjs tmp/s28-bind-final-certificates.ts
 ```
 
@@ -68,7 +76,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Fresh unit execution failed.' }
 
 build 명령의 `--package-legacy yes`는 원래 copier·공개 보고서 privacy 경계까지 포함한다. build와 모든 browser 실행 동안 캡처되는 소스·테스트·config·build 바이트를 고정한다. 실패하면 원인을 고치고 새로운 attempt 경로로 다시 실행한다. timeout·assertion·skip·retry·수치 golden을 성공 표시를 위해 바꾸지 않는다.
 
-복원된 browser 계획들은 기존 증거 경로를 가리킨다. `S28-final-browser-capture-plan-r5.json`을 기준으로 새 실행용 별도 JSON 사본에서 다음 필드만 새 namespace로 바꾸고 원본 계획은 보존한다.
+복원된 browser 계획들은 기존 증거 경로를 가리킨다. `S28-final-browser-capture-plan-r8.json`을 기준으로 새 실행용 별도 JSON 사본에서 다음 필드만 새 namespace로 바꾸고 원본 계획은 보존한다.
 
 - `frozenBuildRoot`, `buildCapturePath`: 방금 만든 새 build와 capture.
 - 각 group의 `capturePath`, `reportPath`, `runName`: 겹치지 않는 새 경로와 이름. `id`, `project`, `files`, `expectedCases`, `expectedCaseIdentities` 및 전체 수는 그대로 둔다.

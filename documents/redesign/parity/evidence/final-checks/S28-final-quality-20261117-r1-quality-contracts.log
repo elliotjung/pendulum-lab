@@ -1,0 +1,8 @@
+
+> @elliotjung/pendulum-lab@10.36.0 quality:contracts
+> tsx scripts/validate-quality-risk-register.ts && tsx scripts/validate-actions-runtime.ts && tsx scripts/validate-ensemble-interpretation.ts documents/examples/ensemble-interpretation-example.json
+
+Quality risk register passed: seven priority areas retain source, failure-mode, and test evidence.
+Actions runtime contract passed: exact Node pin, full action SHAs, and weekly review policy.
+Validated ensemble interpretation contract: documents/examples/ensemble-interpretation-example.json
+

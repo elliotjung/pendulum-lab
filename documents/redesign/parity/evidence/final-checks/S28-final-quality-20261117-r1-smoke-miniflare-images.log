@@ -1,0 +1,6 @@
+
+> @elliotjung/pendulum-lab@10.36.0 smoke:miniflare-images
+> node scripts/miniflare-images-smoke.mjs
+
+Miniflare Images smoke passed (sharp 0.35.3, libvips 8.18.3, 100 bytes).
+

@@ -1,0 +1,4142 @@
+[
+  {
+    "rowId": "analysis:structure-validation",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › chain: exact native energy profile, independent source and guarded canonical scope",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple|chain}",
+    "newRoute": "/next.html#/lab/chain",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "analysis:structure-validation",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › chain: exact native energy profile, independent source and guarded canonical scope",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple|chain}",
+    "newRoute": "/next.html#/lab/chain",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "analysis:structure-validation",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › compound-double: exact native energy profile, independent source and guarded canonical scope",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple|chain}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "analysis:structure-validation",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › compound-double: exact native energy profile, independent source and guarded canonical scope",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple|chain}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "analysis:structure-validation",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › double: exact native energy profile, independent source and guarded canonical scope",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple|chain}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "analysis:structure-validation",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › double: exact native energy profile, independent source and guarded canonical scope",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple|chain}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "analysis:structure-validation",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › triple: exact native energy profile, independent source and guarded canonical scope",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple|chain}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "analysis:structure-validation",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › triple: exact native energy profile, independent source and guarded canonical scope",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple|chain}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:audio",
+    "file": "e2e/redesign/compatibility-tools.spec.ts",
+    "title": "S28 native sonification and independent OGY tools › creates the real Web Audio graph only after opt-in, silences on pause and closes on route exit",
+    "project": "chromium",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "e5afe3c8f5d8a8c3898aeceefcd4309b8c6657fdf4c6a91daf8ac6fea64e073b",
+    "evidenceSourceLines": [
+      {
+        "line": 7,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 8,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      },
+      {
+        "line": 113,
+        "text": "  test('creates the real Web Audio graph only after opt-in, silences on pause and closes on route exit', async ({"
+      },
+      {
+        "line": 161,
+        "text": "    await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:audio",
+    "file": "e2e/redesign/compatibility-tools.spec.ts",
+    "title": "S28 native sonification and independent OGY tools › creates the real Web Audio graph only after opt-in, silences on pause and closes on route exit",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "e5afe3c8f5d8a8c3898aeceefcd4309b8c6657fdf4c6a91daf8ac6fea64e073b",
+    "evidenceSourceLines": [
+      {
+        "line": 7,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 8,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      },
+      {
+        "line": 113,
+        "text": "  test('creates the real Web Audio graph only after opt-in, silences on pause and closes on route exit', async ({"
+      },
+      {
+        "line": 161,
+        "text": "    await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/compatibility-tools.spec.ts",
+    "title": "S28 native sonification and independent OGY tools › OGY uses real workers and exact native outputs, preserves source and exports full finite records",
+    "project": "chromium",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "e5afe3c8f5d8a8c3898aeceefcd4309b8c6657fdf4c6a91daf8ac6fea64e073b",
+    "evidenceSourceLines": [
+      {
+        "line": 7,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 8,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      },
+      {
+        "line": 24,
+        "text": "  test('OGY uses real workers and exact native outputs, preserves source and exports full finite records', async ({"
+      },
+      {
+        "line": 29,
+        "text": "    await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/compatibility-tools.spec.ts",
+    "title": "S28 native sonification and independent OGY tools › OGY uses real workers and exact native outputs, preserves source and exports full finite records",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "e5afe3c8f5d8a8c3898aeceefcd4309b8c6657fdf4c6a91daf8ac6fea64e073b",
+    "evidenceSourceLines": [
+      {
+        "line": 7,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 8,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      },
+      {
+        "line": 24,
+        "text": "  test('OGY uses real workers and exact native outputs, preserves source and exports full finite records', async ({"
+      },
+      {
+        "line": 29,
+        "text": "    await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/driven-pendulum.spec.ts",
+    "title": "S13 driven and controlled systems laboratory › cartpole: forcing waveform, angular frequency and phase survive save/share/import",
+    "project": "chromium",
+    "oldRoute": "#/lab/cartpole",
+    "newRoute": "/next.html#/lab/cartpole",
+    "sourceSHA": "37e4101a818914b989101410e67b276a627251d2ca2dcf34383dd7b1ba320452",
+    "evidenceSourceLines": [
+      {
+        "line": 8,
+        "text": "async function open(page: Page, slug = 'driven') {"
+      },
+      {
+        "line": 9,
+        "text": "  await page.goto(`/next.html#/lab/${slug}`);"
+      },
+      {
+        "line": 130,
+        "text": "  for (const slug of ['driven', 'parametric', 'cartpole']) {"
+      },
+      {
+        "line": 131,
+        "text": "    test(`${slug}: forcing waveform, angular frequency and phase survive save/share/import`, async ({ page }) => {"
+      },
+      {
+        "line": 132,
+        "text": "      await open(page, slug);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/driven-pendulum.spec.ts",
+    "title": "S13 driven and controlled systems laboratory › cartpole: forcing waveform, angular frequency and phase survive save/share/import",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/cartpole",
+    "newRoute": "/next.html#/lab/cartpole",
+    "sourceSHA": "37e4101a818914b989101410e67b276a627251d2ca2dcf34383dd7b1ba320452",
+    "evidenceSourceLines": [
+      {
+        "line": 8,
+        "text": "async function open(page: Page, slug = 'driven') {"
+      },
+      {
+        "line": 9,
+        "text": "  await page.goto(`/next.html#/lab/${slug}`);"
+      },
+      {
+        "line": 130,
+        "text": "  for (const slug of ['driven', 'parametric', 'cartpole']) {"
+      },
+      {
+        "line": 131,
+        "text": "    test(`${slug}: forcing waveform, angular frequency and phase survive save/share/import`, async ({ page }) => {"
+      },
+      {
+        "line": 132,
+        "text": "      await open(page, slug);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/driven-pendulum.spec.ts",
+    "title": "S13 driven and controlled systems laboratory › driven: forcing waveform, angular frequency and phase survive save/share/import",
+    "project": "chromium",
+    "oldRoute": "#/lab/driven",
+    "newRoute": "/next.html#/lab/driven",
+    "sourceSHA": "37e4101a818914b989101410e67b276a627251d2ca2dcf34383dd7b1ba320452",
+    "evidenceSourceLines": [
+      {
+        "line": 8,
+        "text": "async function open(page: Page, slug = 'driven') {"
+      },
+      {
+        "line": 9,
+        "text": "  await page.goto(`/next.html#/lab/${slug}`);"
+      },
+      {
+        "line": 130,
+        "text": "  for (const slug of ['driven', 'parametric', 'cartpole']) {"
+      },
+      {
+        "line": 131,
+        "text": "    test(`${slug}: forcing waveform, angular frequency and phase survive save/share/import`, async ({ page }) => {"
+      },
+      {
+        "line": 132,
+        "text": "      await open(page, slug);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/driven-pendulum.spec.ts",
+    "title": "S13 driven and controlled systems laboratory › driven: forcing waveform, angular frequency and phase survive save/share/import",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/driven",
+    "newRoute": "/next.html#/lab/driven",
+    "sourceSHA": "37e4101a818914b989101410e67b276a627251d2ca2dcf34383dd7b1ba320452",
+    "evidenceSourceLines": [
+      {
+        "line": 8,
+        "text": "async function open(page: Page, slug = 'driven') {"
+      },
+      {
+        "line": 9,
+        "text": "  await page.goto(`/next.html#/lab/${slug}`);"
+      },
+      {
+        "line": 130,
+        "text": "  for (const slug of ['driven', 'parametric', 'cartpole']) {"
+      },
+      {
+        "line": 131,
+        "text": "    test(`${slug}: forcing waveform, angular frequency and phase survive save/share/import`, async ({ page }) => {"
+      },
+      {
+        "line": 132,
+        "text": "      await open(page, slug);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/driven-pendulum.spec.ts",
+    "title": "S13 driven and controlled systems laboratory › parametric: forcing waveform, angular frequency and phase survive save/share/import",
+    "project": "chromium",
+    "oldRoute": "#/lab/parametric",
+    "newRoute": "/next.html#/lab/parametric",
+    "sourceSHA": "37e4101a818914b989101410e67b276a627251d2ca2dcf34383dd7b1ba320452",
+    "evidenceSourceLines": [
+      {
+        "line": 8,
+        "text": "async function open(page: Page, slug = 'driven') {"
+      },
+      {
+        "line": 9,
+        "text": "  await page.goto(`/next.html#/lab/${slug}`);"
+      },
+      {
+        "line": 130,
+        "text": "  for (const slug of ['driven', 'parametric', 'cartpole']) {"
+      },
+      {
+        "line": 131,
+        "text": "    test(`${slug}: forcing waveform, angular frequency and phase survive save/share/import`, async ({ page }) => {"
+      },
+      {
+        "line": 132,
+        "text": "      await open(page, slug);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/driven-pendulum.spec.ts",
+    "title": "S13 driven and controlled systems laboratory › parametric: forcing waveform, angular frequency and phase survive save/share/import",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/parametric",
+    "newRoute": "/next.html#/lab/parametric",
+    "sourceSHA": "37e4101a818914b989101410e67b276a627251d2ca2dcf34383dd7b1ba320452",
+    "evidenceSourceLines": [
+      {
+        "line": 8,
+        "text": "async function open(page: Page, slug = 'driven') {"
+      },
+      {
+        "line": 9,
+        "text": "  await page.goto(`/next.html#/lab/${slug}`);"
+      },
+      {
+        "line": 130,
+        "text": "  for (const slug of ['driven', 'parametric', 'cartpole']) {"
+      },
+      {
+        "line": 131,
+        "text": "    test(`${slug}: forcing waveform, angular frequency and phase survive save/share/import`, async ({ page }) => {"
+      },
+      {
+        "line": 132,
+        "text": "      await open(page, slug);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/nonlinear-pendulum.spec.ts",
+    "title": "S14 nonlinear and delay systems laboratory › Pyragas linear prehistory and continued delay tape survive save, share and import exactly",
+    "project": "chromium",
+    "oldRoute": "#/lab/pyragas",
+    "newRoute": "/next.html#/lab/pyragas",
+    "sourceSHA": "0505e681cfddf3b97a2e37da73106497678394e4c411c07ad93853545b6b5d69",
+    "evidenceSourceLines": [
+      {
+        "line": 8,
+        "text": "async function open(page: Page, slug = 'duffing') {"
+      },
+      {
+        "line": 9,
+        "text": "  await page.goto(`/next.html#/lab/${slug}`);"
+      },
+      {
+        "line": 170,
+        "text": "  test('Pyragas linear prehistory and continued delay tape survive save, share and import exactly', async ({"
+      },
+      {
+        "line": 173,
+        "text": "    await open(page, 'pyragas');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:forcing-and-feedback",
+    "file": "e2e/redesign/nonlinear-pendulum.spec.ts",
+    "title": "S14 nonlinear and delay systems laboratory › Pyragas linear prehistory and continued delay tape survive save, share and import exactly",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/pyragas",
+    "newRoute": "/next.html#/lab/pyragas",
+    "sourceSHA": "0505e681cfddf3b97a2e37da73106497678394e4c411c07ad93853545b6b5d69",
+    "evidenceSourceLines": [
+      {
+        "line": 8,
+        "text": "async function open(page: Page, slug = 'duffing') {"
+      },
+      {
+        "line": 9,
+        "text": "  await page.goto(`/next.html#/lab/${slug}`);"
+      },
+      {
+        "line": 170,
+        "text": "  test('Pyragas linear prehistory and continued delay tape survive save, share and import exactly', async ({"
+      },
+      {
+        "line": 173,
+        "text": "    await open(page, 'pyragas');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:locale-and-theme",
+    "file": "e2e/redesign/locale.spec.ts",
+    "title": "S28 independent product locale preference › combines locale and theme changes without serializing view preferences into canonical or full setup",
+    "project": "chromium",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "8c7f56e1fbd0ba047158e6c1e92c13b29c3e28e5ff590b52839b634b1b41b442",
+    "evidenceSourceLines": [
+      {
+        "line": 22,
+        "text": "  test('combines locale and theme changes without serializing view preferences into canonical or full setup', async ({"
+      },
+      {
+        "line": 39,
+        "text": "    await page.goto('/next.html#/lab/double');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:locale-and-theme",
+    "file": "e2e/redesign/locale.spec.ts",
+    "title": "S28 independent product locale preference › combines locale and theme changes without serializing view preferences into canonical or full setup",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "8c7f56e1fbd0ba047158e6c1e92c13b29c3e28e5ff590b52839b634b1b41b442",
+    "evidenceSourceLines": [
+      {
+        "line": 22,
+        "text": "  test('combines locale and theme changes without serializing view preferences into canonical or full setup', async ({"
+      },
+      {
+        "line": 39,
+        "text": "    await page.goto('/next.html#/lab/double');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:precision",
+    "file": "e2e/redesign/compatibility-controls.spec.ts",
+    "title": "S28 scientific entry and degree display preserve exact canonical values through unit changes and JSON",
+    "project": "chromium",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "f0f9ac6c1e4fb8d68fcfc6590bb6dec7d7f3208ebbe179c0ed75a32947272760",
+    "evidenceSourceLines": [
+      {
+        "line": 98,
+        "text": "test('S28 scientific entry and degree display preserve exact canonical values through unit changes and JSON', async ({"
+      },
+      {
+        "line": 101,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:precision",
+    "file": "e2e/redesign/compatibility-controls.spec.ts",
+    "title": "S28 scientific entry and degree display preserve exact canonical values through unit changes and JSON",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "f0f9ac6c1e4fb8d68fcfc6590bb6dec7d7f3208ebbe179c0ed75a32947272760",
+    "evidenceSourceLines": [
+      {
+        "line": 98,
+        "text": "test('S28 scientific entry and degree display preserve exact canonical values through unit changes and JSON', async ({"
+      },
+      {
+        "line": 101,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:run-and-history",
+    "file": "e2e/redesign/compatibility-controls.spec.ts",
+    "title": "S28 recorded native samples scrub, replay, export and restart as a new exact physical state",
+    "project": "chromium",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "f0f9ac6c1e4fb8d68fcfc6590bb6dec7d7f3208ebbe179c0ed75a32947272760",
+    "evidenceSourceLines": [
+      {
+        "line": 129,
+        "text": "test('S28 recorded native samples scrub, replay, export and restart as a new exact physical state', async ({"
+      },
+      {
+        "line": 132,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:run-and-history",
+    "file": "e2e/redesign/compatibility-controls.spec.ts",
+    "title": "S28 recorded native samples scrub, replay, export and restart as a new exact physical state",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "f0f9ac6c1e4fb8d68fcfc6590bb6dec7d7f3208ebbe179c0ed75a32947272760",
+    "evidenceSourceLines": [
+      {
+        "line": 129,
+        "text": "test('S28 recorded native samples scrub, replay, export and restart as a new exact physical state', async ({"
+      },
+      {
+        "line": 132,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:run-and-history",
+    "file": "e2e/redesign/playback-timing.spec.ts",
+    "title": "S28 measured physics and actual native playback accounting › compound-double: measures actual steps, retains requested budget, runs60x4 and resets metrics",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "8a9051d5a17576cdb381f51b8b42e6f4a6e64594116957bd103c279371e3969f",
+    "evidenceSourceLines": [
+      {
+        "line": 9,
+        "text": "async function open(page: Page, system: string) {"
+      },
+      {
+        "line": 10,
+        "text": "  await page.goto(`/next.html#/lab/${system}`);"
+      },
+      {
+        "line": 19,
+        "text": "  for (const system of ['double', 'compound-double', 'triple']) {"
+      },
+      {
+        "line": 20,
+        "text": "    test(`${system}: measures actual steps, retains requested budget, runs60x4 and resets metrics`, async ({"
+      },
+      {
+        "line": 25,
+        "text": "      await open(page, system);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:run-and-history",
+    "file": "e2e/redesign/playback-timing.spec.ts",
+    "title": "S28 measured physics and actual native playback accounting › compound-double: measures actual steps, retains requested budget, runs60x4 and resets metrics",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "8a9051d5a17576cdb381f51b8b42e6f4a6e64594116957bd103c279371e3969f",
+    "evidenceSourceLines": [
+      {
+        "line": 9,
+        "text": "async function open(page: Page, system: string) {"
+      },
+      {
+        "line": 10,
+        "text": "  await page.goto(`/next.html#/lab/${system}`);"
+      },
+      {
+        "line": 19,
+        "text": "  for (const system of ['double', 'compound-double', 'triple']) {"
+      },
+      {
+        "line": 20,
+        "text": "    test(`${system}: measures actual steps, retains requested budget, runs60x4 and resets metrics`, async ({"
+      },
+      {
+        "line": 25,
+        "text": "      await open(page, system);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:run-and-history",
+    "file": "e2e/redesign/playback-timing.spec.ts",
+    "title": "S28 measured physics and actual native playback accounting › double: measures actual steps, retains requested budget, runs60x4 and resets metrics",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "8a9051d5a17576cdb381f51b8b42e6f4a6e64594116957bd103c279371e3969f",
+    "evidenceSourceLines": [
+      {
+        "line": 9,
+        "text": "async function open(page: Page, system: string) {"
+      },
+      {
+        "line": 10,
+        "text": "  await page.goto(`/next.html#/lab/${system}`);"
+      },
+      {
+        "line": 19,
+        "text": "  for (const system of ['double', 'compound-double', 'triple']) {"
+      },
+      {
+        "line": 20,
+        "text": "    test(`${system}: measures actual steps, retains requested budget, runs60x4 and resets metrics`, async ({"
+      },
+      {
+        "line": 25,
+        "text": "      await open(page, system);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:run-and-history",
+    "file": "e2e/redesign/playback-timing.spec.ts",
+    "title": "S28 measured physics and actual native playback accounting › double: measures actual steps, retains requested budget, runs60x4 and resets metrics",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "8a9051d5a17576cdb381f51b8b42e6f4a6e64594116957bd103c279371e3969f",
+    "evidenceSourceLines": [
+      {
+        "line": 9,
+        "text": "async function open(page: Page, system: string) {"
+      },
+      {
+        "line": 10,
+        "text": "  await page.goto(`/next.html#/lab/${system}`);"
+      },
+      {
+        "line": 19,
+        "text": "  for (const system of ['double', 'compound-double', 'triple']) {"
+      },
+      {
+        "line": 20,
+        "text": "    test(`${system}: measures actual steps, retains requested budget, runs60x4 and resets metrics`, async ({"
+      },
+      {
+        "line": 25,
+        "text": "      await open(page, system);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:run-and-history",
+    "file": "e2e/redesign/playback-timing.spec.ts",
+    "title": "S28 measured physics and actual native playback accounting › triple: measures actual steps, retains requested budget, runs60x4 and resets metrics",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "8a9051d5a17576cdb381f51b8b42e6f4a6e64594116957bd103c279371e3969f",
+    "evidenceSourceLines": [
+      {
+        "line": 9,
+        "text": "async function open(page: Page, system: string) {"
+      },
+      {
+        "line": 10,
+        "text": "  await page.goto(`/next.html#/lab/${system}`);"
+      },
+      {
+        "line": 19,
+        "text": "  for (const system of ['double', 'compound-double', 'triple']) {"
+      },
+      {
+        "line": 20,
+        "text": "    test(`${system}: measures actual steps, retains requested budget, runs60x4 and resets metrics`, async ({"
+      },
+      {
+        "line": 25,
+        "text": "      await open(page, system);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:run-and-history",
+    "file": "e2e/redesign/playback-timing.spec.ts",
+    "title": "S28 measured physics and actual native playback accounting › triple: measures actual steps, retains requested budget, runs60x4 and resets metrics",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "8a9051d5a17576cdb381f51b8b42e6f4a6e64594116957bd103c279371e3969f",
+    "evidenceSourceLines": [
+      {
+        "line": 9,
+        "text": "async function open(page: Page, system: string) {"
+      },
+      {
+        "line": 10,
+        "text": "  await page.goto(`/next.html#/lab/${system}`);"
+      },
+      {
+        "line": 19,
+        "text": "  for (const system of ['double', 'compound-double', 'triple']) {"
+      },
+      {
+        "line": 20,
+        "text": "    test(`${system}: measures actual steps, retains requested budget, runs60x4 and resets metrics`, async ({"
+      },
+      {
+        "line": 25,
+        "text": "      await open(page, system);"
+      }
+    ]
+  },
+  {
+    "rowId": "control:search-and-commands",
+    "file": "e2e/redesign/compatibility-controls.spec.ts",
+    "title": "S28 command export preserves changed canonical physics while palette query DOM and handlers stay ephemeral",
+    "project": "chromium",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "f0f9ac6c1e4fb8d68fcfc6590bb6dec7d7f3208ebbe179c0ed75a32947272760",
+    "evidenceSourceLines": [
+      {
+        "line": 33,
+        "text": "test('S28 command export preserves changed canonical physics while palette query DOM and handlers stay ephemeral', async ({"
+      },
+      {
+        "line": 36,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      }
+    ]
+  },
+  {
+    "rowId": "control:search-and-commands",
+    "file": "e2e/redesign/compatibility-controls.spec.ts",
+    "title": "S28 command export preserves changed canonical physics while palette query DOM and handlers stay ephemeral",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "f0f9ac6c1e4fb8d68fcfc6590bb6dec7d7f3208ebbe179c0ed75a32947272760",
+    "evidenceSourceLines": [
+      {
+        "line": 33,
+        "text": "test('S28 command export preserves changed canonical physics while palette query DOM and handlers stay ephemeral', async ({"
+      },
+      {
+        "line": 36,
+        "text": "  await page.goto('/next.html#/lab/double');"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:canonical",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › double: exact native energy profile, independent source and guarded canonical scope",
+    "project": "chromium",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:canonical",
+    "file": "e2e/redesign/structure-diagnostics.spec.ts",
+    "title": "S28 native structure diagnostic production worker › double: exact native energy profile, independent source and guarded canonical scope",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f",
+    "evidenceSourceLines": [
+      {
+        "line": 105,
+        "text": "  for (const [system, method] of ["
+      },
+      {
+        "line": 106,
+        "text": "    ['double', 'hmidpoint'],"
+      },
+      {
+        "line": 107,
+        "text": "    ['compound-double', 'gauss2'],"
+      },
+      {
+        "line": 108,
+        "text": "    ['triple', 'verlet'],"
+      },
+      {
+        "line": 109,
+        "text": "    ['chain', 'bdf2']"
+      },
+      {
+        "line": 110,
+        "text": "  ] as const)"
+      },
+      {
+        "line": 111,
+        "text": "    test(`${system}: exact native energy profile, independent source and guarded canonical scope`, async ({ page }) => {"
+      },
+      {
+        "line": 114,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:sde-additive",
+    "file": "e2e/redesign/stochastic-methods.spec.ts",
+    "title": "S28 stochastic schemes and independent native resonance › euler-maruyama: real worker execution, explicit interpretation and complete state/export round trip",
+    "project": "chromium",
+    "oldRoute": "#/lab/langevin",
+    "newRoute": "/next.html#/lab/langevin",
+    "sourceSHA": "4e3ef12d1c7fc552828018996c53d9c6a28bd2013578a5ac12f74c057ed3655f",
+    "evidenceSourceLines": [
+      {
+        "line": 26,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 27,
+        "text": "  await page.goto('/next.html#/lab/langevin');"
+      },
+      {
+        "line": 39,
+        "text": "  for (const scheme of FIELD_STOCHASTIC_SCHEMES) {"
+      },
+      {
+        "line": 40,
+        "text": "    test(`${scheme}: real worker execution, explicit interpretation and complete state/export round trip`, async ({"
+      },
+      {
+        "line": 45,
+        "text": "      await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:sde-additive",
+    "file": "e2e/redesign/stochastic-methods.spec.ts",
+    "title": "S28 stochastic schemes and independent native resonance › euler-maruyama: real worker execution, explicit interpretation and complete state/export round trip",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/langevin",
+    "newRoute": "/next.html#/lab/langevin",
+    "sourceSHA": "4e3ef12d1c7fc552828018996c53d9c6a28bd2013578a5ac12f74c057ed3655f",
+    "evidenceSourceLines": [
+      {
+        "line": 26,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 27,
+        "text": "  await page.goto('/next.html#/lab/langevin');"
+      },
+      {
+        "line": 39,
+        "text": "  for (const scheme of FIELD_STOCHASTIC_SCHEMES) {"
+      },
+      {
+        "line": 40,
+        "text": "    test(`${scheme}: real worker execution, explicit interpretation and complete state/export round trip`, async ({"
+      },
+      {
+        "line": 45,
+        "text": "      await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:sde-matrix",
+    "file": "e2e/redesign/stochastic-methods.spec.ts",
+    "title": "S28 stochastic schemes and independent native resonance › commutative-milstein: real worker execution, explicit interpretation and complete state/export round trip",
+    "project": "chromium",
+    "oldRoute": "#/lab/langevin",
+    "newRoute": "/next.html#/lab/langevin",
+    "sourceSHA": "4e3ef12d1c7fc552828018996c53d9c6a28bd2013578a5ac12f74c057ed3655f",
+    "evidenceSourceLines": [
+      {
+        "line": 26,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 27,
+        "text": "  await page.goto('/next.html#/lab/langevin');"
+      },
+      {
+        "line": 39,
+        "text": "  for (const scheme of FIELD_STOCHASTIC_SCHEMES) {"
+      },
+      {
+        "line": 40,
+        "text": "    test(`${scheme}: real worker execution, explicit interpretation and complete state/export round trip`, async ({"
+      },
+      {
+        "line": 45,
+        "text": "      await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:sde-matrix",
+    "file": "e2e/redesign/stochastic-methods.spec.ts",
+    "title": "S28 stochastic schemes and independent native resonance › commutative-milstein: real worker execution, explicit interpretation and complete state/export round trip",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/langevin",
+    "newRoute": "/next.html#/lab/langevin",
+    "sourceSHA": "4e3ef12d1c7fc552828018996c53d9c6a28bd2013578a5ac12f74c057ed3655f",
+    "evidenceSourceLines": [
+      {
+        "line": 26,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 27,
+        "text": "  await page.goto('/next.html#/lab/langevin');"
+      },
+      {
+        "line": 39,
+        "text": "  for (const scheme of FIELD_STOCHASTIC_SCHEMES) {"
+      },
+      {
+        "line": 40,
+        "text": "    test(`${scheme}: real worker execution, explicit interpretation and complete state/export round trip`, async ({"
+      },
+      {
+        "line": 45,
+        "text": "      await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:sde-matrix",
+    "file": "e2e/redesign/stochastic-methods.spec.ts",
+    "title": "S28 stochastic schemes and independent native resonance › heun-stratonovich: real worker execution, explicit interpretation and complete state/export round trip",
+    "project": "chromium",
+    "oldRoute": "#/lab/langevin",
+    "newRoute": "/next.html#/lab/langevin",
+    "sourceSHA": "4e3ef12d1c7fc552828018996c53d9c6a28bd2013578a5ac12f74c057ed3655f",
+    "evidenceSourceLines": [
+      {
+        "line": 26,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 27,
+        "text": "  await page.goto('/next.html#/lab/langevin');"
+      },
+      {
+        "line": 39,
+        "text": "  for (const scheme of FIELD_STOCHASTIC_SCHEMES) {"
+      },
+      {
+        "line": 40,
+        "text": "    test(`${scheme}: real worker execution, explicit interpretation and complete state/export round trip`, async ({"
+      },
+      {
+        "line": 45,
+        "text": "      await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:sde-matrix",
+    "file": "e2e/redesign/stochastic-methods.spec.ts",
+    "title": "S28 stochastic schemes and independent native resonance › heun-stratonovich: real worker execution, explicit interpretation and complete state/export round trip",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/langevin",
+    "newRoute": "/next.html#/lab/langevin",
+    "sourceSHA": "4e3ef12d1c7fc552828018996c53d9c6a28bd2013578a5ac12f74c057ed3655f",
+    "evidenceSourceLines": [
+      {
+        "line": 26,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 27,
+        "text": "  await page.goto('/next.html#/lab/langevin');"
+      },
+      {
+        "line": 39,
+        "text": "  for (const scheme of FIELD_STOCHASTIC_SCHEMES) {"
+      },
+      {
+        "line": 40,
+        "text": "    test(`${scheme}: real worker execution, explicit interpretation and complete state/export round trip`, async ({"
+      },
+      {
+        "line": 45,
+        "text": "      await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:sde-multiplicative",
+    "file": "e2e/redesign/stochastic-methods.spec.ts",
+    "title": "S28 stochastic schemes and independent native resonance › milstein: real worker execution, explicit interpretation and complete state/export round trip",
+    "project": "chromium",
+    "oldRoute": "#/lab/langevin",
+    "newRoute": "/next.html#/lab/langevin",
+    "sourceSHA": "4e3ef12d1c7fc552828018996c53d9c6a28bd2013578a5ac12f74c057ed3655f",
+    "evidenceSourceLines": [
+      {
+        "line": 26,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 27,
+        "text": "  await page.goto('/next.html#/lab/langevin');"
+      },
+      {
+        "line": 39,
+        "text": "  for (const scheme of FIELD_STOCHASTIC_SCHEMES) {"
+      },
+      {
+        "line": 40,
+        "text": "    test(`${scheme}: real worker execution, explicit interpretation and complete state/export round trip`, async ({"
+      },
+      {
+        "line": 45,
+        "text": "      await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:sde-multiplicative",
+    "file": "e2e/redesign/stochastic-methods.spec.ts",
+    "title": "S28 stochastic schemes and independent native resonance › milstein: real worker execution, explicit interpretation and complete state/export round trip",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/langevin",
+    "newRoute": "/next.html#/lab/langevin",
+    "sourceSHA": "4e3ef12d1c7fc552828018996c53d9c6a28bd2013578a5ac12f74c057ed3655f",
+    "evidenceSourceLines": [
+      {
+        "line": 26,
+        "text": "async function open(page: Page) {"
+      },
+      {
+        "line": 27,
+        "text": "  await page.goto('/next.html#/lab/langevin');"
+      },
+      {
+        "line": 39,
+        "text": "  for (const scheme of FIELD_STOCHASTIC_SCHEMES) {"
+      },
+      {
+        "line": 40,
+        "text": "    test(`${scheme}: real worker execution, explicit interpretation and complete state/export round trip`, async ({"
+      },
+      {
+        "line": 45,
+        "text": "      await open(page);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#bdf2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:bdf2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#bdf2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:bdf2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#bdf2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:bdf2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#bdf2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:bdf2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#bdf2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:bdf2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#bdf2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:bdf2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dop853",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:dop853: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dop853",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:dop853: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dop853",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:dop853: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dop853",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:dop853: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dop853",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:dop853: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dop853",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:dop853: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dopri5",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:dopri5: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dopri5",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:dopri5: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dopri5",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:dopri5: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dopri5",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:dopri5: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dopri5",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:dopri5: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#dopri5",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:dopri5: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#euler",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:euler: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#euler",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:euler: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#euler",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:euler: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#euler",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:euler: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#euler",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:euler: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#euler",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:euler: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gauss2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:gauss2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gauss2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:gauss2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gauss2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:gauss2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gauss2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:gauss2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gauss2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:gauss2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gauss2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:gauss2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gbs",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:gbs: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gbs",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:gbs: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gbs",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:gbs: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gbs",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:gbs: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gbs",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:gbs: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#gbs",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:gbs: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#hmidpoint",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:hmidpoint: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#hmidpoint",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:hmidpoint: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#hmidpoint",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:hmidpoint: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#hmidpoint",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:hmidpoint: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#hmidpoint",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:hmidpoint: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#hmidpoint",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:hmidpoint: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#leapfrog",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:leapfrog: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#leapfrog",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:leapfrog: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#leapfrog",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:leapfrog: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#leapfrog",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:leapfrog: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#leapfrog",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:leapfrog: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#leapfrog",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:leapfrog: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:rk2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:rk2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:rk2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:rk2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:rk2: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk2",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:rk2: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:rk4: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:rk4: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:rk4: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:rk4: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:rk4: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rk4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:rk4: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rkf45",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:rkf45: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rkf45",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:rkf45: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rkf45",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:rkf45: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rkf45",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:rkf45: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rkf45",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:rkf45: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#rkf45",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:rkf45: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#symplectic",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:symplectic: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#symplectic",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:symplectic: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#symplectic",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:symplectic: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#symplectic",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:symplectic: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#symplectic",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:symplectic: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#symplectic",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:symplectic: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#verlet",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:verlet: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#verlet",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:verlet: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#verlet",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:verlet: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#verlet",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:verlet: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#verlet",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:verlet: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#verlet",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:verlet: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:yoshida4: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:yoshida4: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:yoshida4: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:yoshida4: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:yoshida4: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida4",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:yoshida4: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida6",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:yoshida6: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida6",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:yoshida6: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida6",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:yoshida6: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida6",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:yoshida6: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida6",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:yoshida6: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida6",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:yoshida6: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida8",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:yoshida8: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida8",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › compound-double integrator:yoshida8: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/compound-double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida8",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:yoshida8: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida8",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › double integrator:yoshida8: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida8",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:yoshida8: selects, steps and exports the exact native restart and result",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "integrator:src/physics/integratorRegistry.ts#yoshida8",
+    "file": "e2e/redesign/ode-method-parity.spec.ts",
+    "title": "S28 all sixteen native ODE methods through the real free laboratory UI › triple integrator:yoshida8: selects, steps and exports the exact native restart and result",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|compound-double|triple}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "cb0942bc2e4cebe5629b077df6d3c764604e97f12039d8f632cc2f2a7c1d4ffd",
+    "evidenceSourceLines": [
+      {
+        "line": 63,
+        "text": "  for (const system of ['double', 'compound-double', 'triple'] as const) {"
+      },
+      {
+        "line": 64,
+        "text": "    for (const integratorId of LEGACY_ODE_INTEGRATOR_IDS) {"
+      },
+      {
+        "line": 65,
+        "text": "      test(`${system} ${integratorId}: selects, steps and exports the exact native restart and result`, async ({"
+      },
+      {
+        "line": 70,
+        "text": "        await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "runtime:gpu",
+    "file": "e2e/redesign/runtime-acceleration.spec.ts",
+    "title": "S28 actual native runtime capability and backend execution › double: actual backend, independent native oracle, explicit fallback and cancellation",
+    "project": "chromium",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "6b6a9449472e9bb591e0d3b733d1b8688ae06ce02cc1a6afe855d7e325d9d80c",
+    "evidenceSourceLines": [
+      {
+        "line": 42,
+        "text": "  for (const system of ['double', 'triple', 'chain', 'compound-double'] as const)"
+      },
+      {
+        "line": 43,
+        "text": "    test(`${system}: actual backend, independent native oracle, explicit fallback and cancellation`, async ({"
+      },
+      {
+        "line": 48,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "runtime:gpu",
+    "file": "e2e/redesign/runtime-acceleration.spec.ts",
+    "title": "S28 actual native runtime capability and backend execution › double: actual backend, independent native oracle, explicit fallback and cancellation",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/double",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "6b6a9449472e9bb591e0d3b733d1b8688ae06ce02cc1a6afe855d7e325d9d80c",
+    "evidenceSourceLines": [
+      {
+        "line": 42,
+        "text": "  for (const system of ['double', 'triple', 'chain', 'compound-double'] as const)"
+      },
+      {
+        "line": 43,
+        "text": "    test(`${system}: actual backend, independent native oracle, explicit fallback and cancellation`, async ({"
+      },
+      {
+        "line": 48,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "runtime:wasm",
+    "file": "e2e/redesign/runtime-acceleration.spec.ts",
+    "title": "S28 actual native runtime capability and backend execution › chain: actual backend, independent native oracle, explicit fallback and cancellation",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|triple|chain}",
+    "newRoute": "/next.html#/lab/chain",
+    "sourceSHA": "6b6a9449472e9bb591e0d3b733d1b8688ae06ce02cc1a6afe855d7e325d9d80c",
+    "evidenceSourceLines": [
+      {
+        "line": 42,
+        "text": "  for (const system of ['double', 'triple', 'chain', 'compound-double'] as const)"
+      },
+      {
+        "line": 43,
+        "text": "    test(`${system}: actual backend, independent native oracle, explicit fallback and cancellation`, async ({"
+      },
+      {
+        "line": 48,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "runtime:wasm",
+    "file": "e2e/redesign/runtime-acceleration.spec.ts",
+    "title": "S28 actual native runtime capability and backend execution › chain: actual backend, independent native oracle, explicit fallback and cancellation",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|triple|chain}",
+    "newRoute": "/next.html#/lab/chain",
+    "sourceSHA": "6b6a9449472e9bb591e0d3b733d1b8688ae06ce02cc1a6afe855d7e325d9d80c",
+    "evidenceSourceLines": [
+      {
+        "line": 42,
+        "text": "  for (const system of ['double', 'triple', 'chain', 'compound-double'] as const)"
+      },
+      {
+        "line": 43,
+        "text": "    test(`${system}: actual backend, independent native oracle, explicit fallback and cancellation`, async ({"
+      },
+      {
+        "line": 48,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "runtime:wasm",
+    "file": "e2e/redesign/runtime-acceleration.spec.ts",
+    "title": "S28 actual native runtime capability and backend execution › double: actual backend, independent native oracle, explicit fallback and cancellation",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|triple|chain}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "6b6a9449472e9bb591e0d3b733d1b8688ae06ce02cc1a6afe855d7e325d9d80c",
+    "evidenceSourceLines": [
+      {
+        "line": 42,
+        "text": "  for (const system of ['double', 'triple', 'chain', 'compound-double'] as const)"
+      },
+      {
+        "line": 43,
+        "text": "    test(`${system}: actual backend, independent native oracle, explicit fallback and cancellation`, async ({"
+      },
+      {
+        "line": 48,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "runtime:wasm",
+    "file": "e2e/redesign/runtime-acceleration.spec.ts",
+    "title": "S28 actual native runtime capability and backend execution › double: actual backend, independent native oracle, explicit fallback and cancellation",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|triple|chain}",
+    "newRoute": "/next.html#/lab/double",
+    "sourceSHA": "6b6a9449472e9bb591e0d3b733d1b8688ae06ce02cc1a6afe855d7e325d9d80c",
+    "evidenceSourceLines": [
+      {
+        "line": 42,
+        "text": "  for (const system of ['double', 'triple', 'chain', 'compound-double'] as const)"
+      },
+      {
+        "line": 43,
+        "text": "    test(`${system}: actual backend, independent native oracle, explicit fallback and cancellation`, async ({"
+      },
+      {
+        "line": 48,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "runtime:wasm",
+    "file": "e2e/redesign/runtime-acceleration.spec.ts",
+    "title": "S28 actual native runtime capability and backend execution › triple: actual backend, independent native oracle, explicit fallback and cancellation",
+    "project": "chromium",
+    "oldRoute": "#/lab/{double|triple|chain}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "6b6a9449472e9bb591e0d3b733d1b8688ae06ce02cc1a6afe855d7e325d9d80c",
+    "evidenceSourceLines": [
+      {
+        "line": 42,
+        "text": "  for (const system of ['double', 'triple', 'chain', 'compound-double'] as const)"
+      },
+      {
+        "line": 43,
+        "text": "    test(`${system}: actual backend, independent native oracle, explicit fallback and cancellation`, async ({"
+      },
+      {
+        "line": 48,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  },
+  {
+    "rowId": "runtime:wasm",
+    "file": "e2e/redesign/runtime-acceleration.spec.ts",
+    "title": "S28 actual native runtime capability and backend execution › triple: actual backend, independent native oracle, explicit fallback and cancellation",
+    "project": "mobile-chrome",
+    "oldRoute": "#/lab/{double|triple|chain}",
+    "newRoute": "/next.html#/lab/triple",
+    "sourceSHA": "6b6a9449472e9bb591e0d3b733d1b8688ae06ce02cc1a6afe855d7e325d9d80c",
+    "evidenceSourceLines": [
+      {
+        "line": 42,
+        "text": "  for (const system of ['double', 'triple', 'chain', 'compound-double'] as const)"
+      },
+      {
+        "line": 43,
+        "text": "    test(`${system}: actual backend, independent native oracle, explicit fallback and cancellation`, async ({"
+      },
+      {
+        "line": 48,
+        "text": "      await page.goto(`/next.html#/lab/${system}`);"
+      }
+    ]
+  }
+]

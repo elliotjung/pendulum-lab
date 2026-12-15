@@ -1,0 +1,147 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=tmp/s28-release-playwright.config.ts",
+      "--project=chromium",
+      "e2e/accessibility.spec.ts",
+      "e2e/audience-mode.spec.ts",
+      "e2e/redesign/adaptive-archive.spec.ts",
+      "e2e/redesign/advanced-diagnostics.spec.ts",
+      "e2e/redesign/browser-api.spec.ts",
+      "e2e/redesign/chain-pendulum.spec.ts",
+      "e2e/redesign/compatibility-controls.spec.ts",
+      "e2e/redesign/compatibility-tools.spec.ts",
+      "e2e/redesign/constraint-pendulum.spec.ts",
+      "e2e/redesign/core-diagnostics.spec.ts",
+      "e2e/redesign/core-pendulum.spec.ts",
+      "e2e/redesign/curriculum-six-eight.spec.ts",
+      "e2e/redesign/data-driven.spec.ts",
+      "e2e/redesign/discrete-quantum.spec.ts",
+      "e2e/redesign/driven-pendulum.spec.ts",
+      "e2e/redesign/field-pendulum.spec.ts",
+      "e2e/redesign/legacy-expansion.spec.ts",
+      "e2e/redesign/legacy-tabs.spec.ts",
+      "e2e/redesign/legacy-workspace.spec.ts",
+      "e2e/redesign/live-capture.spec.ts",
+      "e2e/redesign/locale.spec.ts",
+      "e2e/redesign/migration-base.spec.ts",
+      "e2e/redesign/migration.spec.ts",
+      "e2e/redesign/native-design.spec.ts",
+      "e2e/redesign/network-pendulum.spec.ts",
+      "e2e/redesign/nonlinear-pendulum.spec.ts",
+      "e2e/redesign/observations-inverse.spec.ts",
+      "e2e/redesign/ode-method-parity.spec.ts",
+      "e2e/redesign/phase-views.spec.ts",
+      "e2e/redesign/playback-timing.spec.ts",
+      "e2e/redesign/product-setup.spec.ts",
+      "e2e/redesign/research-api.spec.ts",
+      "e2e/redesign/research-project.spec.ts",
+      "e2e/redesign/runtime-acceleration.spec.ts",
+      "e2e/redesign/shell.spec.ts",
+      "e2e/redesign/spatial-pendulum.spec.ts",
+      "e2e/redesign/stability-workflow.spec.ts",
+      "e2e/redesign/stochastic-methods.spec.ts",
+      "e2e/redesign/structure-diagnostics.spec.ts",
+      "e2e/research-bundle-zip.spec.ts",
+      "e2e/research-storage.spec.ts",
+      "e2e/smoke.spec.ts",
+      "e2e/trust-inspector.spec.ts",
+      "e2e/workspace-import-atomic.spec.ts",
+      "--reporter=line,json"
+    ],
+    "configFile": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\s28-release-playwright.config.ts",
+    "rootDir": "C:/Users/junge/Desktop/pendulum_lab_modular/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/junge/Desktop/pendulum_lab_modular/documents/redesign/parity/evidence/S28-final-browser-chromium-browser-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/junge/Desktop/pendulum_lab_modular/e2e",
+        "testIgnore": [
+          "**/pwa-production-lifecycle.spec.ts",
+          "**/visual-regression.spec.ts",
+          "**/webgpu-hardware-reductions.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/junge/Desktop/pendulum_lab_modular/documents/redesign/parity/evidence/S28-final-browser-chromium-browser-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "C:/Users/junge/Desktop/pendulum_lab_modular/e2e",
+        "testIgnore": [
+          "**/pwa-production-lifecycle.spec.ts",
+          "**/visual-regression.spec.ts",
+          "**/webgpu-hardware-reductions.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 57531 --strictPort --outDir \"tmp/S28-final-production-dist-20261110-r1\"",
+      "url": "http://127.0.0.1:57531/app.html",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Error: Process from config.webServer was not able to start. Exit code: 1",
+      "stack": "Error: Process from config.webServer was not able to start. Exit code: 1"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-10T02:18:59.594Z",
+    "duration": 217.77300000000002,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

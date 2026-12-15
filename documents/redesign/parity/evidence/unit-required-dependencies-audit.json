@@ -1,0 +1,1843 @@
+{
+  "schema": "pendulum-s28-selected-unit-dependency-audit/v1",
+  "readOnly": true,
+  "createdAt": "2026-11-11T04:55:17.927Z",
+  "scope": "Only exact133 selected unit identities and16 mandatory preservation cases and the current dependencies truly required by the existing binder/core certificate validator. No whole captured source-tree current-identity claim.",
+  "capture": {
+    "path": "documents/redesign/parity/evidence/final-parity-unit.capture.json",
+    "sha256": "ec3e4cdb796614da37099fbb6659a1a3f72315c49298ccd7578be833d887251c"
+  },
+  "report": {
+    "path": "documents/redesign/parity/evidence/final-parity-unit.report.json",
+    "sha256": "efcef96ff034b4fcdcc78dadef7c97696052e23ec66b3dfaa954bafcbf9c6102"
+  },
+  "actualUnitCasesInExistingReport": 724,
+  "selectedUnitBindings": 156,
+  "selectedUniqueUnitCases": 133,
+  "mandatoryPreservationCases": 16,
+  "requiredUniqueDependencyPaths": 955,
+  "missingOrStaleRequiredPaths": [],
+  "errors": [],
+  "changedShellAndSixPngScope": [
+    {
+      "path": "e2e/redesign/shell.spec.ts",
+      "currentSha256": "59d8840edc949e4f333cf6467bbce872d0a58301d1cfabf16ff7710d79ea045a",
+      "capturedSha256": "6525315171f0b0a9316ab7115fb60e0869a97b15e2250a374f479b55afb075ea",
+      "isActuallyRequiredBySelectedUnitOrPreservation": false,
+      "requirements": []
+    },
+    {
+      "path": "e2e/redesign/driven-pendulum.spec.ts-snapshots/s13-cartpole-controller-dark-chromium-win32.png",
+      "currentSha256": "6a6d64bd012e3b7b5c651b3cc0ab0e417354ea801109bfb7916988067ee4967b",
+      "capturedSha256": "66391cb1dc371a238054cd1d85d21540ca40ba3c3dae413bca354ce684f6bf9a",
+      "isActuallyRequiredBySelectedUnitOrPreservation": false,
+      "requirements": []
+    },
+    {
+      "path": "e2e/redesign/constraint-pendulum.spec.ts-snapshots/s11-spring-inspector-dark-chromium-win32.png",
+      "currentSha256": "71a2edef087aabcda02306ca770112d601bf617f4894484780e4eec96e0667de",
+      "capturedSha256": "79d497b20723eac0d1f043a331ea6696f5d4c0217de5ba22f00ed9f20a8d69d0",
+      "isActuallyRequiredBySelectedUnitOrPreservation": false,
+      "requirements": []
+    },
+    {
+      "path": "e2e/redesign/constraint-pendulum.spec.ts-snapshots/s11-spring-inspector-dark-mobile-chrome-win32.png",
+      "currentSha256": "5b001268b00d57bda681e6f30686c19a487f4332c1616ee16553f3de331d9403",
+      "capturedSha256": "a44f9e8b14e21782eee25487c544f20748ce2686591e0a7588ab8e9164cccf36",
+      "isActuallyRequiredBySelectedUnitOrPreservation": false,
+      "requirements": []
+    },
+    {
+      "path": "e2e/redesign/field-pendulum.spec.ts-snapshots/s16-langevin-ensemble-light-chromium-win32.png",
+      "currentSha256": "5bfd7b9b3b80d213ec24962616040e071faed0bbe1b3b0bc9c5e56dfe72068cb",
+      "capturedSha256": "0557d29c48cc9244814af50e294bbe0b8d4ef4664820b52dd9913fca73d957cd",
+      "isActuallyRequiredBySelectedUnitOrPreservation": false,
+      "requirements": []
+    },
+    {
+      "path": "e2e/redesign/driven-pendulum.spec.ts-snapshots/s13-cartpole-controller-dark-mobile-chrome-win32.png",
+      "currentSha256": "cfe562b414e525f23f7dc688f468f4239577513e6c7c804e6fb849a7c6e76120",
+      "capturedSha256": "8bfc94baa635ff544f8e6f9caf0b5232c1c018264227952cd213b243a9756f6a",
+      "isActuallyRequiredBySelectedUnitOrPreservation": false,
+      "requirements": []
+    },
+    {
+      "path": "e2e/redesign/field-pendulum.spec.ts-snapshots/s16-langevin-ensemble-light-mobile-chrome-win32.png",
+      "currentSha256": "8afdc7e9248a2b31f4e08346194728db2593249b742025a2d25320746cdc711f",
+      "capturedSha256": "5cfc37db88cc47ac09ff05709ac1470b897f2acc6551c1611c0c90c07b2b89a7",
+      "isActuallyRequiredBySelectedUnitOrPreservation": false,
+      "requirements": []
+    }
+  ],
+  "selectedUnitCases": [
+    {
+      "file": "tests/product/lab/clock-legacy-differential.test.ts",
+      "title": "S28 immutable pre-extension clock differential deterministic 0.1x preserves old frame counts, real native states, debt/drop and both reset modes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "control:run-and-history"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/clock-legacy-differential.test.ts",
+      "title": "S28 immutable pre-extension clock differential deterministic 1.7x preserves old frame counts, real native states, debt/drop and both reset modes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "control:run-and-history"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/clock-legacy-differential.test.ts",
+      "title": "S28 immutable pre-extension clock differential deterministic 1x preserves old frame counts, real native states, debt/drop and both reset modes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "control:run-and-history"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/clock-legacy-differential.test.ts",
+      "title": "S28 immutable pre-extension clock differential deterministic 4x preserves old frame counts, real native states, debt/drop and both reset modes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "control:run-and-history"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/clock-legacy-differential.test.ts",
+      "title": "S28 immutable pre-extension clock differential wall-clock 0.1x preserves old frame counts, real native states, debt/drop and both reset modes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "control:run-and-history"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/clock-legacy-differential.test.ts",
+      "title": "S28 immutable pre-extension clock differential wall-clock 1.7x preserves old frame counts, real native states, debt/drop and both reset modes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "control:run-and-history"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/clock-legacy-differential.test.ts",
+      "title": "S28 immutable pre-extension clock differential wall-clock 1x preserves old frame counts, real native states, debt/drop and both reset modes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "control:run-and-history"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/clock-legacy-differential.test.ts",
+      "title": "S28 immutable pre-extension clock differential wall-clock 4x preserves old frame counts, real native states, debt/drop and both reset modes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "control:run-and-history"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field-stochastic-parity.test.ts",
+      "title": "S28 native additive, multiplicative and matrix stochastic integration euler-maruyama exactly matches native independent member streams and keeps ensemble prefixes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "integrator:sde-additive"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field-stochastic-parity.test.ts",
+      "title": "S28 native additive, multiplicative and matrix stochastic integration commutative-milstein exactly matches native independent member streams and keeps ensemble prefixes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "integrator:sde-matrix",
+        "integrator:sde-multiplicative"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field-stochastic-parity.test.ts",
+      "title": "S28 native additive, multiplicative and matrix stochastic integration heun-stratonovich exactly matches native independent member streams and keeps ensemble prefixes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "integrator:sde-matrix"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field-stochastic-parity.test.ts",
+      "title": "S28 native additive, multiplicative and matrix stochastic integration milstein exactly matches native independent member streams and keeps ensemble prefixes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "integrator:sde-multiplicative"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/driven.test.ts",
+      "title": "S13 original-engine and passive characterization system:cartpole keeps native legacy state and energy with default cosine drive/controller off",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:cartpole"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/chain.test.ts",
+      "title": "S10 variable-DOF physical contract system:chain: reuses legacy RHS/energy through all exposed steppers",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:chain"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/network.test.ts",
+      "title": "S15 native equations, identity, and finite numerical fixtures chimera matches the existing midpoint/wrapping exploration, with its actual thresholds",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:chimera-exploration",
+        "analysis:chimera"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/planar.test.ts",
+      "title": "S07 legacy planar physics adapter system:compound-double integrator:rk4 exactly reuses the legacy step and damping",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:compound-double"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/driven.test.ts",
+      "title": "S13 original-engine and passive characterization system:coupled keeps native legacy state and energy with default cosine drive/controller off",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:coupled"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/planar.test.ts",
+      "title": "S07 legacy planar physics adapter system:double integrator:rk4 exactly reuses the legacy step and damping",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:double"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/constraint.test.ts",
+      "title": "S11 original-engine characterization double string preserves original taut trajectory, tensions and all event values",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:double-string"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/driven.test.ts",
+      "title": "S13 original-engine and passive characterization system:driven keeps native legacy state and energy with default cosine drive/controller off",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:driven"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/nonlinear.test.ts",
+      "title": "S14 delegates native physical equations and reproduces known limits system:duffing native RK4 states and inherited energy are unchanged",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:duffing"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field.test.ts",
+      "title": "S16 native field and stochastic adapters FPUT states, Hamiltonian and harmonic modes match native Verlet through the complete horizon",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:fput"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/nonlinear.test.ts",
+      "title": "S14 delegates native physical equations and reproduces known limits friction native complementarity reproduces stick and break-away and marks initial motion as slip",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:friction"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/network.test.ts",
+      "title": "S15 native equations, identity, and finite numerical fixtures system:huygens-phase-pair matches native RK4 states at every step",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:huygens-phase-pair"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/driven.test.ts",
+      "title": "S13 original-engine and passive characterization system:inverted keeps native legacy state and energy with default cosine drive/controller off",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:inverted"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/nonlinear.test.ts",
+      "title": "S14 delegates native physical equations and reproduces known limits system:kapitza native RK4 states and inherited energy are unchanged",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:kapitza"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/network.test.ts",
+      "title": "S15 native equations, identity, and finite numerical fixtures system:kuramoto matches native RK4 states at every step",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:kuramoto"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field.test.ts",
+      "title": "S16 native field and stochastic adapters seeded ensemble matches independent native Gaussian streams and preserves member prefix",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:langevin"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field.test.ts",
+      "title": "S16 native field and stochastic adapters lattice diagnostic preserves native squared frequencies and FK native stationary profile",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:lattice-fk-limit"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/network.test.ts",
+      "title": "S15 native equations, identity, and finite numerical fixtures system:magnetic matches native RK4 states at every step",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:magnetic"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/nonlinear.test.ts",
+      "title": "S14 delegates native physical equations and reproduces known limits Mathieu trajectory uses the exact native coefficient and internal Floquet remains optional",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:mathieu"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/driven.test.ts",
+      "title": "S13 original-engine and passive characterization system:parametric keeps native legacy state and energy with default cosine drive/controller off",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:parametric"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/network.test.ts",
+      "title": "S15 native equations, identity, and finite numerical fixtures system:pendulum-network matches native RK4 states at every step",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:pendulum-network"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/nonlinear.test.ts",
+      "title": "S14 Pyragas prehistory, bounded tape and continuation matches native batch RK4 with a nonintegral delay and a discontinuous prescribed history",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:pyragas"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/discrete.test.ts",
+      "title": "S17 native discrete and complex evolution complex FFT evolution matches the native state, norm and momentum observable at every period",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:quantum-kicked-rotor"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/constraint.test.ts",
+      "title": "S11 original-engine characterization rope uses the original hybrid engine and SI mass scaling with damping=0.1",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:rope"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field.test.ts",
+      "title": "S16 native field and stochastic adapters sine-Gordon periodic matches native time levels and restores exact continuation",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:sine-gordon"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/spatial.test.ts",
+      "title": "S12 original-engine characterization and physical invariants system:spherical preserves native legacy states, mass-scaled energy and the true +y momentum",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:spherical"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/spatial.test.ts",
+      "title": "S12 original-engine characterization and physical invariants system:spherical-chain preserves native legacy states, mass-scaled energy and the true +y momentum",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:spherical-chain"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/spatial.test.ts",
+      "title": "S12 original-engine characterization and physical invariants system:spherical-embedded preserves native legacy states, mass-scaled energy and the true +y momentum",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:spherical-embedded"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/spatial.test.ts",
+      "title": "S12 original-engine characterization and physical invariants system:spherical-embedded-chain preserves native legacy states, mass-scaled energy and the true +y momentum",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:spherical-embedded-chain"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/constraint.test.ts",
+      "title": "S11 original-engine characterization spring integrator:rk4 preserves original derivative and energy at every step",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:spring"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/discrete.test.ts",
+      "title": "S17 native discrete and complex evolution standard-map iteration preserves native angular wrapping and unwrapped momentum exactly",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:standard-map"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/chain.test.ts",
+      "title": "S10 variable-DOF physical contract system:triple: reuses legacy RHS/energy through all exposed steppers",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:triple"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/discrete.test.ts",
+      "title": "S17 native discrete and complex evolution known phases and nonunitary raw eigenvalues preserve the native evaluation contract",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:unitary-floquet"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/nonlinear.test.ts",
+      "title": "S14 delegates native physical equations and reproduces known limits system:van-der-pol native RK4 states and inherited energy are unchanged",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "system:van-der-pol"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/legacy-navigation.test.ts",
+      "title": "S28 legacy navigation and native recipe adapters maps every serialized native tab intent to a concrete local destination with no invented external URL",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "route:tabs"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 native current-run stability adapters a fixed point retains the real sine phase and agrees with the original product physical flow",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:fixed-point"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence fixed-point: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:fixed-point"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 native current-run stability adapters periodic shooting uses the native primitive-cycle database rather than claiming a period-two fixed point",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:periodic-orbits"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence periodic-shooting: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:periodic-orbits"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 native current-run stability adapters phase-zero section reproduces native driven shooting and Floquet Liouville determinant",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:floquet"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence floquet: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:floquet"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 native current-run stability adapters Melnikov retains zero-damping undefined amplitude ratio explicitly and matches native analytic function",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:melnikov"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence melnikov: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:melnikov"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 native current-run stability adapters natural continuation agrees with native phase-zero continuation and restarts from a saved solution",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:continuation",
+        "analysis:bifurcation-detection"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence continuation: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:continuation",
+        "analysis:bifurcation-detection"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 explicit stability benchmarks and recovery pseudo-arclength crosses a known fold and restart preserves the post-fold orientation",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:arclength"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence pseudo-arclength: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:arclength"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 explicit stability benchmarks and recovery pitchfork switching finds both nonzero symmetric branches, then restarts the selected branch",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:branch-switch"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence branch-switch: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:branch-switch"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 explicit stability benchmarks and recovery NS detects the analytic delayed-logistic crossing and restarts from the saved nonzero fixed point",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:neimark-sacker"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence neimark-sacker: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:neimark-sacker"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 explicit stability benchmarks and recovery torus saves full collocation curves and independently checks nonzero invariant circles",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:torus"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence torus: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:torus"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 explicit stability benchmarks and recovery circle-map rigid rotation is exact and finite locking plateaus are detected",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:arnold-tongue"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence arnold-tongue: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:arnold-tongue"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 native current-run stability adapters codim map matches native augmented-flow sign grid and keeps physical model snapshot",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:codimension-two"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence codim-two: reload preserves exact input, source, solution and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:codimension-two"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/native.test.ts",
+      "title": "S20 explicit stability benchmarks and recovery linear Floquet benchmark reproduces analytic damped oscillator modulus",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:floquet-linear"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/stability/artifact.test.ts",
+      "title": "S20 solution and branch persistence keeps independent benchmark metadata separate from current-driven source fields",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:floquet-linear"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/analysis-superpack.test.ts",
+      "title": "automated bifurcation detection flags period doubling and chaos onset with bracketed parameters",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:bifurcation-detection"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/data-driven/artifact.test.ts",
+      "title": "S23 immutable source/model/evaluation lineage sindy: complete versioned artifact roundtrip reconstructs identical native outputs and evaluation lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:sindy"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/data-driven/artifact.test.ts",
+      "title": "S23 immutable source/model/evaluation lineage dmd: complete versioned artifact roundtrip reconstructs identical native outputs and evaluation lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:dmd"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/data-driven/artifact.test.ts",
+      "title": "S23 immutable source/model/evaluation lineage havok: complete versioned artifact roundtrip reconstructs identical native outputs and evaluation lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:havok"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/data-driven/artifact.test.ts",
+      "title": "S23 immutable source/model/evaluation lineage reservoir: complete versioned artifact roundtrip reconstructs identical native outputs and evaluation lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:reservoir"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/data-driven/artifact.test.ts",
+      "title": "S23 immutable source/model/evaluation lineage hamiltonian: complete versioned artifact roundtrip reconstructs identical native outputs and evaluation lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:hamiltonian-learning"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/data-driven/artifact.test.ts",
+      "title": "S23 immutable source/model/evaluation lineage arnoldi: complete versioned artifact roundtrip reconstructs identical native outputs and evaluation lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:arnoldi"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/data-driven/artifact.test.ts",
+      "title": "S23 immutable source/model/evaluation lineage lanczos: complete versioned artifact roundtrip reconstructs identical native outputs and evaluation lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:lanczos"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/data-driven/artifact.test.ts",
+      "title": "S23 immutable source/model/evaluation lineage general-eigensolver: complete versioned artifact roundtrip reconstructs identical native outputs and evaluation lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:general-eigensolver"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/inverse/workflows.test.ts",
+      "title": "S22 native inverse and uncertainty adapters recovers gravity from native RK4 observations and exactly matches native fitting",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:parameter-estimation"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/inverse/workflows.test.ts",
+      "title": "S22 native inverse and uncertainty adapters Sobol matches the existing native estimator evaluated through the same physical endpoint",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:sobol"
+      ],
+      "facets": [
+        "roundtrip",
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/inverse/workflows.test.ts",
+      "title": "S22 native inverse and uncertainty adapters fits and restores a native PCE model, reports held-out errors and supports bounded prediction",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:pce-surrogate"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/analysis/inverse/review-regressions.test.ts",
+      "title": "S22 independent physical UQ review fits and independently validates a linear physical surrogate with exact variance fractions",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:pce-surrogate"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/experiments/native-parity.test.ts",
+      "title": "S21 preserved native research computation parity current Euler/RK2/RK4 comparison matches native expansion suite in an equivalent driven model",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:integrator-comparison"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/experiments/adaptive-replay-archive.test.ts",
+      "title": "S28 complete native adaptive archives beyond the display projection '2.3' retains every native call, complete schedule and exact final state after JSON export/parse",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "integrator:adaptive-controller"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/experiments/adaptive-replay-archive.test.ts",
+      "title": "S28 complete native adaptive archives beyond the display projection '2.7' retains every native call, complete schedule and exact final state after JSON export/parse",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "integrator:adaptive-controller"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts basin reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:basin"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-grid-parity.test.ts",
+      "title": "S28 independent native advanced grid parity basin labels, physical grid coordinates and entropy exactly match direct original native calls",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:basin"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts clv reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:clv"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure matches CLV exponents and vectors; unavailable hyperbolicity is explicit null",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:clv"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts correlation-dimension reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:correlation-dimension"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure preserves native GP pair counts, fit and scaling curve",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:correlation-dimension"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact energy reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:energy"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/signal.test.ts",
+      "title": "S18 observed core diagnostics and native parity keeps real energy units and physical loss warnings",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:energy"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact fft reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:fft"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/signal.test.ts",
+      "title": "S18 observed core diagnostics and native parity uses preserved physics FFT coefficients and reports an analytic real-tone amplitude",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:fft"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts ftle reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:ftle"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure matches FTLE native RHS and Jacobian trust exactly",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:ftle"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts lcs-ridge reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:lcs-ridge"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-grid-parity.test.ts",
+      "title": "S28 independent native advanced grid parity LCS candidate field, native trust metadata and every ridge mask cell match direct original native calls",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:lcs-ridge"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact lyapunov reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:lyapunov"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/flow.test.ts",
+      "title": "S18 native continuous core diagnostics parity preserves the entire spectrum, uncertainties, tangent trust, and physical work progress",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:lyapunov"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts multifractal reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:multifractal"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure preserves native multifractal output at the exported actual box sizes",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:multifractal"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact naff reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:naff"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/signal.test.ts",
+      "title": "S18 observed core diagnostics and native parity preserves exact native NAFF components and angular-frequency units",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:naff"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact poincare reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:poincare"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/flow.test.ts",
+      "title": "S18 native continuous core diagnostics parity retains refined Poincare root certification and every crossing",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:poincare"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts recurrence-network reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:recurrence-network"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure constructs exactly the native recurrence graph after explicit Theiler exclusion",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:recurrence-network"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts rqa reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:rqa"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure matches native RQA exactly and includes explicit block uncertainty/selection",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:rqa"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact sali reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:sali-fli"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact fli reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:sali-fli"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/flow.test.ts",
+      "title": "S18 native continuous core diagnostics parity preserves SALI values and native timestamp convention",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:sali-fli"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/flow.test.ts",
+      "title": "S18 native continuous core diagnostics parity preserves FLI values and native timestamp convention",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:sali-fli"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact shadowing reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:shadowing"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/flow.test.ts",
+      "title": "S18 native continuous core diagnostics parity keeps native reference uncertainty while encoding horizon non-exceedance explicitly",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:shadowing"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts topological-entropy reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:topological-entropy"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure uses an independent named tent benchmark, exactly reproducing log2 across dyadic resolutions",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:topological-entropy"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts transfer-operator reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:transfer-operator"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure preserves native Ulam eigenvalues with exact transition matrix and meaningful nonfinite rate reason",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:transfer-operator"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/artifact.test.ts",
+      "title": "S19 versioned advanced artifacts wada reload preserves source, settings, native results, units and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:wada"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/advanced/native-parity.test.ts",
+      "title": "S19 native advanced adapters: parity, interpretation and bounded failure requires three distinct labels rather than max(label)+1: 0",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:wada"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/artifact.test.ts",
+      "title": "S18 versioned core diagnostic artifact zero-one reload preserves native result, input experiment, settings, units, and lineage",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:zero-one"
+      ],
+      "facets": [
+        "roundtrip",
+        "export"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/analysis/core/signal.test.ts",
+      "title": "S18 observed core diagnostics and native parity preserves the native seeded 0–1 estimate and its bootstrap uncertainty",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:zero-one"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/field-diagnostics.test.ts",
+      "title": "S16 bounded independent native diagnostic controls matches native diatomic branches, band gap and finite-difference group velocity",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:lattice-dispersion"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/field-diagnostics.test.ts",
+      "title": "S16 bounded independent native diagnostic controls matches native site/bond pinning energies and flags bounded Newton nonconvergence",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:fk-kink-pinning"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/field-diagnostics.test.ts",
+      "title": "S16 bounded independent native diagnostic controls matches native Arrhenius values and explicitly reports overflow limits",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:kramers"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/field-diagnostics.test.ts",
+      "title": "S16 bounded independent native diagnostic controls exports independent diagnostic settings, units and explicit numeric limits without null loss",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:kramers"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    },
+    {
+      "file": "tests/product/adapters/physics/field-resonance.test.ts",
+      "title": "S28 independent native quartic stochastic resonance worker aggregation matches the complete native curve exactly, including uint32 seed wrap",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:stochastic-resonance"
+      ],
+      "facets": [
+        "comparison"
+      ]
+    },
+    {
+      "file": "tests/product/lab/field-diagnostic-roundtrip.test.ts",
+      "title": "S28 independent field diagnostic persistence diatomic: complete exported settings, units and native scientific rows reconstruct exactly through JSON",
+      "project": null,
+      "status": "passed",
+      "rows": [
+        "analysis:lattice-dispersion"
+      ],
+      "facets": [
+        "roundtrip"
+      ]
+    }
+  ],
+  "preservationCases": [
+    {
+      "path": "src/app/SimulationClock.ts",
+      "cases": [
+        {
+          "file": "tests/product/lab/clock-legacy-differential.test.ts",
+          "title": "S28 immutable pre-extension clock differential deterministic 0.1x preserves old frame counts, real native states, debt/drop and both reset modes",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 68
+        },
+        {
+          "file": "tests/product/lab/clock-legacy-differential.test.ts",
+          "title": "S28 immutable pre-extension clock differential deterministic 1x preserves old frame counts, real native states, debt/drop and both reset modes",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 68
+        },
+        {
+          "file": "tests/product/lab/clock-legacy-differential.test.ts",
+          "title": "S28 immutable pre-extension clock differential deterministic 1.7x preserves old frame counts, real native states, debt/drop and both reset modes",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 68
+        },
+        {
+          "file": "tests/product/lab/clock-legacy-differential.test.ts",
+          "title": "S28 immutable pre-extension clock differential deterministic 4x preserves old frame counts, real native states, debt/drop and both reset modes",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 68
+        },
+        {
+          "file": "tests/product/lab/clock-legacy-differential.test.ts",
+          "title": "S28 immutable pre-extension clock differential wall-clock 0.1x preserves old frame counts, real native states, debt/drop and both reset modes",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 68
+        },
+        {
+          "file": "tests/product/lab/clock-legacy-differential.test.ts",
+          "title": "S28 immutable pre-extension clock differential wall-clock 1x preserves old frame counts, real native states, debt/drop and both reset modes",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 68
+        },
+        {
+          "file": "tests/product/lab/clock-legacy-differential.test.ts",
+          "title": "S28 immutable pre-extension clock differential wall-clock 1.7x preserves old frame counts, real native states, debt/drop and both reset modes",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 68
+        },
+        {
+          "file": "tests/product/lab/clock-legacy-differential.test.ts",
+          "title": "S28 immutable pre-extension clock differential wall-clock 4x preserves old frame counts, real native states, debt/drop and both reset modes",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 68
+        },
+        {
+          "file": "tests/product/lab/playback-transaction.test.ts",
+          "title": "S28 additive native clock checkpoint boundary restores finite versioned primitive state atomically without aliases or invoking accessors",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 108
+        },
+        {
+          "file": "tests/product/lab/playback-transaction.test.ts",
+          "title": "S28 additive native clock checkpoint boundary accounts zero actual worker steps without weakening old advance zero-budget validation",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 108
+        },
+        {
+          "file": "tests/product/lab/playback-transaction.test.ts",
+          "title": "S28 additive native clock checkpoint boundary rejects impossible accounting atomically and retains native dropped-time bounds",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 108
+        }
+      ]
+    },
+    {
+      "path": "scripts/copy-legacy-assets.mjs",
+      "cases": [
+        {
+          "file": "tests/product/parity/packaging.test.ts",
+          "title": "S28 packaged build evidence matches every default output byte of the immutable pre-S28 native copier on identical inputs",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 8
+        },
+        {
+          "file": "tests/product/parity/packaging.test.ts",
+          "title": "S28 packaged build evidence copies every legacy supporting asset into the selected frozen build without touching another dist",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 8
+        },
+        {
+          "file": "tests/product/parity/packaging.test.ts",
+          "title": "S28 packaged build evidence rejects traversal, source directories and a junction before any copy",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 8
+        }
+      ]
+    },
+    {
+      "path": "scripts/public-vitest-report.mjs",
+      "cases": [
+        {
+          "file": "tests/product/parity/public-vitest-report.test.ts",
+          "title": "S28 public Vitest label privacy adapter preserves every benign default output byte of the immutable original CLI",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 7
+        },
+        {
+          "file": "tests/product/parity/public-vitest-report.test.ts",
+          "title": "S28 public Vitest label privacy adapter redacts UNC and escaped-whitespace fixtures before the unchanged public privacy audit",
+          "project": null,
+          "status": "passed",
+          "dependencyPaths": 7
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "plan": {
+      "path": "tmp/S28-certificate-case-plan.json",
+      "sha256": "b12b8f4c821a2d91bad734b262c8806e1b08fc371df25aa551ca216172e0cfb3"
+    },
+    "policy": {
+      "path": "documents/redesign/parity/S28-certificate-policy.json",
+      "sha256": "99b0d44b5dd571379a2f0bc925991101281adb209e11c54e4dd02507e9a182ef"
+    },
+    "ledger": {
+      "path": "documents/redesign/parity/S28-preservation-exceptions.json",
+      "sha256": "9a84e47f8667c8244ab1a13449913199e71c384d672a18a1585490e9ab478498"
+    },
+    "binder": {
+      "path": "tmp/s28-bind-final-certificates.ts",
+      "sha256": "366a23f3a150f17c0c00e0de9f0ecb9afedd53c3707b97e246f667093caea78a"
+    }
+  },
+  "validForExaminedRequirements": true,
+  "testsRun": 0,
+  "certificatesProduced": 0
+}

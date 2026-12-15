@@ -90,8 +90,10 @@ test('S28 previews exact UTF-8 backup, explicitly adopts a restart and restores 
     .locator('#legacy-migration')
     .screenshot({ path: `test-results/s28-migration-${test.info().project.name}.png` });
   await adopt.click();
-  await expect(page).toHaveURL(/#\/lab\/double\?state=pe1\./);
+  await expect(page).toHaveURL(/#\/lab\/double\?state=ps1\./);
   await expect(page.locator('.lab-workspace')).toHaveAttribute('data-lab-status', 'ready');
+  await expect(page.locator('#playback-mode')).toHaveValue(original.mode);
+  await expect(page.locator('#playback-budget')).toHaveValue(String(original.stepsPerFrame));
   await expect(page.locator('#lab-time')).toHaveAttribute('data-time', '1.5');
   await page.getByRole('button', { name: '한 단계', exact: true }).click();
   await expect

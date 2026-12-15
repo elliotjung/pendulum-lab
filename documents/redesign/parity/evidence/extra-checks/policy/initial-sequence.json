@@ -1,0 +1,58 @@
+[
+  {
+    "check": "claims:check",
+    "startedAt": "2026-11-10T01:08:19.6095107Z",
+    "finishedAt": "2026-11-10T01:08:20.8763975Z",
+    "exitCode": 0,
+    "log": "tmp/S28-final-claims-check.log"
+  },
+  {
+    "check": "quality:contracts",
+    "startedAt": "2026-11-10T01:08:20.9123100Z",
+    "finishedAt": "2026-11-10T01:08:22.8589317Z",
+    "exitCode": 0,
+    "log": "tmp/S28-final-quality-contracts.log"
+  },
+  {
+    "check": "audit:markdown-assets",
+    "startedAt": "2026-11-10T01:08:22.8677580Z",
+    "finishedAt": "2026-11-10T01:08:24.1038906Z",
+    "exitCode": 1,
+    "log": "tmp/S28-final-audit-markdown-assets.log"
+  },
+  {
+    "check": "audit:public-artifacts",
+    "startedAt": "2026-11-10T01:08:24.1075816Z",
+    "finishedAt": "2026-11-10T01:08:25.0210402Z",
+    "exitCode": 0,
+    "log": "tmp/S28-final-audit-public-artifacts.log"
+  },
+  {
+    "check": "audit:modules",
+    "startedAt": "2026-11-10T01:08:25.0244361Z",
+    "finishedAt": "2026-11-10T01:08:26.5178361Z",
+    "exitCode": 0,
+    "log": "tmp/S28-final-audit-modules.log"
+  },
+  {
+    "check": "smoke:miniflare-images",
+    "startedAt": "2026-11-10T01:08:26.5214021Z",
+    "finishedAt": "2026-11-10T01:08:29.6934217Z",
+    "exitCode": 0,
+    "log": "tmp/S28-final-smoke-miniflare-images.log"
+  },
+  {
+    "check": "validate:scope",
+    "startedAt": "2026-11-10T01:08:29.6996187Z",
+    "finishedAt": "2026-11-10T01:08:36.2170228Z",
+    "exitCode": 0,
+    "log": "tmp/S28-final-validate-scope.log"
+  },
+  {
+    "check": "redesign:secrets",
+    "startedAt": "2026-11-10T01:08:36.2223272Z",
+    "finishedAt": "2026-11-10T01:08:38.7137358Z",
+    "exitCode": 0,
+    "log": "tmp/S28-final-redesign-secrets.log"
+  }
+]

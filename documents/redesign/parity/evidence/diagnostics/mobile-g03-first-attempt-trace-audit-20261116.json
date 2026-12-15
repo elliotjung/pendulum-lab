@@ -1,0 +1,175 @@
+{
+  "schema": "pendulum-s28-readonly-long-gap-trace-analysis/v1",
+  "readOnly": true,
+  "report": {
+    "path": "documents/redesign/parity/evidence/final-browser-mobile-g03.report.json",
+    "sha256": "8152d7a063600406eaa975d246a9fdcbd603779db770f6792c5253c09e7a3094"
+  },
+  "capture": {
+    "path": "documents/redesign/parity/evidence/final-browser-mobile-g03.capture.json",
+    "sha256": "c9c6071cc80b07e4dd059a2a9c904c4d23de5aded96965d8fc19cf5a5597aa87"
+  },
+  "actualRunStats": {
+    "startTime": "2026-11-16T05:53:14.043Z",
+    "duration": 14697510.556,
+    "expected": 62,
+    "skipped": 30,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "failures": [
+    {
+      "file": "e2e/redesign/legacy-tabs.spec.ts",
+      "title": "S28 legacy tab canonical preserves its source and opens 정준 좌표 진단",
+      "project": "mobile-chrome",
+      "actualStatus": "timedOut",
+      "actualResultDurationMs": 2820697,
+      "actualResultStartTime": "2026-11-16T06:00:25.156Z",
+      "existingTestTimeoutMs": 30000,
+      "traceWallTimeEpochMs": 1794808825156,
+      "trace": {
+        "path": "documents/redesign/parity/evidence/S28-final-mobile-g03-20261110-browser-output/redesign-legacy-tabs-S28-l-9fe90-s-source-and-opens-정준-좌표-진단-mobile-chrome/trace.zip",
+        "sha256": "b0de8ff12556734606b99dcc0cd0437034145f170854c0e00897502b66064caf"
+      },
+      "errorContext": {
+        "path": "documents/redesign/parity/evidence/S28-final-mobile-g03-20261110-browser-output/redesign-legacy-tabs-S28-l-9fe90-s-source-and-opens-정준-좌표-진단-mobile-chrome/error-context.md",
+        "sha256": "03b94626098057df0f12e5ab3440e017b842e732af92105be16b573892a9e75a"
+      },
+      "failedAction": {
+        "title": "Click locator('#legacy-migration > summary')",
+        "source": [
+          {
+            "file": "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\e2e\\redesign\\legacy-tabs.spec.ts",
+            "line": 112,
+            "column": 55
+          }
+        ],
+        "startTraceElapsedMs": 3537.168,
+        "durationMs": 2817160.527,
+        "errorFirstLine": "Error: locator.click: Test timeout of 30000ms exceeded."
+      },
+      "browserFixtureCleanup": {
+        "startTraceElapsedMs": 2820884.659,
+        "durationMs": 11438617.377
+      },
+      "recordedGaps": [
+        {
+          "stream": "test.trace",
+          "largestRecordedEventGaps": [
+            {
+              "gapMs": 11438617.377,
+              "from": [
+                3252590.671,
+                "before",
+                "fixture@66",
+                "Fixture \"browser\""
+              ],
+              "to": [
+                14691208.048,
+                "after",
+                "fixture@66",
+                ""
+              ]
+            },
+            {
+              "gapMs": 2814458.947,
+              "from": [
+                435243.18,
+                "before",
+                "pw:api@27",
+                "Click locator('#legacy-migration > summary')"
+              ],
+              "to": [
+                3249702.127,
+                "before",
+                "hook@28",
+                "After Hooks"
+              ]
+            },
+            {
+              "gapMs": 1840.019,
+              "from": [
+                433055.406,
+                "before",
+                "pw:api@24",
+                "Create page"
+              ],
+              "to": [
+                434895.425,
+                "after",
+                "pw:api@24",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "stream": "0-trace.trace",
+          "largestRecordedEventGaps": [
+            {
+              "gapMs": 1838.69,
+              "from": [
+                433055.611,
+                "before",
+                "call@3960",
+                ""
+              ],
+              "to": [
+                434894.301,
+                "event",
+                null,
+                ""
+              ]
+            },
+            {
+              "gapMs": 167.62,
+              "from": [
+                434947.118,
+                "log",
+                "call@3962",
+                "navigating to \"http://127.0.0.1:57531/next.html#/lab\", waiting until \"load\""
+              ],
+              "to": [
+                435114.738,
+                "console",
+                null,
+                ""
+              ]
+            },
+            {
+              "gapMs": 67.608,
+              "from": [
+                435165.655,
+                "before",
+                "call@3964",
+                ""
+              ],
+              "to": [
+                435233.263,
+                "after",
+                "call@3964",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "lastLibraryLogs": [
+        {
+          "time": 434947.118,
+          "callId": "call@3962",
+          "message": "navigating to \"http://127.0.0.1:57531/next.html#/lab\", waiting until \"load\""
+        },
+        {
+          "time": 435278.434,
+          "callId": "call@3966",
+          "message": "waiting for locator('#legacy-migration > summary')"
+        }
+      ],
+      "interpretation": "Failure occurred waiting for the initial migration summary before the canonical migration assertions. Trace records very long action and later browser-fixture-cleanup time gaps; it does not establish host suspension, process starvation, a rendering defect or another cause."
+    }
+  ],
+  "preservation": "Original62pass/1timeout/30notrun remains a failed actual run. A fresh separately named whole-group attempt keeps all assertions/conditions/timeout unchanged.",
+  "testsRun": 0,
+  "sourceChanges": 0
+}

@@ -1,0 +1,22 @@
+{
+  "beforeSha256": "ed9ea75cd3409c195966adcf19652dd8bacc679062076d634c0205c7a2ee8cc5",
+  "reconstructedBeforeSha256": "ed9ea75cd3409c195966adcf19652dd8bacc679062076d634c0205c7a2ee8cc5",
+  "currentSha256": "4178e066d7951cff08f4f1ec2e6e1373ad4bc96e255c4112ff37725a0b9e8ba9",
+  "exactBeforeReconstructionMatches": true,
+  "changedLiterals": 11,
+  "scope": "Only error string literals in new readCheckpoint/accountFrame. Exact reconstruction proves every other source byte is unchanged.",
+  "unit": {
+    "passed": 51,
+    "total": 51,
+    "failed": 0,
+    "success": true
+  },
+  "standalone": {
+    "raw": 1473043,
+    "gzip": 445436,
+    "cap": 445440,
+    "withinCap": true,
+    "sha256": "326959d372b372e42391770d63842e2e6fcf53b61bc807714b4ce3b02202f1d0",
+    "clockSha256": "4178e066d7951cff08f4f1ec2e6e1373ad4bc96e255c4112ff37725a0b9e8ba9"
+  }
+}

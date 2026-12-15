@@ -1,0 +1,6 @@
+
+> @elliotjung/pendulum-lab@10.36.0 redesign:catalog:check
+> tsx scripts/redesign/validate-catalog.ts
+
+catalog check ok: 135 definitions; 35 systems, 51 analyses, 21 integrators, 28 auxiliary; bidirectional baseline coverage and source exports verified
+

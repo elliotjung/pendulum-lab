@@ -1,0 +1,28 @@
+{
+  "schema": "pendulum-s28-task-output-archive/v1",
+  "createdAt": "2026-11-10T02:25:07.044Z",
+  "reason": "Additional release-budget commands regenerated these four tracked reports. Their exact task output is retained here; the preexisting tracked validation reports are preserved. The new standalone79byte regression was subsequently resolved to445436bytes; three lazy-worker caps also failed the separately built S27 baseline.",
+  "originalHead": "a1d320b8e2b0186580126be852a74a0e0100bc5c",
+  "files": [
+    {
+      "path": "reports/bundle-budget.json",
+      "taskOutputSha256": "0d0a83af6a6c65e24ef1f77cc9d1156c16832f630479c3234420748f1590c135",
+      "preservedOriginalSha256": "7a6672e32159f8444ca330a574e123203bf7ad60f03310e26c318b866ee215ec"
+    },
+    {
+      "path": "reports/bundle-budget.md",
+      "taskOutputSha256": "2f1d05caccce411d66a75fd062eb2421e6fc993c507389bed6de86d6c7169eac",
+      "preservedOriginalSha256": "49253a6c6b710abccf4cd17ca2cc02a23d1b15d733643136bd868e2bac0989a4"
+    },
+    {
+      "path": "reports/standalone-byte-attribution.json",
+      "taskOutputSha256": "4b22421acfe7efca3c90dcfcf61e430784906a25507156180b63b26dc5be0c90",
+      "preservedOriginalSha256": "ef6299bbe0d1459d736992bf767af1b4a8f0710ce45fc0cdbb157850684af1d1"
+    },
+    {
+      "path": "reports/standalone-byte-attribution.md",
+      "taskOutputSha256": "cb43a9ec06c9326fbce49e604b7153f547c9dfeb4f62762af7e8a2abd300eee1",
+      "preservedOriginalSha256": "937240ccafcf707972e23038c194e9b50e260e9c38fd1d2e2e6beb7b21af9e0a"
+    }
+  ]
+}

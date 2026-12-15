@@ -1,0 +1,356 @@
+{
+  "schema": "pendulum-s28-s27-budget-comparison/v1",
+  "generatedAtUtc": "2026-11-10T02:00:48.230Z",
+  "baselineCommit": "b78cdae4ea8e707e70ecd5a454173507f60aca2a",
+  "baselineDependencyLockSha256": "c19b38e230056a32b42bc9189720031accb0c214ccee7fa7c590578936ba0d33",
+  "currentDependencyLockSha256": "c19b38e230056a32b42bc9189720031accb0c214ccee7fa7c590578936ba0d33",
+  "noDependenciesInstalled": true,
+  "currentSourceChanged": false,
+  "budgetsChanged": false,
+  "baselineLargestJs": {
+    "file": "tmp/S28-S27-budget-baseline-20261110-r1/source/dist/assets/research-focus.worker-D2yCJWH0.js",
+    "raw": 927882,
+    "gzip": 298708,
+    "brotli": 231757,
+    "sha256": "e254b3e681ea078c62e9c948c7b3db9cbb63bf7eba5d3e41fca04fcd7f3a9ceb"
+  },
+  "currentLargestJs": {
+    "file": "dist/assets/research-focus.worker-CK54MMY6.js",
+    "raw": 948332,
+    "gzip": 301257,
+    "brotli": 236167,
+    "sha256": "756acdce66837d22a9ce34c3816b53c47478e1959893cd0386e33fb2a2a26b64"
+  },
+  "baselineStandalone": {
+    "file": "tmp/S28-S27-budget-baseline-20261110-r1/source/standalone/index.html",
+    "raw": 1470285,
+    "gzip": 444657,
+    "brotli": 346700,
+    "sha256": "3b0edd3e09d973446ad69f9f1a4a5e7cf0e08e5abc24ae59e237a675c49db6b4"
+  },
+  "currentStandalone": {
+    "file": "standalone/index.html",
+    "raw": 1473284,
+    "gzip": 445519,
+    "brotli": 347303,
+    "sha256": "0c858f60169dd8f518ed891fadecf4a631e6392d3364f0f82a8cdd73b41c3316"
+  },
+  "baselineBudget": {
+    "schemaVersion": "pendulum-bundle-budget/v1",
+    "status": "fail",
+    "artifactSetSha256": "58894893e3216f231ecdbe910622c2678b241fe322b33d205bc3b9276fe983a1",
+    "artifactSet": {
+      "sha256": "58894893e3216f231ecdbe910622c2678b241fe322b33d205bc3b9276fe983a1",
+      "files": 320,
+      "bytes": 13409094
+    },
+    "rows": [
+      {
+        "label": "initial JS raw",
+        "bytes": 308292,
+        "budget": 778240,
+        "ok": true,
+        "ratio": 0.3961400082236842,
+        "remainingBytes": 469948
+      },
+      {
+        "label": "initial JS gzip",
+        "bytes": 100538,
+        "budget": 215040,
+        "ok": true,
+        "ratio": 0.46753162202380955,
+        "remainingBytes": 114502
+      },
+      {
+        "label": "initial JS brotli",
+        "bytes": 81655,
+        "budget": 184320,
+        "ok": true,
+        "ratio": 0.4430067274305556,
+        "remainingBytes": 102665
+      },
+      {
+        "label": "largest non-initial JS raw",
+        "bytes": 927882,
+        "budget": 532480,
+        "ok": false,
+        "ratio": 1.7425668569711539,
+        "remainingBytes": -395402
+      },
+      {
+        "label": "largest non-initial JS gzip",
+        "bytes": 298708,
+        "budget": 138240,
+        "ok": false,
+        "ratio": 2.160792824074074,
+        "remainingBytes": -160468
+      },
+      {
+        "label": "largest non-initial JS brotli",
+        "bytes": 231757,
+        "budget": 117760,
+        "ok": false,
+        "ratio": 1.9680451766304348,
+        "remainingBytes": -113997
+      },
+      {
+        "label": "initial CSS raw",
+        "bytes": 113183,
+        "budget": 143360,
+        "ok": true,
+        "ratio": 0.789501953125,
+        "remainingBytes": 30177
+      },
+      {
+        "label": "initial CSS gzip",
+        "bytes": 20791,
+        "budget": 32768,
+        "ok": true,
+        "ratio": 0.634490966796875,
+        "remainingBytes": 11977
+      },
+      {
+        "label": "initial CSS brotli",
+        "bytes": 17477,
+        "budget": 26624,
+        "ok": true,
+        "ratio": 0.6564378004807693,
+        "remainingBytes": 9147
+      },
+      {
+        "label": "standalone HTML raw",
+        "bytes": 1470285,
+        "budget": 1484800,
+        "ok": true,
+        "ratio": 0.9902242726293103,
+        "remainingBytes": 14515
+      },
+      {
+        "label": "standalone HTML gzip",
+        "bytes": 444657,
+        "budget": 445440,
+        "ok": true,
+        "ratio": 0.9982421875,
+        "remainingBytes": 783
+      },
+      {
+        "label": "standalone HTML brotli",
+        "bytes": 346700,
+        "budget": 368640,
+        "ok": true,
+        "ratio": 0.9404839409722222,
+        "remainingBytes": 21940
+      }
+    ],
+    "nonInitialJsTotal": {
+      "raw": 9397817,
+      "gzip": 3160307,
+      "brotli": 2613181
+    },
+    "standaloneHeadroom": {
+      "targetRatio": 0.85,
+      "status": "accepted-exception",
+      "exceptionAdr": "documents/adr/0003-standalone-budget-headroom.md",
+      "acceptedCeilingsMatch": true,
+      "attribution": {
+        "path": "reports/standalone-byte-attribution.json",
+        "artifactSha256": "3b0edd3e09d973446ad69f9f1a4a5e7cf0e08e5abc24ae59e237a675c49db6b4",
+        "coverage": 1
+      }
+    }
+  },
+  "currentBudget": {
+    "schemaVersion": "pendulum-bundle-budget/v1",
+    "status": "fail",
+    "artifactSetSha256": "0e2e30338fc428e1ac53d92aff19e456e9763aec9051d55af7a3134d034caac3",
+    "artifactSet": {
+      "sha256": "0e2e30338fc428e1ac53d92aff19e456e9763aec9051d55af7a3134d034caac3",
+      "files": 363,
+      "bytes": 16521981
+    },
+    "rows": [
+      {
+        "label": "initial JS raw",
+        "bytes": 256628,
+        "budget": 778240,
+        "ok": true,
+        "ratio": 0.3297543174342105,
+        "remainingBytes": 521612
+      },
+      {
+        "label": "initial JS gzip",
+        "bytes": 82944,
+        "budget": 215040,
+        "ok": true,
+        "ratio": 0.38571428571428573,
+        "remainingBytes": 132096
+      },
+      {
+        "label": "initial JS brotli",
+        "bytes": 67226,
+        "budget": 184320,
+        "ok": true,
+        "ratio": 0.3647243923611111,
+        "remainingBytes": 117094
+      },
+      {
+        "label": "largest non-initial JS raw",
+        "bytes": 948332,
+        "budget": 532480,
+        "ok": false,
+        "ratio": 1.7809720552884616,
+        "remainingBytes": -415852
+      },
+      {
+        "label": "largest non-initial JS gzip",
+        "bytes": 301257,
+        "budget": 138240,
+        "ok": false,
+        "ratio": 2.1792317708333333,
+        "remainingBytes": -163017
+      },
+      {
+        "label": "largest non-initial JS brotli",
+        "bytes": 236167,
+        "budget": 117760,
+        "ok": false,
+        "ratio": 2.0054942255434782,
+        "remainingBytes": -118407
+      },
+      {
+        "label": "initial CSS raw",
+        "bytes": 113183,
+        "budget": 143360,
+        "ok": true,
+        "ratio": 0.789501953125,
+        "remainingBytes": 30177
+      },
+      {
+        "label": "initial CSS gzip",
+        "bytes": 20791,
+        "budget": 32768,
+        "ok": true,
+        "ratio": 0.634490966796875,
+        "remainingBytes": 11977
+      },
+      {
+        "label": "initial CSS brotli",
+        "bytes": 17477,
+        "budget": 26624,
+        "ok": true,
+        "ratio": 0.6564378004807693,
+        "remainingBytes": 9147
+      },
+      {
+        "label": "standalone HTML raw",
+        "bytes": 1473284,
+        "budget": 1484800,
+        "ok": true,
+        "ratio": 0.9922440732758621,
+        "remainingBytes": 11516
+      },
+      {
+        "label": "standalone HTML gzip",
+        "bytes": 445519,
+        "budget": 445440,
+        "ok": false,
+        "ratio": 1.000177352729885,
+        "remainingBytes": -79
+      },
+      {
+        "label": "standalone HTML brotli",
+        "bytes": 347303,
+        "budget": 368640,
+        "ok": true,
+        "ratio": 0.9421196831597223,
+        "remainingBytes": 21337
+      }
+    ],
+    "nonInitialJsTotal": {
+      "raw": 10642447,
+      "gzip": 3583272,
+      "brotli": 2974656
+    },
+    "standaloneHeadroom": {
+      "targetRatio": 0.85,
+      "status": "accepted-exception",
+      "exceptionAdr": "documents/adr/0003-standalone-budget-headroom.md",
+      "acceptedCeilingsMatch": true,
+      "attribution": {
+        "path": "reports/standalone-byte-attribution.json",
+        "artifactSha256": "0c858f60169dd8f518ed891fadecf4a631e6392d3364f0f82a8cdd73b41c3316",
+        "coverage": 1
+      }
+    }
+  },
+  "executions": [
+    {
+      "label": "archive",
+      "args": [
+        "archive",
+        "--format=tar",
+        "--output=C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\S28-S27-budget-baseline-20261110-r1\\baseline.tar",
+        "b78cdae4ea8e707e70ecd5a454173507f60aca2a"
+      ],
+      "cwd": "",
+      "startedAtUtc": "2026-11-10T01:59:57.480Z",
+      "endedAtUtc": "2026-11-10T01:59:58.179Z",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "extract",
+      "args": [
+        "-xf",
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\S28-S27-budget-baseline-20261110-r1\\baseline.tar",
+        "-C",
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\S28-S27-budget-baseline-20261110-r1\\source"
+      ],
+      "cwd": "",
+      "startedAtUtc": "2026-11-10T01:59:58.181Z",
+      "endedAtUtc": "2026-11-10T01:59:59.297Z",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "baseline-production-build",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build"
+      ],
+      "cwd": "tmp\\S28-S27-budget-baseline-20261110-r1\\source",
+      "startedAtUtc": "2026-11-10T01:59:59.298Z",
+      "endedAtUtc": "2026-11-10T02:00:06.827Z",
+      "exitCode": 0,
+      "logSha256": "f9a12bbda77721dbd8fd7cc4b823259fdaa1fd10438ac86a8a94647885a22562"
+    },
+    {
+      "label": "baseline-standalone-build",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build:standalone"
+      ],
+      "cwd": "tmp\\S28-S27-budget-baseline-20261110-r1\\source",
+      "startedAtUtc": "2026-11-10T02:00:06.831Z",
+      "endedAtUtc": "2026-11-10T02:00:11.149Z",
+      "exitCode": 0,
+      "logSha256": "2ba34a28a1fe8bd64b4562db739fd6f2cd8a3cea7ad8ebc4378ab659c46bb5fc"
+    },
+    {
+      "label": "baseline-budget",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "budget"
+      ],
+      "cwd": "tmp\\S28-S27-budget-baseline-20261110-r1\\source",
+      "startedAtUtc": "2026-11-10T02:00:11.152Z",
+      "endedAtUtc": "2026-11-10T02:00:47.808Z",
+      "exitCode": 1,
+      "logSha256": "faeb2ec92412103df2fcfe4be5221bbf57d3c74bc6636bcfeb4c0548f988289f"
+    }
+  ],
+  "limits": "Extra bundle/standalone evidence only. Does not certify parity, execute a browser or benchmark, approve an exceeded budget, modify S29 standalone manifest, or claim full R/CI green."
+}

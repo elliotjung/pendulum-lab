@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "pendulum-bundle-budget/v1",
+  "status": "fail",
+  "artifactSetSha256": "0e2e30338fc428e1ac53d92aff19e456e9763aec9051d55af7a3134d034caac3",
+  "artifactSet": {
+    "sha256": "0e2e30338fc428e1ac53d92aff19e456e9763aec9051d55af7a3134d034caac3",
+    "files": 363,
+    "bytes": 16521981
+  },
+  "rows": [
+    {
+      "label": "initial JS raw",
+      "bytes": 256628,
+      "budget": 778240,
+      "ok": true,
+      "ratio": 0.3297543174342105,
+      "remainingBytes": 521612
+    },
+    {
+      "label": "initial JS gzip",
+      "bytes": 82944,
+      "budget": 215040,
+      "ok": true,
+      "ratio": 0.38571428571428573,
+      "remainingBytes": 132096
+    },
+    {
+      "label": "initial JS brotli",
+      "bytes": 67226,
+      "budget": 184320,
+      "ok": true,
+      "ratio": 0.3647243923611111,
+      "remainingBytes": 117094
+    },
+    {
+      "label": "largest non-initial JS raw",
+      "bytes": 948332,
+      "budget": 532480,
+      "ok": false,
+      "ratio": 1.7809720552884616,
+      "remainingBytes": -415852
+    },
+    {
+      "label": "largest non-initial JS gzip",
+      "bytes": 301257,
+      "budget": 138240,
+      "ok": false,
+      "ratio": 2.1792317708333333,
+      "remainingBytes": -163017
+    },
+    {
+      "label": "largest non-initial JS brotli",
+      "bytes": 236167,
+      "budget": 117760,
+      "ok": false,
+      "ratio": 2.0054942255434782,
+      "remainingBytes": -118407
+    },
+    {
+      "label": "initial CSS raw",
+      "bytes": 113183,
+      "budget": 143360,
+      "ok": true,
+      "ratio": 0.789501953125,
+      "remainingBytes": 30177
+    },
+    {
+      "label": "initial CSS gzip",
+      "bytes": 20791,
+      "budget": 32768,
+      "ok": true,
+      "ratio": 0.634490966796875,
+      "remainingBytes": 11977
+    },
+    {
+      "label": "initial CSS brotli",
+      "bytes": 17477,
+      "budget": 26624,
+      "ok": true,
+      "ratio": 0.6564378004807693,
+      "remainingBytes": 9147
+    },
+    {
+      "label": "standalone HTML raw",
+      "bytes": 1473284,
+      "budget": 1484800,
+      "ok": true,
+      "ratio": 0.9922440732758621,
+      "remainingBytes": 11516
+    },
+    {
+      "label": "standalone HTML gzip",
+      "bytes": 445519,
+      "budget": 445440,
+      "ok": false,
+      "ratio": 1.000177352729885,
+      "remainingBytes": -79
+    },
+    {
+      "label": "standalone HTML brotli",
+      "bytes": 347303,
+      "budget": 368640,
+      "ok": true,
+      "ratio": 0.9421196831597223,
+      "remainingBytes": 21337
+    }
+  ],
+  "nonInitialJsTotal": {
+    "raw": 10642447,
+    "gzip": 3583272,
+    "brotli": 2974656
+  },
+  "standaloneHeadroom": {
+    "targetRatio": 0.85,
+    "status": "accepted-exception",
+    "exceptionAdr": "documents/adr/0003-standalone-budget-headroom.md",
+    "acceptedCeilingsMatch": true,
+    "attribution": {
+      "path": "reports/standalone-byte-attribution.json",
+      "artifactSha256": "0c858f60169dd8f518ed891fadecf4a631e6392d3364f0f82a8cdd73b41c3316",
+      "coverage": 1
+    }
+  }
+}

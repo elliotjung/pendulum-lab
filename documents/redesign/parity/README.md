@@ -1,6 +1,6 @@
 # S28 기능 동등성 심사
 
-S28 구현은 게시된 checkpoint에 보존되어 있으며, 최종 실행 인증은 진행 중이다. 최종 Chromium·Pixel5 검사는 44파일씩 560건, 합계 1,120건을 겹치지 않는 12묶음으로 실행한다. 첫 세 묶음 281건은 실제 통과했다. 추가 시각 변경과 시간 초과를 분리한 대상 재검증 8건도 통과했으며, 중단된 묶음과 남은 9묶음의 실행을 준비했다. 아직 전체 134행 인증이나 S28 완료·사용자 전환 승인을 부여하지 않는다. 최신 진행 기록은 `../stage-runs/S28-progress.md`와 실제 capture/report에서 확인한다.
+S28은 현재 소스에 결속한 134/134행 독립 인증과 기존/새 Chromium560+Pixel5에뮬레이션560=1120건을 통과했다. 인증 후 parity109/109, 최종 typecheck/lint/format 및13개 품질 검사와 standalone 실행도 통과했다. 사용자 review28·원격 완료 status·기본 앱 전환은 별도다. 최종 검토와 실행 범위는 `../stage-runs/S28-review.md`, 완료 권위는 원격 `status.json`에서 확인한다.
 
 ## 무엇을 심사하는가
 
@@ -16,7 +16,7 @@ S01의 파일 883개·의미 기능 118개·AST 관찰 6,825개를 각각 기록
 
 최종 증거는 실제 프로세스 종료 코드와 원시 runner report, source/helper 전후 SHA, 동결 production build 348파일 및 실제 export 바이트에 결속한다. 실패·skip·중복·누락·stale source·다른 build·변조된 첨부를 거부한다. 전체 단위 7,308건과 E2E helper/PNG 보완 뒤 현재 기능·보존 단위 724건은 각각 다른 실제 실행으로 기록한다.
 
-원본 runner 보고서·capture·첨부는 Git `-text`로 byte를 보존한다. 실패와 대체된 시도도 성공 기록으로 덮어쓰지 않는다. 초기 35 gap·99 unverified·0인증 판정은 당시의 역사적 기록이며 `evidence/extra-checks/historical/`과 progress에 보존한다. 최종 판정은 검증을 마친 현재 소스의 새 matrix를 생성한 뒤에만 갱신한다.
+원본 runner 보고서·capture·첨부는 Git `-text`로 byte를 보존한다. 실패와 대체된 시도도 성공 기록으로 덮어쓰지 않는다. 초기 35 gap·99 unverified·0인증 판정은 당시의 역사적 기록이며 `evidence/extra-checks/historical/`과 progress에 보존한다. 현재 matrix는 위 실제 실행과 독립 validator로134/134를 인증했다. 원래 실패 기록은 그대로 보존한다.
 
 `replay/README.md`에는 실제 생산 입력·스크립트·SHA manifest와 새 namespace에서 재실행하는 절차가 있다. fresh clone의 보관된 해시만으로 실행을 인증하지 않는다. 원래 348파일 build와 실행 경로가 없거나 현재 source가 달라지면 build·단위·브라우저 capture를 새로 만든다.
 

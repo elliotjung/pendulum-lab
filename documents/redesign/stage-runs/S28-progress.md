@@ -1,6 +1,6 @@
 # S28 — 저장·공유 migration과 기능 동등성 심사
 
-- 상태: in-progress / CP8 최종 source-bound 브라우저 검증 (2026-11-11)
+- 상태: candidate-complete / CP9 최종 실행 증거·사용자 검토 후보 (2026-12-15)
 - 시작일: 2026-11-05 (Asia/Seoul)
 - 기준 HEAD / fetched origin/codex/redesign: `b78cdae4ea8e707e70ecd5a454173507f60aca2a`
 - 작업 branch/upstream: `codex/redesign` / `origin/codex/redesign`; 시작 시 clean, ahead/behind 0/0.
@@ -302,3 +302,22 @@ S29 기본 app.html 전환, audience UI 제거, master merge, force push, releas
 - g06 r2는 59통과·1실패·33미실행이었다. 연구 DB 채택 클릭 완료 후0.368ms 만에 reload가 시작됐으며 저장 완료 상태를 기다리지 않았다. 제품의 완료 표시는 store.save와 IndexedDB tx.oncomplete 뒤에 나온다. 기존 첫 workspace 테스트처럼 이 표시를 기다리는 assertion 한 줄만 추가했다. trace가 transaction abort를 직접 기록한 것은 아니므로 제품 저장 결함으로 단정하지 않는다.
 - 현 소스 SHA `e44e7ca8ee343f80de95035e19ba317ef56a1648f94eb550d1271729174a0b5a`의 전체 workspace/연구DB 이전 10건(Chromium5+Pixel5 5)이99.930초 actual exit0/validtrue로 통과했다. skip/flaky/retry/runner error0, scoped ESLint/Prettier check 각각0이다. 저장 완료 후 재접속·전체 원문/typed 이미지 backup·취소·quota 복구·native 실행 목록을 검증했다. 제품 소스·build·원래 제한은 변경하지 않았다.
 - g04 r3와 g05의 실제93+93도 함께 보존한다. 유효한 본 검증은467건이고 남은653건은 R5의 실패 그룹 전체93건과 모바일560건이다. R5는 R4에서 g06의 새 capture/report/runName3필드만 바꾸며 이전 실패 기록은 유지한다. 상세는 `S28-CP8-W-workspace-commit-boundary.json`이다. 최종1120/134인증/최종품질/완료status push는 여전히 남아 있다. next28과 review28 미승인을 유지한다.
+
+- CP8-W `527e0c91a67e5bbb99a604995dd2a740f401b24c` 일반 push exit0/live exact match를 확인했다. R5 단일 실행을 시작했다. 변경된 E2E를 migration 정책 그룹이 함께 요구하므로, 이전 Chromium g04의93건은 R5 뒤 R6에서 새로 실행한다. 영향 없는 기존374건과 옛 소스의 실제93건 성공 기록은 구분한다. 정책과 원시 실패 증거를 변경하지 않는다.
+
+
+- R5의 새 Chromium g06은93/93(exit0/validtrue,10.7분), 모바일 g01/g02는각94/94로 통과했다. 모바일 g03은62통과·1timeout·30미실행으로중단했고 actual runner duration14697510.556ms(약4.1시간)가기록됐다. 같은 구간의45초 sleep호출은2821초후돌아왔다. 환경정지의근본원인은확정하지않으며원래30초제한과실패원문을보존한다. 원래g04정책의존성재검증과실패한모바일g03전체, 아직미실행mobile04..06을R7의새경로에서실행한다. 제품/test/config/정책을이오류때문에변경하지않는다.
+
+
+### CP9 — 최종 실행 증거 후보
+
+- 최종R8의12개 실제 그룹1120/1120(Chromium560+Pixel5 560),134/134 독립 인증과positive parity109/109(7파일)이통과했다. 기존13개 품질 검사와standalone 실제실행도모두exit0이다. 초기positive97통과/12pending은보존하고, 같은30초제한의단독109/109 새capture로재검증했다.
+- UI route148개는검토한실제callback의구체경로주석으로보완했다. 원래계획·validator·정책·rawcapture를고치지않았다. 원본2175개대조는2101동등/74명시변경/예상밖보호변경0, 두Desktop 전달본SHA일치다.
+- 전체7308/후속724/최종109는서로다른기록시점이다. 최종source차이는각19/8개검토테스트·14PNG에한정되고제품/native/build추가변경0이다.
+- 최종stagedsecret와cleanpreflight, 구현증거push 및별도완료status push를이어검증한다. last27/next28/active28과workflow승인[7,9,17,24]를유지한다. S29는시작하지않는다.
+
+### CP9 게시 직전 확인 (2026-12-15)
+
+- 재개 후 fetch한origin과HEAD는527e0c91a67e5bbb99a604995dd2a740f401b24c로일치했다. 기존증거와소스는보존했다. 원시검증로그의Git ignore누락을검사하고필요한정확한경로만포함했다.
+- stagedsecret전체재검사exit0/발견0. 1120브라우저·134행인증·109positive·13품질·standalone·2175원본보존의실제성공을검토보고서에결속했다. 원본실패자료는그대로다.
+- 구현증거commit/push후clean preflight28·plan·현재source-boundcertification을실행하고, 성공할때만별도의완료status commit/push를한다. review28승인과S29전환은아직없다.

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "pendulum-s28-runtime-backend-checkpoint/v1",
+  "stage": 28,
+  "checkpoint": "CP6-R",
+  "completion": false,
+  "scope": "Explicit independent native backend comparisons, not automatic replacement of the active solver or physical GPU/performance certification.",
+  "sourceSha256Basis": "Owned seven source/test paths normalized LF, checked before isolated Vite build and after browser run; not a whole-tree pre/post capture.",
+  "sources": [
+    {
+      "path": "src/product/adapters/physics/runtime-acceleration.ts",
+      "sha256": "2bc0196d8236b41a76853fc3d0d15f0555c2284e1782ead3a583c84102fbd47c"
+    },
+    {
+      "path": "src/product/adapters/physics/runtime-acceleration-client.ts",
+      "sha256": "3a8966e07b3441143823d37258a325ce9080db757c89ce70d27ac5d40150abc1"
+    },
+    {
+      "path": "src/product/adapters/physics/runtime-acceleration-worker-protocol.ts",
+      "sha256": "2dcdfd7a0debd97cc28e3675314d1be10f80f9d13933472e5a5497ad7316daf4"
+    },
+    {
+      "path": "src/product/adapters/physics/runtime-acceleration.worker.ts",
+      "sha256": "00921bb369e424b880193d27c48753d24a3de7066f2d8561f205324618f117cd"
+    },
+    {
+      "path": "src/product/lab/views/runtime-acceleration-panel.ts",
+      "sha256": "06a81858a44786b0efb25d37c35ccbc786c4f567c6827574a790cbe35cad4143"
+    },
+    {
+      "path": "tests/product/adapters/physics/runtime-acceleration.test.ts",
+      "sha256": "47bae266cb07906875d21a3610b4a997a9335ca917bc8dfaa7f12e177f552b58"
+    },
+    {
+      "path": "e2e/redesign/runtime-acceleration.spec.ts",
+      "sha256": "d865ef6ab62c1db04c0d594d0a4492c6b86816dd1326bf3d27e6b52fca4f1de8"
+    }
+  ],
+  "nativeSources": [
+    {
+      "path": "src/runtime/gpuEnsemble.ts",
+      "sha256": "629ed81de4fb943b279eb6608f7d11ced8741196b95be62d756104cf7361cb4b"
+    },
+    {
+      "path": "src/runtime/wasmEnsemble.ts",
+      "sha256": "becfbd7cc7d74cc68b5f93c46ed0a739cd77b79ab0ee39602a1e6fe203b675f6"
+    },
+    {
+      "path": "src/runtime/wasmNChain.ts",
+      "sha256": "53986480a257d8ceda3eddc2c2fafed31ee22fe434f28f6c2c29a01d9a62bead"
+    },
+    {
+      "path": "src/app/SimulationClock.ts",
+      "sha256": "774773472c1b0fcc66fffc307cc72e1c0781400da38fa49d837501a9fcb723d7"
+    },
+    {
+      "path": "tests/characterization/numerical-golden.fixture.json",
+      "sha256": "79d36988f19f22d4ce3d622081c20024de839a08a5a42145969a52273a4d5430"
+    }
+  ],
+  "unit": {
+    "report": "tmp/S28-runtime-finish-vitest.json",
+    "sha256": "7290b189cb1279458fc1af5ad913182e23b76bf51cae107bc340e83909b3ed95",
+    "passed": 51,
+    "failed": 0,
+    "runnerExitCode": 0,
+    "scope": "32 product adapter/client cases plus19 unchanged native GPU/Wasm tests; actualNodeWasm/SIMD, unavailable fallback, exact native arrays/statistics, transport4096 boundary and next-case precompute refusal, zero equilibrium signed-zero transport policy, errors/cancel/malformed/timeout"
+  },
+  "browser": {
+    "report": "tmp/S28-runtime-finish-playwright.json",
+    "sha256": "2262b4897727c70c34748ad824758866c5084dcaafa33c658af7f23f066a2d96",
+    "runnerExitCode": 0,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retries": 0,
+    "projects": [
+      "chromium",
+      "mobile-chrome"
+    ],
+    "annotations": [
+      {
+        "project": "chromium",
+        "case": "double: actual backend, independent native oracle, explicit fallback and cancellation",
+        "backend": "cpu",
+        "wasmBackend": "wasm",
+        "maxOracleAbsolute": 3.469446951953614e-18
+      },
+      {
+        "project": "chromium",
+        "case": "triple: actual backend, independent native oracle, explicit fallback and cancellation",
+        "backend": "wasm-simd",
+        "wasmBackend": "wasm-simd",
+        "maxOracleAbsolute": 0
+      },
+      {
+        "project": "chromium",
+        "case": "chain: actual backend, independent native oracle, explicit fallback and cancellation",
+        "backend": "wasm-simd",
+        "wasmBackend": "wasm-simd",
+        "maxOracleAbsolute": 0
+      },
+      {
+        "project": "chromium",
+        "case": "compound-double: actual backend, independent native oracle, explicit fallback and cancellation",
+        "backend": "unsupported-model",
+        "wasmBackend": "unsupported-model",
+        "maxOracleAbsolute": 0
+      },
+      {
+        "project": "mobile-chrome",
+        "case": "double: actual backend, independent native oracle, explicit fallback and cancellation",
+        "backend": "cpu",
+        "wasmBackend": "wasm",
+        "maxOracleAbsolute": 3.469446951953614e-18
+      },
+      {
+        "project": "mobile-chrome",
+        "case": "triple: actual backend, independent native oracle, explicit fallback and cancellation",
+        "backend": "wasm-simd",
+        "wasmBackend": "wasm-simd",
+        "maxOracleAbsolute": 0
+      },
+      {
+        "project": "mobile-chrome",
+        "case": "chain: actual backend, independent native oracle, explicit fallback and cancellation",
+        "backend": "wasm-simd",
+        "wasmBackend": "wasm-simd",
+        "maxOracleAbsolute": 0
+      },
+      {
+        "project": "mobile-chrome",
+        "case": "compound-double: actual backend, independent native oracle, explicit fallback and cancellation",
+        "backend": "unsupported-model",
+        "wasmBackend": "unsupported-model",
+        "maxOracleAbsolute": 0
+      }
+    ],
+    "maxNativeOracleAbsolute": 3.469446951953614e-18,
+    "limitations": [
+      "WebGPU requests returned actual CPU fallback in both tested projects; no physical GPU pass is asserted.",
+      "Wasm and wasm-simd identify the actual returned execution backend; SIMD N-chain remains promoted:false.",
+      "Browser downloads were read/asserted by Playwright; raw temporary download bytes were not separately retained.",
+      "Existing S01 numeric tolerances and native ensemble-statistics tolerances were unchanged."
+    ]
+  },
+  "checks": {
+    "isolatedProductionBuildExitCode": 0,
+    "ownedEslintExitCode": 0,
+    "lastWholeTypecheck": "exit2 only concurrent parity-certificate.ts typing diagnostics; no runtime diagnostics. Final whole gate remains pending."
+  },
+  "transport": {
+    "maxCompleteTapeScalarsPerBackend": 4096,
+    "signedZeroPolicy": "finite-json-zero/v1; cloned output representation and count/warning, no native buffer or original input mutation"
+  },
+  "build": {
+    "root": "tmp/S28-runtime-finish-dist-20261109-r1",
+    "files": 288,
+    "byteManifestSha256": "7090b6a5ca1fa8e4d82e003dc79b0e29123f43b85dda24931458ddda042d03a4"
+  },
+  "failureHistory": [
+    "Initial new transport-boundary test failed because a real native zero-equilibrium tape includes signed -0. Native diagnostic script observed16 signed zeros in one4096-scalar tape. This was fixed with explicit output JSON normalization and count, not by changing the native engine or dropping values.",
+    "The initial failing JSON report was overwritten by the final reruns; no preserved original-failure artifact hash is claimed."
+  ],
+  "remaining": [
+    "Separate actual physics-time/effective-budget and asynchronous clock transaction adapter",
+    "Final source-captured whole-suite/134-row certification and S28 status completion/review"
+  ]
+}

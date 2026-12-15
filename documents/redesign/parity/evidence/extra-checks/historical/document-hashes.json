@@ -1,0 +1,16 @@
+{
+  "schema": "pendulum-s28-historical-documents/v1",
+  "scope": "Exact initial documentation before current implementation/verification updates; historical claims are not final stage results.",
+  "files": [
+    {
+      "path": "documents/redesign/parity/evidence/extra-checks/historical/initial-parity-readme.md",
+      "bytes": 4526,
+      "sha256": "843613ae2761e33fb9fa9f82dce869e86220c7d0be035e374d3ef7615fd8950b"
+    },
+    {
+      "path": "documents/redesign/parity/evidence/extra-checks/historical/initial-compatibility-and-rollback.md",
+      "bytes": 13559,
+      "sha256": "301a414e77773ae40b23936721b6f9b6e39f23452ce5c546fe0f14a52b0a002b"
+    }
+  ]
+}

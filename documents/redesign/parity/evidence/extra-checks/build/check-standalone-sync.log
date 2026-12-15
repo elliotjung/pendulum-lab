@@ -1,0 +1,7 @@
+
+> @elliotjung/pendulum-lab@10.36.0 check:standalone-sync
+> tsx scripts/check-standalone-sync.ts
+
+standalone-sync check FAILED: generated hashes differ from standalone-manifest.json.
+Run `npm run build:standalone && npm run standalone:manifest`, review the release artifact, and commit the compact manifest.
+

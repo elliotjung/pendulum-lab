@@ -51,8 +51,12 @@ describe('S28 exhaustive preservation and actual source-bound facets', () => {
     expect(audit.summary.unverifiedRows + audit.summary.verifiedExecutableRows).toBe(134);
     expect(audit.executable.every((row) => row.catalogId !== null)).toBe(true);
   });
-  it('keeps changed clock/copier bytes separate from tested exception coverage and added AST observations', () => {
-    for (const file of ['src/app/SimulationClock.ts', 'scripts/copy-legacy-assets.mjs']) {
+  it('keeps changed native/tool bytes separate from tested exception coverage and added AST observations', () => {
+    for (const file of [
+      'src/app/SimulationClock.ts',
+      'scripts/copy-legacy-assets.mjs',
+      'scripts/public-vitest-report.mjs'
+    ]) {
       const row = audit.files.find((item) => item.path === file)!;
       const exception = audit.preservation.entries.find((item) => item.path === file)!;
       expect(exception, file).toBeDefined();
@@ -119,8 +123,8 @@ describe('S28 exhaustive preservation and actual source-bound facets', () => {
     invented.executable[0]!.candidateRoute = './next.html#/invented';
     expect(validateParityAudit(invented, audit).join('\n')).toContain('audit rows: executable');
     const summary = copy();
-    summary.summary.parityPercent = 100;
-    summary.summary.cutoverAllowed = true;
+    summary.summary.parityPercent = audit.summary.parityPercent === 100 ? 0 : 100;
+    summary.summary.cutoverAllowed = !audit.summary.cutoverAllowed;
     expect(validateParityAudit(summary, audit).join('\n')).toContain('audit field: summary');
     expect(certificationErrors(summary).join('\n')).toContain('Unsupported cutover/parity claim');
   });

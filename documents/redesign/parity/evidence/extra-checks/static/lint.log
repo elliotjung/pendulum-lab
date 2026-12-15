@@ -1,0 +1,13 @@
+
+> @elliotjung/pendulum-lab@10.36.0 lint
+> npm run lint:policy && npm run lint:eslint
+
+
+> @elliotjung/pendulum-lab@10.36.0 lint:policy
+> tsx scripts/lint-source.ts
+
+Source lint passed (1576 files scanned, 0 root worker bundles).
+
+> @elliotjung/pendulum-lab@10.36.0 lint:eslint
+> eslint src scripts tests e2e --max-warnings 0
+

@@ -1,0 +1,6 @@
+
+> @elliotjung/pendulum-lab@10.36.0 audit:markdown-assets
+> tsx scripts/audit-markdown-assets.ts
+
+Markdown local-link audit passed (171 files, 372 references).
+

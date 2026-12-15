@@ -1,0 +1,18 @@
+# figure=Actual theta1
+# theme=light
+# caption= · 기록 시계열 · run run-7a4e6676-4996-4a3f-96ea-3d4d99560bf4
+# project=project-4674dcac-8800-4f78-bcbf-b5b48dfcf117
+# run=run-7a4e6676-4996-4a3f-96ea-3d4d99560bf4
+# artifact=artifact-43e37b4e9a0c7a2cda13c554-1
+# source_sha256=43e37b4e9a0c7a2cda13c55442c1742cc3ac359460216289e98058533af8ae6d
+# x_axis=축 [s]
+# y_axis=theta1 [rad]
+# sample_count=5
+# reduction=none
+# uncertainty=not-estimated; err=0 is not measured zero uncertainty
+x,y,err
+0,1.2,0
+0.01,1.1994799965002358,0
+0.02,1.1979195872444495,0
+0.03,1.19531757744142,0
+0.04,1.1916719810128569,0

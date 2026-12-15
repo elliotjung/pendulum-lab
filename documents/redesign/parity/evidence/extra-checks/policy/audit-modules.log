@@ -1,0 +1,5 @@
+
+> @elliotjung/pendulum-lab@10.36.0 audit:modules
+> tsx scripts/audit-module-size.ts
+
+module-size audit passed (932 source files, 0 known large-module ratchets).

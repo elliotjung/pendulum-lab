@@ -1,0 +1,245 @@
+{
+  "schema": "pendulum-legacy-link-compatibility/v1",
+  "sourceText": "?tab=lab&th1=0.125&workflowStep=measure&ensembleCount=2",
+  "sourceKind": "legacy-url",
+  "sourceVersion": "legacy-query/v1",
+  "decoded": {
+    "tab": "lab",
+    "th1": "0.125",
+    "workflowStep": "measure",
+    "ensembleCount": "2"
+  },
+  "resolved": {
+    "values": {
+      "th1": 0.125
+    },
+    "system": null,
+    "method": null,
+    "tab": "lab",
+    "baseExperiment": {
+      "schema": "pendulum-experiment/v1",
+      "systemId": "system:double",
+      "modelVersion": "planar-model-v1",
+      "parameters": {
+        "m1": {
+          "kind": "scalar",
+          "value": 1,
+          "unit": "kg"
+        },
+        "m2": {
+          "kind": "scalar",
+          "value": 1,
+          "unit": "kg"
+        },
+        "l1": {
+          "kind": "scalar",
+          "value": 1,
+          "unit": "m"
+        },
+        "l2": {
+          "kind": "scalar",
+          "value": 1,
+          "unit": "m"
+        },
+        "g": {
+          "kind": "scalar",
+          "value": 9.81,
+          "unit": "m/s^2"
+        },
+        "gamma": {
+          "kind": "scalar",
+          "value": 0,
+          "unit": "kg*m^2/s"
+        }
+      },
+      "initialConditions": {
+        "theta1": {
+          "kind": "scalar",
+          "value": 1.2,
+          "unit": "rad"
+        },
+        "theta2": {
+          "kind": "scalar",
+          "value": 0.6,
+          "unit": "rad"
+        },
+        "omega1": {
+          "kind": "scalar",
+          "value": 0,
+          "unit": "rad/s"
+        },
+        "omega2": {
+          "kind": "scalar",
+          "value": 0,
+          "unit": "rad/s"
+        }
+      },
+      "integrator": {
+        "kind": "selectable",
+        "id": "integrator:rk4",
+        "version": "planar-integrator-v1",
+        "settings": {}
+      },
+      "runtime": {
+        "domain": "time",
+        "start": {
+          "value": 0,
+          "unit": "s"
+        },
+        "duration": {
+          "value": 10,
+          "unit": "s"
+        },
+        "step": {
+          "value": 0.002,
+          "unit": "s"
+        },
+        "sampleEvery": 1
+      },
+      "analyses": []
+    }
+  },
+  "canonical": {
+    "schema": "pendulum-experiment/v1",
+    "systemId": "system:double",
+    "modelVersion": "planar-model-v1",
+    "parameters": {
+      "m1": {
+        "kind": "scalar",
+        "value": 1,
+        "unit": "kg"
+      },
+      "m2": {
+        "kind": "scalar",
+        "value": 1,
+        "unit": "kg"
+      },
+      "l1": {
+        "kind": "scalar",
+        "value": 1,
+        "unit": "m"
+      },
+      "l2": {
+        "kind": "scalar",
+        "value": 1,
+        "unit": "m"
+      },
+      "g": {
+        "kind": "scalar",
+        "value": 9.81,
+        "unit": "m/s^2"
+      },
+      "gamma": {
+        "kind": "scalar",
+        "value": 0,
+        "unit": "kg*m^2/s"
+      }
+    },
+    "initialConditions": {
+      "theta1": {
+        "kind": "scalar",
+        "value": 0.125,
+        "unit": "rad"
+      },
+      "theta2": {
+        "kind": "scalar",
+        "value": 0.6,
+        "unit": "rad"
+      },
+      "omega1": {
+        "kind": "scalar",
+        "value": 0,
+        "unit": "rad/s"
+      },
+      "omega2": {
+        "kind": "scalar",
+        "value": 0,
+        "unit": "rad/s"
+      }
+    },
+    "integrator": {
+      "kind": "selectable",
+      "id": "integrator:rk4",
+      "version": "planar-integrator-v1",
+      "settings": {}
+    },
+    "runtime": {
+      "domain": "time",
+      "start": {
+        "value": 0,
+        "unit": "s"
+      },
+      "duration": {
+        "value": 0.02,
+        "unit": "s"
+      },
+      "step": {
+        "value": 0.002,
+        "unit": "s"
+      },
+      "sampleEvery": 1
+    },
+    "analyses": [],
+    "provenance": {
+      "createdByVersion": "legacy-links-v1",
+      "source": {
+        "kind": "import",
+        "id": "legacy-v1-8abbc0de-55-base-f775402e2571349d"
+      },
+      "parentExperimentIds": []
+    }
+  },
+  "fieldMappings": [
+    {
+      "sourcePath": "$.query.th1",
+      "targetPath": "$.canonical.initialConditions.theta1",
+      "transform": "rad, independent of angleUnit display preference"
+    }
+  ],
+  "declaredDefaults": [
+    {
+      "path": "$.canonical.runtime.start",
+      "value": 0,
+      "origin": "Legacy setup URL starts a new run at t=0; no previous runtime clock was serialized."
+    }
+  ],
+  "inheritedFromBase": [
+    "$.parameters.m1",
+    "$.parameters.m2",
+    "$.parameters.l1",
+    "$.parameters.l2",
+    "$.parameters.g",
+    "$.parameters.gamma",
+    "$.initialConditions.theta2",
+    "$.initialConditions.omega1",
+    "$.initialConditions.omega2",
+    "$.runtime.sampleEvery",
+    "$.analyses",
+    "$.runtime.step",
+    "$.integrator"
+  ],
+  "transferRequirements": [
+    {
+      "kind": "navigation",
+      "sourcePaths": [
+        "$.query.tab"
+      ],
+      "message": "기존 목적 tab=lab를 새 분석/학습/연구 view의 실제 동작에 연결해야 합니다. 명시적 tab이 Landing goal보다 우선합니다."
+    },
+    {
+      "kind": "workflow",
+      "sourcePaths": [
+        "$.query.workflowStep"
+      ],
+      "message": "기존 실험 goal·workflow 단계와 trajectoryStage를 실제 workflow에 전달해야 합니다."
+    },
+    {
+      "kind": "ensemble",
+      "sourcePaths": [
+        "$.query.ensembleCount"
+      ],
+      "message": "근접 궤적 생성 규칙과 개수·정확한 epsilon·seed를 ensemble consumer에 전달해야 합니다."
+    }
+  ],
+  "decoderDiagnostics": []
+}

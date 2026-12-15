@@ -5,8 +5,8 @@
     {
       "name": "s28-bind-final-certificates.ts",
       "source": "tmp/s28-bind-final-certificates.ts",
-      "sha256": "81eda60e8c61956589fe215d82447f1dee60e99abe6ccf8e2b237338df41a0e6",
-      "bytes": 20488
+      "sha256": "1ca6212215eefb4e50fb6924d77dce019b205a593957ae05496920fd8766806c",
+      "bytes": 22827
     },
     {
       "name": "s28-source-closure.cjs",
@@ -91,6 +91,30 @@
       "source": "tmp/S28-final-browser-capture-plan-r5.json",
       "sha256": "55e008e933bac8e53a45282f17cc55ccf2d4a573b1910c904c8953165d4009bb",
       "bytes": 307402
+    },
+    {
+      "name": "S28-final-browser-capture-plan-r6.json",
+      "source": "tmp/S28-final-browser-capture-plan-r6.json",
+      "sha256": "7fdfad6a645c64ac65462926ac46d7300fa26ff25fc915643a41f1e33a80f5b9",
+      "bytes": 307402
+    },
+    {
+      "name": "S28-final-browser-capture-plan-r7.json",
+      "source": "tmp/S28-final-browser-capture-plan-r7.json",
+      "sha256": "04e381679cb5ba0845be189d7ebaac6cde790239d3d0b6dc3b063d168f7c31be",
+      "bytes": 307411
+    },
+    {
+      "name": "S28-final-browser-capture-plan-r8.json",
+      "source": "tmp/S28-final-browser-capture-plan-r8.json",
+      "sha256": "f057da39db2ba3b7915b7953cfa9bea80c563cd3c9673b7062522f85e053e169",
+      "bytes": 307411
+    },
+    {
+      "name": "S28-ui-route-overlay-20261117.json",
+      "source": "tmp/S28-ui-route-overlay-20261117.json",
+      "sha256": "b52514118d64fe1dbc50fbbbce30f3f00c54158ef6b60cf1c135cdca516660bc",
+      "bytes": 157319
     }
   ]
 }

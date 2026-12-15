@@ -1,0 +1,56 @@
+{
+  "schema": "pendulum-s28-readonly-network-failure-record/v1",
+  "readOnly": true,
+  "report": {
+    "path": "documents/redesign/parity/evidence/final-browser-chromium-g04-r4.report.json",
+    "sha256": "bfba3d71a5999ea440d39c4131672825e6f2d98cf03acbf5944a36952dfc7f68"
+  },
+  "capture": {
+    "path": "documents/redesign/parity/evidence/final-browser-chromium-g04-r4.capture.json",
+    "sha256": "dccbac2b3e67b6558a489c70839818149bcbb5d2b24681c647c3e85c795f3112"
+  },
+  "log": {
+    "path": "tmp/S28-final-chromium-g04-r4-20261116.log",
+    "sha256": "d74c7ad2001a75d2b070a2d884ccddfc0f0e7b1b432dc0238f2e202186f715e1"
+  },
+  "actualRunStats": {
+    "startTime": "2026-11-16T10:01:10.961Z",
+    "duration": 48298696.706,
+    "expected": 5,
+    "skipped": 87,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "failedCases": [
+    {
+      "file": "e2e/redesign/core-diagnostics.spec.ts",
+      "title": "loads the diagnostic chunk only on demand and ignores a late load after route disposal",
+      "project": "chromium",
+      "actualStatus": "timedOut",
+      "actualDurationMs": 5512194,
+      "startTime": "2026-11-16T10:01:52.205Z",
+      "actualFailureMessage": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "networkSuspendedOccurrencesInFailureMessage": 0,
+      "allActualErrorMessages": [
+        "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.lab-library')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.lab-library')\u001b[22m\n\n\n  90 |     await page.getByRole('link', { name: '시스템 라이브러리', exact: true }).click();\n  91 |     release();\n> 92 |     await expect(page.locator('.lab-library')).toBeVisible();\n     |                                                ^\n  93 |     await expect(page.locator('#core-diagnostics')).toHaveCount(0);\n  94 |     await expect.poll(() => requested.some((url) => url.includes('diagnostics-panel'))).toBe(true);\n  95 |   });\n    at C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\e2e\\redesign\\core-diagnostics.spec.ts:92:48",
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  67 |     });\n  68 |   });\n> 69 |   test.afterEach(async ({ page }) => expect(errors.get(page)).toEqual([]));\n     |                                                               ^\n  70 |\n  71 |   test('loads the diagnostic chunk only on demand and ignores a late load after route disposal', async ({ page }) => {\n  72 |     const requested: string[] = [];\n    at C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\e2e\\redesign\\core-diagnostics.spec.ts:69:63"
+      ],
+      "networkSuspendedOccurrencesAcrossAllActualErrorMessages": 8
+    }
+  ],
+  "rawLogLinesContainingNetworkSuspended": [
+    "    +   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",",
+    "    +   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",",
+    "    +   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",",
+    "    +   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",",
+    "    +   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",",
+    "    +   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",",
+    "    +   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\",",
+    "    +   \"Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED\","
+  ],
+  "interpretation": "Actual raw failure explicitly reports ERR_NETWORK_IO_SUSPENDED. This records the observed browser/network error; no product implementation cause or host mechanism is inferred, and no source/assertion/timeout change is made.",
+  "testsRun": 0,
+  "sourceChanges": 0,
+  "rawLogNetworkSuspendedOccurrences": 8
+}

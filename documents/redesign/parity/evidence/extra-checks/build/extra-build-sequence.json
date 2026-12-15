@@ -1,0 +1,56 @@
+{
+  "schema": "pendulum-s28-release-sequence/v1",
+  "phase": "builds",
+  "inspectedHead": "d3f6fc86767d35c37bf246bc0ad0f5e479a7b011",
+  "records": [
+    {
+      "label": "build-lib",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build:lib"
+      ],
+      "startedAtUtc": "2026-11-10T01:28:08.6329556Z",
+      "endedAtUtc": "2026-11-10T01:28:15.8089076Z",
+      "exitCode": 0,
+      "log": "tmp/S28-release-builds-20261110-r1-build-lib.log",
+      "logSha256": "09143b79ecc55c9f76138ef0a1861b4ecfff9a58a3d3091a94847f50d68dcbb1",
+      "stdoutSha256": "0f7f39da2f33aec974aba81f9df3c4f3d3774c8d334d06eb7e044db46aa81d11",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-standalone",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build:standalone"
+      ],
+      "startedAtUtc": "2026-11-10T01:28:16.0520241Z",
+      "endedAtUtc": "2026-11-10T01:28:21.4530244Z",
+      "exitCode": 0,
+      "log": "tmp/S28-release-builds-20261110-r1-build-standalone.log",
+      "logSha256": "813e7b127781352245ccabc6419b2c777676823964da9f09f452c69383699d1b",
+      "stdoutSha256": "6e0c6a40a063c97dbf452dc9ca28704a6c9f947f3b386c0122a47b076788e87e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "check-standalone-sync",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "check:standalone-sync"
+      ],
+      "startedAtUtc": "2026-11-10T01:28:26.6982130Z",
+      "endedAtUtc": "2026-11-10T01:28:27.6746852Z",
+      "exitCode": 1,
+      "log": "tmp/S28-release-builds-20261110-r1-check-standalone-sync.log",
+      "logSha256": "ac65f4c088ab6105abf322ed5e1fb7c3d0167acfbe4aa72a855e8f99268a9b64",
+      "stdoutSha256": "8fd00c8d51d28c4d146afc4a95b8bef205a4f22f2ae94aac4a0586c302571090",
+      "stderrSha256": "50bcfc168c9d68447e9621188765b6aff41dc43126145eb0f19d393c4779dd5e"
+    }
+  ],
+  "complete": false
+}

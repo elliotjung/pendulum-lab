@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "pendulum-s28-structure-native-checkpoint/v1",
+  "stage": 28,
+  "checkpoint": "CP3-T",
+  "completion": false,
+  "scope": "Actual native energyDriftProfile for conservative double/compound/triple/planar-chain, guarded against unaccepted native steps; separate actual canonicalRhs, implicitMidpointCanonical, canonicalStepThetaOmega and independent shared-fixed-RK4 coordinate comparison for pointmass double.",
+  "sourceSha256Basis": "UTF8 text with CRLF normalized to LF",
+  "sources": [
+    {
+      "path": "src/product/adapters/physics/structure-diagnostics.ts",
+      "sha256": "26d2cfbb8cdd14ab81dfe275770ef1c3d062fb22c4414c22ea99b050d25379e6"
+    },
+    {
+      "path": "src/product/adapters/physics/structure-diagnostics-worker-protocol.ts",
+      "sha256": "a15c8068f1e0f1c821e79e2c6f97dbb9b3c75698c08355d82024bfd46567d6d1"
+    },
+    {
+      "path": "src/product/adapters/physics/structure-diagnostics.worker.ts",
+      "sha256": "051b25a453100c92ad1374634d45e2b9fca108571f8a7257c28ab858519d5c15"
+    },
+    {
+      "path": "src/product/adapters/physics/structure-diagnostics-client.ts",
+      "sha256": "238050de5c41a388186c78aba82dc97a19469de98df1167a6658c5222488914b"
+    },
+    {
+      "path": "src/product/lab/views/structure-diagnostics-panel.ts",
+      "sha256": "97094f2a66d95cbeb3a147916b11593562070f406781c2d742d8a21900f8a734"
+    },
+    {
+      "path": "tests/product/adapters/physics/structure-diagnostics.test.ts",
+      "sha256": "79c87dccc32111ca8ef425eb9480514ed3b756c4cc5dd3b5edf061484dd4d9fd"
+    },
+    {
+      "path": "e2e/redesign/structure-diagnostics.spec.ts",
+      "sha256": "a3bc9cb1cbef3b979d2b72da7d5dd8368ff4a27428bd436e75dada9637c0515f"
+    }
+  ],
+  "preservedNativeSources": [
+    {
+      "path": "src/research/structurePreservation.ts",
+      "sha256": "e4a2e17b75f5353aa5ea74abe9623285d6bfe0c282b9135751dae5b67c3b76c4"
+    },
+    {
+      "path": "src/physics/canonical.ts",
+      "sha256": "5bc27587bc6f3e1296f7ed762a7784ca56285fe4f73e4a6791a17370c8e8a842"
+    },
+    {
+      "path": "src/validation/formulationEquivalence.ts",
+      "sha256": "8b24c3fc29d62944fc0be00b87da1a297b957bf61fa61bf5e11fe3ae71080554"
+    },
+    {
+      "path": "src/physics/integrators.ts",
+      "sha256": "4d5fc4ea4630f66e0b8ceec8eb6a5c73cb80f05f9e760ccef6ebd08d31a8c5ed"
+    }
+  ],
+  "numericalContract": {
+    "energy": "Exact unchanged raw native step policy, previousError, explicit tolerance and native profile. Conservative gamma0; integer horizon/dt divisible by samples; bounded weighted work. Raw preflight performs no retry and refuses rejected/nonfinite steps before the native profile.",
+    "rejectionEvidence": "The actual native compound hmidpoint fixture rejects its first step at dt.05/tolerance1e-15; unchanged native profile returns three zero drift samples from repeated source states. Product wrapper refuses this result; source remains unchanged.",
+    "canonical": "Native midpoint explicit tolerance/maxIterations, native thetaOmega wrapper retains its own defaults1e-10/12. Both must report converged finite. Coordinate comparison separately retains shared-fixed-RK4 native policy and tolerance.",
+    "independent": "All diagnostics use detached current applied initial conditions. Source method/runtime/state/time are never changed. Finite-time drift does not certify symplecticity; coordinate comparison does not certify canonical midpoint trajectory agreement."
+  },
+  "unit": {
+    "command": "npx vitest run tests/product/adapters/physics/structure-diagnostics.test.ts --reporter=json --outputFile=tmp/S28-structure-vitest.json",
+    "report": {
+      "path": "tmp/S28-structure-vitest.json",
+      "bytes": 42372,
+      "sha256": "c63cc26f34ce5c6feb09418ad5103fcf31beeb28908481b684599bdb707e3806"
+    },
+    "passed": 96,
+    "failed": 0,
+    "assertions": [
+      "Four systems times16 exact aliases match native full EnergyDriftProfile bit-for-bit, including exact times, classification and metadata.",
+      "Native canonical trio and full native RK4 coordinate comparison match exactly; actual nonconvergence and unsupported/damped scopes refuse without partial artifacts.",
+      "Strict sample/work/settings bounds, accessor rejection, exact provenance, single completion, termination on success/error/messageerror/timeout/dispose and late-result suppression."
+    ]
+  },
+  "build": {
+    "command": "npx vite build --outDir tmp/s28-structure-dist",
+    "outcome": "exit0",
+    "transformedModules": 927,
+    "root": "tmp/s28-structure-dist",
+    "files": 283,
+    "manifest": {
+      "path": "tmp/S28-structure-build-manifest.json",
+      "bytes": 46325,
+      "sha256": "f6b8bdd5555dde3a96d466fda2ec1c9279314757a5b0dc923a55b272e7de5b90"
+    },
+    "aggregateSha256": "e5940b0ea1d86561ef602a91c66ab25cffd2b01937c8b212b202c1e4c3893930",
+    "selectedAssets": [
+      {
+        "path": "assets/chain-lab-Bcnp_PPx.css",
+        "bytes": 975,
+        "sha256": "f84107281fc0e1a78ca29c9f8b66695e1845b3a4495273655b2a3af0720b7dcd"
+      },
+      {
+        "path": "assets/chain-lab-C2CE4Sea.js",
+        "bytes": 34027,
+        "sha256": "42f944dbfe911e0640b5d64151da2f1d6465f91b459ad99a11d7c459697dc89a"
+      },
+      {
+        "path": "assets/core-lab-C-VJTuU9.js",
+        "bytes": 37877,
+        "sha256": "7b778e0f312c39fd4aca0737f2a1a3708b3150aab5f094946458bfe7626f7941"
+      },
+      {
+        "path": "assets/structure-diagnostics-panel-DgboWhy4.js",
+        "bytes": 37906,
+        "sha256": "2621059e2d1a9dd83e0d5813528ceb8ce10cc5f604b75d9078880dd7137dcf49"
+      },
+      {
+        "path": "assets/structure-diagnostics.worker-DMQQip_m.js",
+        "bytes": 224996,
+        "sha256": "28cbfd9dd25aa3d68a145619da039b215754652967612620e998731ca8f4a57f"
+      },
+      {
+        "path": "next.html",
+        "bytes": 1218,
+        "sha256": "4f9dbbc193c1c8d13f404720215c1b4b7b72db5adb3577496412a49e1cf225be"
+      }
+    ],
+    "binding": "Five new production diagnostic files were frozen before final isolated build/run. Core/chain integration mounts were present in served build. Later parallel source changes outside this scope are not certified; manifest identifies exact served bytes."
+  },
+  "browser": {
+    "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:5177 PLAYWRIGHT_PORT=5177 PLAYWRIGHT_USE_PREVIEW=1 npx playwright test e2e/redesign/structure-diagnostics.spec.ts --config tmp/s28-playwright-no-video.config.ts --project=chromium --project=mobile-chrome --workers=1 --retries=0 --reporter=list,json --output tmp/S28-structure-browser-final-results",
+    "report": {
+      "path": "tmp/S28-structure-playwright-final.json",
+      "bytes": 18772,
+      "sha256": "ca03a2571671d99c8850b0d252f4204c3b97acd0615a1b618979238be980b2f5"
+    },
+    "tests": 8,
+    "passed": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "startTime": "2026-11-08T14:50:51.135Z",
+    "durationMs": 140500.074,
+    "byProject": {
+      "chromium": 4,
+      "mobile-chrome": 4
+    },
+    "assertions": [
+      "Four real free-Lab routes execute independent diagnostic in production worker, download full profile and compare all native fields using unchanged S01 bound; method/settings/source remain exact.",
+      "Double actual canonical trio and shared-RK4 output compare to native functions; one-iteration nonconvergence preserves prior full artifact; other models explicitly refuse canonical relabeling.",
+      "Actual worker start+immediate cancellation retains last full energy download; source canonical download remains byte-identical and main time0.",
+      "Axe WCAG audit and no horizontal overflow in every route/project."
+    ],
+    "numericTolerance": {
+      "absolute": 1e-11,
+      "relative": 1e-10
+    },
+    "measuredMaximumEnergyAbsolute": 0,
+    "measuredMaximumCanonicalAbsolute": 0,
+    "runnerConfiguration": {
+      "workers": 1,
+      "retries": 0,
+      "perTestTimeoutMs": 30000,
+      "expectTimeoutMs": 5000,
+      "screenshotThreshold": 0.2,
+      "maxDiffPixels": 100,
+      "snapshotsUpdated": false,
+      "onlyOverride": "Diagnostic video disabled by existing task-local wrapper. Original projects/assertions/trace/failure screenshots retained."
+    }
+  },
+  "checks": {
+    "wholeTypecheck": "exit0 before final wrapping-class-only fix",
+    "targetEslint": "exit0",
+    "targetPrettier": "exit0"
+  },
+  "runnerSources": [
+    {
+      "path": "tests/characterization/numerical-golden.fixture.json",
+      "sha256": "79d36988f19f22d4ce3d622081c20024de839a08a5a42145969a52273a4d5430"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "a58c9ddb4fb2c7bfe47b512f2aee23a873a4054207b5d7b50ba5807b42655819"
+    },
+    {
+      "path": "tmp/s28-playwright-no-video.config.ts",
+      "sha256": "041c9f3640153c0e4e120bf86b419aa6c822710d4d688d2b39eb54f3fcfe763c"
+    }
+  ],
+  "runtime": {
+    "node": "v26.3.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "initialFailureHistory": [
+    {
+      "kind": "new-panel-layout",
+      "detail": "Initial desktop double completed native numerical comparisons but failed unchanged width assertion; mobile double long pre output caused intrinsic width overflow and download timeout. Interrupted initial run, applied existing core-result-json wrap/overflow style to the two new result outputs, rebuilt and repeated all8 unchanged cases.",
+      "failureContexts": [
+        {
+          "path": "tmp/S28-structure-browser-results/redesign-structure-diagnos-0ad62-and-guarded-canonical-scope-mobile-chrome/error-context.md",
+          "bytes": 18764,
+          "sha256": "1be0224a6e9108b266e321445fde5e7363ef569f30f743f89f6041c830a0c2e9"
+        },
+        {
+          "path": "tmp/S28-structure-browser-results/redesign-structure-diagnos-f8810-and-guarded-canonical-scope-chromium/error-context.md",
+          "bytes": 19329,
+          "sha256": "0a8c8380b6720edc177126a45677dbc8b85d7efffa44c2fe877068f962a81d06"
+        },
+        {
+          "path": "tmp/S28-structure-browser-results/redesign-structure-diagnos-f8810-and-guarded-canonical-scope-mobile-chrome/error-context.md",
+          "bytes": 18734,
+          "sha256": "789b988600f3a8563e420e3eda4627e9acf32bec6a4b26360ab1b97567c6b0b9"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This is a bounded independent diagnostic; no long-time stability, symplecticity theorem, adaptive time-control claim or chaotic trajectory identity is certified.",
+    "Pixel5 is emulation. No physical device, full-suite, human scientific review or S28 completion is claimed."
+  ]
+}

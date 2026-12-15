@@ -1,0 +1,9 @@
+{
+  "schema": "pendulum-s28-local-git-adjustment/v1",
+  "repository": "C:/Users/junge/Desktop/pendulum_lab_modular",
+  "key": "core.longpaths",
+  "previousLocalValuePresent": false,
+  "previousLocalValue": null,
+  "currentLocalValue": "true",
+  "reason": "Actual Git add failed on unmodified raw Playwright attachment paths. Repository-local support preserves report bytes and enables normal Git/preflight operations; global configuration unchanged."
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "pendulum-s28-security-sequence/v1",
+  "baselineCommit": "b78cdae4ea8e707e70ecd5a454173507f60aca2a",
+  "records": [
+    {
+      "label": "baseline-package-json",
+      "args": [
+        "show",
+        "b78cdae4ea8e707e70ecd5a454173507f60aca2a:package.json"
+      ],
+      "cwd": "",
+      "startedAt": "2026-11-10T01:14:41.902Z",
+      "endedAt": "2026-11-10T01:14:42.093Z",
+      "exitCode": 0,
+      "stdoutSha256": "3ad089bc0454a905f36fbf2f833c6643be4be62b8ce1c118ebad49eedc49d791",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "baseline-package-lock-json",
+      "args": [
+        "show",
+        "b78cdae4ea8e707e70ecd5a454173507f60aca2a:package-lock.json"
+      ],
+      "cwd": "",
+      "startedAt": "2026-11-10T01:14:42.095Z",
+      "endedAt": "2026-11-10T01:14:42.283Z",
+      "exitCode": 0,
+      "stdoutSha256": "c19b38e230056a32b42bc9189720031accb0c214ccee7fa7c590578936ba0d33",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "base-sbom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "sbom",
+        "--package-lock-only",
+        "--sbom-format",
+        "cyclonedx"
+      ],
+      "cwd": "tmp\\S28-release-security-20261110-r1\\base",
+      "startedAt": "2026-11-10T01:14:42.284Z",
+      "endedAt": "2026-11-10T01:14:43.638Z",
+      "exitCode": 0,
+      "stdoutSha256": "b40a3a492358d8705ac5fda2ed74cfae573a33a36f5c6ed51c42be3808b73637",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "base-audit",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "audit",
+        "--package-lock-only",
+        "--json",
+        "--registry=https://registry.npmjs.org"
+      ],
+      "cwd": "tmp\\S28-release-security-20261110-r1\\base",
+      "startedAt": "2026-11-10T01:14:43.641Z",
+      "endedAt": "2026-11-10T01:15:42.274Z",
+      "exitCode": 1,
+      "stdoutSha256": "918bb7b3efd93a4543b3d57762f682c2e3eb741b80c9a10b1174e004c5d28488",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "head-sbom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "sbom",
+        "--package-lock-only",
+        "--sbom-format",
+        "cyclonedx"
+      ],
+      "cwd": "",
+      "startedAt": "2026-11-10T01:15:42.278Z",
+      "endedAt": "2026-11-10T01:15:49.117Z",
+      "exitCode": 0,
+      "stdoutSha256": "c00814739b7959aaad6993bd50eae532e857d0a13041e93806a47cfb63751d75",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "head-audit",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "audit",
+        "--package-lock-only",
+        "--json",
+        "--registry=https://registry.npmjs.org"
+      ],
+      "cwd": "",
+      "startedAt": "2026-11-10T01:15:49.122Z",
+      "endedAt": "2026-11-10T01:15:52.230Z",
+      "exitCode": 1,
+      "stdoutSha256": "8623864499c4981af0ac809a10aa3ad9a3a224e33d1db832dd69f06ab0b92c1b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "sbom-diff-gate",
+      "args": [
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\node_modules\\tsx\\dist\\cli.mjs",
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\scripts\\sbom-diff.ts",
+        "--base-sbom",
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\S28-release-security-20261110-r1\\base-sbom.json",
+        "--head-sbom",
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\S28-release-security-20261110-r1\\head-sbom.json",
+        "--base-audit",
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\S28-release-security-20261110-r1\\base-audit.json",
+        "--head-audit",
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\S28-release-security-20261110-r1\\head-audit.json",
+        "--output",
+        "C:\\Users\\junge\\Desktop\\pendulum_lab_modular\\tmp\\S28-release-security-20261110-r1\\sbom-diff.md"
+      ],
+      "cwd": "",
+      "startedAt": "2026-11-10T01:15:52.234Z",
+      "endedAt": "2026-11-10T01:15:53.077Z",
+      "exitCode": 1,
+      "stdoutSha256": "5da469281c77e1a52a3e9da73bc5c90f1e2ef0bc95d54a252176cbd46df9486b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

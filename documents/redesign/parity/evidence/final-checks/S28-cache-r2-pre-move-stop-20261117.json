@@ -1,0 +1,10 @@
+{
+  "schema": "pendulum-s28-task-helper-stop/v1",
+  "taskPid": 3180,
+  "exactTaskScript": "tmp/s28-archive-failed-caches-20261117-r2.ps1",
+  "reason": "Stopped task-owned read-only prehash phase before any archive directory, prepared manifest or Move-Item occurred; replace redundant per-file filesystem ancestor checks with equivalent bounded/tree validation.",
+  "observedAtUtc": "2026-11-17T00:39:54.5819089Z",
+  "archiveDirectoryCreated": false,
+  "sourceCacheDirectoriesAllPresent": true,
+  "rawFailedEvidenceMutated": false
+}

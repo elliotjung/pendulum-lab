@@ -1,0 +1,25 @@
+{
+  "schema": "pendulum-s28-unit-source-reconciliation/v1",
+  "wholeRun": "documents/redesign/parity/evidence/final-unit-r4.capture.json",
+  "followupRun": "documents/redesign/parity/evidence/final-parity-unit.capture.json",
+  "wholeActualTests": 7308,
+  "wholeActualFiles": 416,
+  "followupActualTests": 724,
+  "followupActualFiles": 32,
+  "changedSourcePaths": [
+    "e2e/redesign/chain-pendulum.spec.ts-snapshots/s10-chain-128-inspector-light-chromium-win32.png",
+    "e2e/redesign/chain-pendulum.spec.ts-snapshots/s10-chain-128-inspector-light-mobile-chrome-win32.png",
+    "e2e/redesign/chain-pendulum.spec.ts-snapshots/s10-triple-inspector-dark-chromium-win32.png",
+    "e2e/redesign/chain-pendulum.spec.ts-snapshots/s10-triple-inspector-dark-mobile-chrome-win32.png",
+    "e2e/redesign/core-pendulum.spec.ts",
+    "e2e/redesign/core-pendulum.spec.ts-snapshots/compound-double-inspector-dark-chromium-win32.png",
+    "e2e/redesign/core-pendulum.spec.ts-snapshots/compound-double-inspector-dark-mobile-chrome-win32.png",
+    "e2e/redesign/core-pendulum.spec.ts-snapshots/double-inspector-dark-chromium-win32.png",
+    "e2e/redesign/core-pendulum.spec.ts-snapshots/double-inspector-dark-mobile-chrome-win32.png",
+    "e2e/redesign/legacy-layout.ts",
+    "tests/product/parity/audit.test.ts"
+  ],
+  "allChangesAreTestHelperAssertionOrReviewedProductPng": true,
+  "productNativeRuntimeBuildSourceChanges": [],
+  "interpretation": "Two actual executions at different test/harness revisions; all product/native/build source bytes match. Followup browser and positive-state parity-tool executions verify the changed tests. This is not a claim that one whole run used every final test byte."
+}

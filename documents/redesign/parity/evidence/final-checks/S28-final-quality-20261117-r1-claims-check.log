@@ -1,0 +1,6 @@
+
+> @elliotjung/pendulum-lab@10.36.0 claims:check
+> tsx scripts/validate-claim-registry.ts
+
+Claim registry gate passed (6 public evidence claims).
+

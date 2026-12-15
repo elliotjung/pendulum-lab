@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "pendulum-standalone-byte-attribution/v1",
+  "artifact": {
+    "path": "standalone/index.html",
+    "sha256": "0c858f60169dd8f518ed891fadecf4a631e6392d3364f0f82a8cdd73b41c3316",
+    "size": {
+      "raw": 1473284,
+      "gzip": 445519,
+      "brotli": 347303
+    }
+  },
+  "exactHtmlAttribution": {
+    "method": "Exact UTF-8 partition of complete script/style elements and the remaining HTML shell.",
+    "coverage": 1,
+    "attributedRawBytes": 1473284,
+    "parts": [
+      {
+        "id": "html-shell",
+        "role": "HTML markup and static copy",
+        "raw": 58611,
+        "gzip": 13278,
+        "brotli": 11270,
+        "shareOfStandaloneRaw": 0.039782553804969034
+      },
+      {
+        "id": "inline-javascript",
+        "role": "inlined application JavaScript",
+        "raw": 1301671,
+        "gzip": 411308,
+        "brotli": 320957,
+        "shareOfStandaloneRaw": 0.8835166878890968
+      },
+      {
+        "id": "inline-css",
+        "role": "inlined application styles",
+        "raw": 113002,
+        "gzip": 20724,
+        "brotli": 17406,
+        "shareOfStandaloneRaw": 0.07670075830593423
+      }
+    ]
+  },
+  "companionFiles": {
+    "method": "Exact bytes for every sibling file shipped beside standalone/index.html.",
+    "total": {
+      "raw": 385186,
+      "gzip": 205343,
+      "brotli": 194537
+    },
+    "parts": [
+      {
+        "id": "_headers",
+        "role": "standalone support file",
+        "raw": 1011,
+        "gzip": 487,
+        "brotli": 413,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "chaos.worker.js",
+        "role": "worker JavaScript required by the standalone runtime",
+        "raw": 131136,
+        "gzip": 37793,
+        "brotli": 32499,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "expansion.worker.js",
+        "role": "worker JavaScript required by the standalone runtime",
+        "raw": 77217,
+        "gzip": 24111,
+        "brotli": 20638,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "icons/pendulum-lab-192.png",
+        "role": "icon or image asset",
+        "raw": 19143,
+        "gzip": 19146,
+        "brotli": 19077,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "icons/pendulum-lab-512.png",
+        "role": "icon or image asset",
+        "raw": 105964,
+        "gzip": 105604,
+        "brotli": 105969,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "icons/pendulum-lab-maskable.svg",
+        "role": "icon or image asset",
+        "raw": 875,
+        "gzip": 430,
+        "brotli": 375,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "labSidePlots.worker.js",
+        "role": "worker JavaScript required by the standalone runtime",
+        "raw": 15852,
+        "gzip": 5996,
+        "brotli": 5362,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "mainCanvas.worker.js",
+        "role": "worker JavaScript required by the standalone runtime",
+        "raw": 18362,
+        "gzip": 6207,
+        "brotli": 5614,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "manifest.ko.webmanifest",
+        "role": "offline/PWA support",
+        "raw": 1818,
+        "gzip": 743,
+        "brotli": 599,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "manifest.webmanifest",
+        "role": "offline/PWA support",
+        "raw": 1731,
+        "gzip": 628,
+        "brotli": 522,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "offline.html",
+        "role": "offline/PWA support",
+        "raw": 784,
+        "gzip": 515,
+        "brotli": 347,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "robots.txt",
+        "role": "standalone support file",
+        "raw": 87,
+        "gzip": 100,
+        "brotli": 85,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "sitemap.xml",
+        "role": "standalone support file",
+        "raw": 584,
+        "gzip": 262,
+        "brotli": 199,
+        "shareOfStandaloneRaw": null
+      },
+      {
+        "id": "sw.js",
+        "role": "offline/PWA support",
+        "raw": 10622,
+        "gzip": 3321,
+        "brotli": 2838,
+        "shareOfStandaloneRaw": null
+      }
+    ]
+  },
+  "modularBuildProxy": {
+    "method": "Role grouping of the same-source modular dist/assets JavaScript and CSS chunks.",
+    "caveat": "This proxy identifies functional contributors but is not additive to standalone HTML: single-file bundling changes chunk boundaries and compression dictionaries.",
+    "total": {
+      "raw": 11077865,
+      "gzip": 3701850,
+      "brotli": 3071946
+    },
+    "roles": [
+      {
+        "id": "worker-runtime",
+        "role": "worker runtime",
+        "raw": 6638056,
+        "gzip": 2112402,
+        "brotli": 1726532,
+        "shareOfStandaloneRaw": 0.5992179901091049
+      },
+      {
+        "id": "other-lazy-runtime-chunks",
+        "role": "other lazy/runtime chunks",
+        "raw": 2766625,
+        "gzip": 1075003,
+        "brotli": 915409,
+        "shareOfStandaloneRaw": 0.2497435200735882
+      },
+      {
+        "id": "research-workbench",
+        "role": "research workbench",
+        "raw": 402070,
+        "gzip": 126492,
+        "brotli": 103021,
+        "shareOfStandaloneRaw": 0.036294899784389864
+      },
+      {
+        "id": "chaos-diagnostics-and-worker",
+        "role": "chaos diagnostics and worker",
+        "raw": 280320,
+        "gzip": 84051,
+        "brotli": 72138,
+        "shareOfStandaloneRaw": 0.025304514904270815
+      },
+      {
+        "id": "initial-workbench-shell",
+        "role": "initial workbench shell",
+        "raw": 269894,
+        "gzip": 87810,
+        "brotli": 71411,
+        "shareOfStandaloneRaw": 0.024363358824105546
+      },
+      {
+        "id": "specialized-analysis-panels",
+        "role": "specialized analysis panels",
+        "raw": 238343,
+        "gzip": 78440,
+        "brotli": 68376,
+        "shareOfStandaloneRaw": 0.02151524684584981
+      },
+      {
+        "id": "application-styles",
+        "role": "application styles",
+        "raw": 178790,
+        "gzip": 35634,
+        "brotli": 30064,
+        "shareOfStandaloneRaw": 0.016139391480217532
+      },
+      {
+        "id": "validation-surface",
+        "role": "validation surface",
+        "raw": 143793,
+        "gzip": 50482,
+        "brotli": 41364,
+        "shareOfStandaloneRaw": 0.012980208731556126
+      },
+      {
+        "id": "physics-kernels",
+        "role": "physics kernels",
+        "raw": 109972,
+        "gzip": 34732,
+        "brotli": 29426,
+        "shareOfStandaloneRaw": 0.009927183622475992
+      },
+      {
+        "id": "theory-surface",
+        "role": "theory surface",
+        "raw": 50002,
+        "gzip": 16804,
+        "brotli": 14205,
+        "shareOfStandaloneRaw": 0.004513685624441171
+      }
+    ]
+  }
+}

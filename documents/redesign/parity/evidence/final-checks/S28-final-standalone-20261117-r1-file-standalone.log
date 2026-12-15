@@ -1,0 +1,6 @@
+
+> @elliotjung/pendulum-lab@10.36.0 smoke:standalone
+> node scripts/verify-standalone.mjs
+
+standalone OK: file:///C:/Users/junge/Desktop/pendulum_lab_modular/standalone/index.html boots, draws, and renders the file:// worker-fallback toast with no page errors
+

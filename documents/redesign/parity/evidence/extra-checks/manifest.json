@@ -1,0 +1,240 @@
+{
+  "schema": "pendulum-s28-retained-extra-checks/v1",
+  "scope": "Exact original auxiliary logs/reports. Includes failed and superseded attempts, unchanged dependency findings and preexisting budget debt; this manifest does not turn failures into passes or certify full R/CI.",
+  "files": [
+    {
+      "source": "tmp/S28-static-r4-typecheck.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/static/typecheck.log",
+      "sha256": "c5017fc371a4b346b7681b603fe2f781f2d40e5b7d5fb3dda440f9541cf84f87",
+      "bytes": 66
+    },
+    {
+      "source": "tmp/S28-static-r4-lint.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/static/lint.log",
+      "sha256": "a6025dceacd95c3d9b76aa734c5af9fd431e175a662809ab879e30d419abe7c9",
+      "bytes": 339
+    },
+    {
+      "source": "tmp/S28-static-r4-format-check.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/static/format-check.log",
+      "sha256": "7f4c49d5c04df21bee771baac7c611d0ca94ee4fd27a2ecfbb9aa472de110eb4",
+      "bytes": 175
+    },
+    {
+      "source": "tmp/S28-final-policy-checks.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/initial-sequence.json",
+      "sha256": "01e387f464bd4826941beba5be558ea09bf8c3c685c4c4f09e9037b84682bf6e",
+      "bytes": 1743
+    },
+    {
+      "source": "tmp/S28-final-claims-check.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/claims-check.log",
+      "sha256": "2ad679b9e91c88676eb4d4a943ead10cebb4356ee0159f1910917955bee3ed15",
+      "bytes": 151
+    },
+    {
+      "source": "tmp/S28-final-quality-contracts.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/quality-contracts.log",
+      "sha256": "96681c793e54fbec1a9eecca3fcccc21f9a58c7e5459b513dcffdeb2d519c4ce",
+      "bytes": 552
+    },
+    {
+      "source": "tmp/S28-final-audit-markdown-assets.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/audit-markdown-assets.log",
+      "sha256": "b9dc073a715ed3baced507a1b10042e7c71d6691062dedbaf483c765e50c1982",
+      "bytes": 599
+    },
+    {
+      "source": "tmp/S28-final-audit-public-artifacts.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/audit-public-artifacts.log",
+      "sha256": "32a21e7469dd6d7921531ed101ef2856ab67a3e7d76010a46bdfd8638b9ef1e3",
+      "bytes": 194
+    },
+    {
+      "source": "tmp/S28-final-audit-modules.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/audit-modules.log",
+      "sha256": "d3b2289b7fa9e29b26f409e320734adc54b647a3b95439bdb5acef4bf1e09d5d",
+      "bytes": 167
+    },
+    {
+      "source": "tmp/S28-final-smoke-miniflare-images.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/smoke-miniflare-images.log",
+      "sha256": "2eff1a8db9677ecddecb23559fb4a1e8d2fd2a2bd43e09f210dd826dbd4dab23",
+      "bytes": 180
+    },
+    {
+      "source": "tmp/S28-final-validate-scope.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/validate-scope.log",
+      "sha256": "399dfc06cf9725023d05b03a1e8e1358bb19377c5f77541cf8613d641309927e",
+      "bytes": 200
+    },
+    {
+      "source": "tmp/S28-final-redesign-secrets.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/policy/redesign-secrets.log",
+      "sha256": "6fd833e95ec72068b5acff3269a1a5a57210c4edb5bcb8e2f8a063aa1394b07e",
+      "bytes": 29270
+    },
+    {
+      "source": "tmp/S28-final-default-build.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/build/default-build.log",
+      "sha256": "749d0335ee394b1097f758f83bd355d232450b5515e13a7a8a800cb51e58d4d5",
+      "bytes": 28313
+    },
+    {
+      "source": "tmp/S28-final-production-capture.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/build/frozen-production-build.log",
+      "sha256": "ec592b0176ba6c9985b1b586dff455961a5eadea0c5642b2efc02c8e8318c92d",
+      "bytes": 38322
+    },
+    {
+      "source": "tmp/S28-clock-error-only-proof.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/clock/error-only-proof.json",
+      "sha256": "3b0a6d92671d1eb124bb8146902c4a1119ffbf3af4d0cc447d84986e18d8bcca",
+      "bytes": 849
+    },
+    {
+      "source": "tmp/S28-clock-format-only-proof.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/clock/format-only-proof.json",
+      "sha256": "8fe43bd782710facd42e7a6f196688dbf318586b4814d8817d950e8a86084082",
+      "bytes": 1110
+    },
+    {
+      "source": "tmp/S28-clock-error-standalone-measure-r3.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/clock/final-standalone-measure.json",
+      "sha256": "2feb24e6c0663fe5b2243a24c69dbb9044f8973cfd7a149b8b32e8d6a03a37ba",
+      "bytes": 242
+    },
+    {
+      "source": "tmp/S28-clock-error-standalone-build-r3.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/clock/final-standalone-build.log",
+      "sha256": "1f27b4b08d5e5f6b3d0fbcbeea0422d49955772ba167d3e26aedcff46ba1c851",
+      "bytes": 1141
+    },
+    {
+      "source": "tmp/S28-clock-error-unit-r3.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/clock/final-51-unit.report.json",
+      "sha256": "6d19b9207dc87098e68c32d74140953994ab0b7ab97a15a9c5e3069493c4e399",
+      "bytes": 19879
+    },
+    {
+      "source": "tmp/S28-S27-budget-baseline-20261110-r1/comparison.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/budget/S27-comparison-before-message-compression.json",
+      "sha256": "b4018442eb91849a4f5315ed66330ea6ed97fa8f2eeb207d31e7e51929f0df64",
+      "bytes": 10597
+    },
+    {
+      "source": "tmp/S28-release-builds-20261110-r1-sequence.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/build/extra-build-sequence.json",
+      "sha256": "55f561a6d9783766a4a294f13c3092024df23c147e82efeaeaa117fa89acc980",
+      "bytes": 2376
+    },
+    {
+      "source": "tmp/S28-release-standalone-20261110-r1-sequence.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/build/file-smoke-sequence.json",
+      "sha256": "18c1c32ae9596276b03d0d112c1fbdd92a6ffca6f17b92afcfc1a96ef79eeeeb",
+      "bytes": 921
+    },
+    {
+      "source": "tmp/S28-release-builds-20261110-r1-build-lib.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/build/build-lib.log",
+      "sha256": "09143b79ecc55c9f76138ef0a1861b4ecfff9a58a3d3091a94847f50d68dcbb1",
+      "bytes": 2584
+    },
+    {
+      "source": "tmp/S28-release-builds-20261110-r1-build-standalone.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/build/build-standalone.log",
+      "sha256": "813e7b127781352245ccabc6419b2c777676823964da9f09f452c69383699d1b",
+      "bytes": 1113
+    },
+    {
+      "source": "tmp/S28-release-builds-20261110-r1-check-standalone-sync.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/build/check-standalone-sync.log",
+      "sha256": "ac65f4c088ab6105abf322ed5e1fb7c3d0167acfbe4aa72a855e8f99268a9b64",
+      "bytes": 310
+    },
+    {
+      "source": "tmp/S28-release-standalone-20261110-r1-file-standalone.log",
+      "path": "documents/redesign/parity/evidence/extra-checks/build/file-smoke.log",
+      "sha256": "cdc22e0caf4d85a678f3373e0492d4e381f3e0cf1377df5ad139525136c60ad3",
+      "bytes": 262
+    },
+    {
+      "source": "tmp/S28-science-review-state-20261110-r1.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/science/current-loader-metadata.json",
+      "sha256": "5ae66e4cf5b03d40fba7fc0dda72af090e949dd0195cca07744eaa41a03101c0",
+      "bytes": 63288
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/base-audit.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/base-audit.json",
+      "sha256": "918bb7b3efd93a4543b3d57762f682c2e3eb741b80c9a10b1174e004c5d28488",
+      "bytes": 41024
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/head-audit.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/head-audit.json",
+      "sha256": "8623864499c4981af0ac809a10aa3ad9a3a224e33d1db832dd69f06ab0b92c1b",
+      "bytes": 41503
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/base-audit-r2.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/base-audit-r2.json",
+      "sha256": "a96adce932cee8bc7e65c9a55a3b1cdc51e7f16a45fe1c998ef8cba6db4fce11",
+      "bytes": 41297
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/head-audit-r2.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/head-audit-r2.json",
+      "sha256": "8623864499c4981af0ac809a10aa3ad9a3a224e33d1db832dd69f06ab0b92c1b",
+      "bytes": 41503
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/base-sbom.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/base-sbom.json",
+      "sha256": "b40a3a492358d8705ac5fda2ed74cfae573a33a36f5c6ed51c42be3808b73637",
+      "bytes": 443977
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/head-sbom.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/head-sbom.json",
+      "sha256": "c00814739b7959aaad6993bd50eae532e857d0a13041e93806a47cfb63751d75",
+      "bytes": 443993
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/sbom-diff.md",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/sbom-diff.md",
+      "sha256": "1c760231a1eeb1887fe939014b4c39ddd8aca4f0930b43e258caa69bb776d72f",
+      "bytes": 708
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/sbom-diff-r2.md",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/sbom-diff-r2.md",
+      "sha256": "5d8393dc825b03452dac71715dc83ae074338dbe388cb538ffcef72f48aa8ca0",
+      "bytes": 421
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/retry-reconciliation.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/retry-reconciliation.json",
+      "sha256": "dc11c2e0bc3e82cbca78c12500aa947911f13fa7447aa8870fb3c5fb54e3b511",
+      "bytes": 3774
+    },
+    {
+      "source": "tmp/S28-release-security-20261110-r1/sequence.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/security/sequence.json",
+      "sha256": "2550749b3157385b9dafb06c1b3dbf4bb897d732f6267de57a418942cc28245a",
+      "bytes": 4609
+    },
+    {
+      "source": "documents/redesign/stage-runs/S28-verification.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/historical/initial-verification.json",
+      "sha256": "b53ce72341d394f40215b3ff99ca5fb56d3bb372ffbc6b30b7c0af3c55db17ba",
+      "bytes": 86529
+    },
+    {
+      "source": "documents/redesign/stage-runs/S28-preservation.json",
+      "path": "documents/redesign/parity/evidence/extra-checks/historical/initial-preservation.json",
+      "sha256": "b5145d40950161078a1986853eda205a60fcfd6007b117e487ec9ab3b23f45ed",
+      "bytes": 566360
+    }
+  ]
+}

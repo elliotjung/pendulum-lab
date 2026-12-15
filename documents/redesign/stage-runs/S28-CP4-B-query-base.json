@@ -1,0 +1,264 @@
+{
+  "schema": "pendulum-redesign/s28-query-base-evidence/v1",
+  "stage": 28,
+  "checkpoint": "CP4-B",
+  "completion": false,
+  "generatedAt": "2026-11-09T05:00:34.741379+00:00",
+  "scope": "Explicit read-only query base selection, canonical file validation, base-aware correlation IDs and old envelope/storage compatibility. This is scoped product adapter evidence, not S28 completion or cutover.",
+  "sourceCapture": {
+    "before": {
+      "path": "tmp/S28-query-base-final-source-before.json",
+      "sha256": "80a40e9e60d222e779f6ec9ede0ee6d8cfd0d3b6f183be792d35b79086dc0d8b"
+    },
+    "after": {
+      "path": "tmp/S28-query-base-final-source-after.json",
+      "sha256": "80a40e9e60d222e779f6ec9ede0ee6d8cfd0d3b6f183be792d35b79086dc0d8b"
+    },
+    "matched": true,
+    "files": [
+      {
+        "path": "src/product/persistence/legacy-migration.ts",
+        "sha256": "9114e073bd243a83cf91134c9064e4f3a6b1670d5c94ab6c2ce47ae0e1ef2c64"
+      },
+      {
+        "path": "src/product/persistence/legacy-migration-panel.ts",
+        "sha256": "ba87e25f2cb7aaacc75b18c52fb7f84d5748ca2d478e17013cfefed2397fcff9"
+      },
+      {
+        "path": "src/product/persistence/legacy-query-base-control.ts",
+        "sha256": "bd4eefced3214ad7a8f101edf7b2d929864e0ecc41ee00f7af51316777b29107"
+      },
+      {
+        "path": "tests/product/persistence/legacy-query-base.test.ts",
+        "sha256": "178b2ed6f77694a56efbbef88d1822a12875a4aa1b2bb18e03f02ccdd80124d1"
+      },
+      {
+        "path": "e2e/redesign/migration-base.spec.ts",
+        "sha256": "d6dc903e7d5128624842702df79964c236e7f6d0c76f683bbcad9edd70dd493d"
+      },
+      {
+        "path": "tmp/s28-query-base-final-playwright.config.ts",
+        "sha256": "599fbf748d28ad5942c4a7485ad2b7b090bfd7bed9d25fd4be9bc7b7a1accd10"
+      }
+    ],
+    "limit": "Six captured product/test/config paths only; not the complete dependency closure or whole repository. Shared native consumers were supplied by the frozen build. The final stage integration gate must capture the complete current source."
+  },
+  "build": {
+    "path": "tmp/S28-query-base-dist-20261109-r2",
+    "exitCode": 0,
+    "log": {
+      "path": "tmp/S28-query-base-final-build.log",
+      "sha256": "943bd05137d3dc6d4bd098847adf5cebead93f26eb9fad1ca723e4f7611bc48a"
+    },
+    "postRunManifest": {
+      "path": "tmp/S28-query-base-build-manifest.json",
+      "sha256": "44106f31c8978a5dc4db5d0a5061209d1214552a8a5db151de236b3e5148822f"
+    },
+    "limit": "Post-run file manifest only; no automated pre/post capture of the entire generated build."
+  },
+  "unit": {
+    "path": "tmp/S28-query-base-unit-final.json",
+    "sha256": "74e042b657b317011b3c70b8435c18f3ad9e1e15b86f24857c0dd9f98d610f51",
+    "exitCode": 0,
+    "passed": 245,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "New16 base tests plus prior migration, strict link, session and native context consumer cases."
+  },
+  "browser": {
+    "path": "tmp/S28-query-base-final-browser.json",
+    "sha256": "63e70fb0f09d167c4ca9280911e12583096898f36aadac62a46b3d336654e79f",
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-11-09T04:58:49.213Z",
+      "duration": 70357.90800000001,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "log": {
+      "path": "tmp/S28-query-base-final-browser.log",
+      "sha256": "dfb6ae33762ad23c4adc4447bdc20fc082c927abe1a9bcbc66c59cb101a9dcf4"
+    },
+    "projects": [
+      "chromium",
+      "mobile-chrome"
+    ],
+    "retries": 0,
+    "computedNativeStateComparison": [
+      {
+        "project": "chromium",
+        "maxAbsoluteError": 0.0
+      },
+      {
+        "project": "mobile-chrome",
+        "maxAbsoluteError": 0.0
+      }
+    ],
+    "bounds": "Unmodified S01 tolerance.numeric absolute1e-11 plus relative1e-10; plan, integrator ID/settings/tolerance, physical parameters, inherited states, time, canonical exports and base snapshot remain exact."
+  },
+  "checks": {
+    "wholeTypecheck": {
+      "exitCode": 0,
+      "log": {
+        "path": "tmp/S28-query-base-typecheck-fixed.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "limit": "Ran before the final decoder error-copy change and test assertion strengthening; that change was subsequently linted, rebuilt and browser-tested. The initial test-only TS cast failure is retained in tmp/S28-query-base-typecheck.log and was corrected without altering product types."
+    },
+    "targetEslint": {
+      "exitCode": 0,
+      "log": {
+        "path": "tmp/S28-query-base-eslint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "finalDecoderAndSpecEslint": {
+      "exitCode": 0,
+      "log": {
+        "path": "tmp/S28-query-base-eslint-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "priorBrowserEvidence": [
+    {
+      "path": "tmp/S28-query-base-browser.json",
+      "sha256": "c311310d0be2763f1b18e062127a8c2dff790e17b7a2b8204829c6c07ba25550",
+      "exitCode": 0,
+      "stats": {
+        "startTime": "2026-11-09T04:51:19.117Z",
+        "duration": 83109.969,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "scope": "Initial full8 before adding file-mode narrow assertions and the Korean decoder error copy."
+    },
+    {
+      "path": "tmp/S28-query-base-narrow-browser.json",
+      "sha256": "9261b2a71282449a9df13dba17fa879ccb03013a9da63808c2d3a05704deee98",
+      "exitCode": 0,
+      "stats": {
+        "startTime": "2026-11-09T04:53:19.070Z",
+        "duration": 47719.372,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "scope": "Repeated2 for added file/default-mode320px full axe checks before Korean decoder error copy. These are repeated cases, not additional unique coverage."
+    }
+  ],
+  "downloads": {
+    "manifest": {
+      "path": "tmp/S28-query-base-download-manifest.json",
+      "sha256": "60d3f47e73d355a90a423099a23b93a4b392e5061de2fbcf2f31d6e3dc48ebcb"
+    },
+    "files": [
+      {
+        "path": "tmp/S28-query-base-downloads/chromium/legacy-v1-36b0cbf7-18-base-f775402e2571349d-compatibility.json",
+        "sha256": "fe9b3aa1dd9dbecb6e132ce97ae7efac201844cbb73f9d884c6996d1388696ee",
+        "bytes": 4972,
+        "contentType": "application/json",
+        "project": "chromium"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/chromium/legacy-v1-36b0cbf7-18-base-37e8e9d65786c0cf-compatibility.json",
+        "sha256": "bf489cf0f667c36789118b43a05ebd3616c6f76ba577ce2d233283312958ffe7",
+        "bytes": 4990,
+        "contentType": "application/json",
+        "project": "chromium"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/chromium/legacy-v1-36b0cbf7-18-base-25e13c6363256ebf-compatibility.json",
+        "sha256": "9592f2ce71566eb217a02385a9a74ed55dd60c88cd16431a3ad32cea8ba743eb",
+        "bytes": 4843,
+        "contentType": "application/json",
+        "project": "chromium"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/chromium/legacy-v1-a5edaec1-33-base-220399ddbc17be6b-compatibility.json",
+        "sha256": "abd0cd8e3973c623214acc1ed28e4bb23f50a051c65aec903988f1494306af59",
+        "bytes": 5157,
+        "contentType": "application/json",
+        "project": "chromium"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/chromium/pendulum-triple.json",
+        "sha256": "24066db486f033b61e106807ee253fbba548a4417dd2edaf5a0816b2b067d056",
+        "bytes": 974,
+        "contentType": "application/json",
+        "project": "chromium"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/chromium/pendulum-triple.csv",
+        "sha256": "cb53b3611dbd3ffadfa3a00fd5634b8f8df3049e25760caa2ee85e352537baa6",
+        "bytes": 396,
+        "contentType": "text/csv",
+        "project": "chromium"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/mobile-chrome/legacy-v1-36b0cbf7-18-base-f775402e2571349d-compatibility.json",
+        "sha256": "fe9b3aa1dd9dbecb6e132ce97ae7efac201844cbb73f9d884c6996d1388696ee",
+        "bytes": 4972,
+        "contentType": "application/json",
+        "project": "mobile-chrome"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/mobile-chrome/legacy-v1-36b0cbf7-18-base-37e8e9d65786c0cf-compatibility.json",
+        "sha256": "bf489cf0f667c36789118b43a05ebd3616c6f76ba577ce2d233283312958ffe7",
+        "bytes": 4990,
+        "contentType": "application/json",
+        "project": "mobile-chrome"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/mobile-chrome/legacy-v1-36b0cbf7-18-base-25e13c6363256ebf-compatibility.json",
+        "sha256": "9592f2ce71566eb217a02385a9a74ed55dd60c88cd16431a3ad32cea8ba743eb",
+        "bytes": 4843,
+        "contentType": "application/json",
+        "project": "mobile-chrome"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/mobile-chrome/legacy-v1-a5edaec1-33-base-220399ddbc17be6b-compatibility.json",
+        "sha256": "abd0cd8e3973c623214acc1ed28e4bb23f50a051c65aec903988f1494306af59",
+        "bytes": 5157,
+        "contentType": "application/json",
+        "project": "mobile-chrome"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/mobile-chrome/pendulum-triple.json",
+        "sha256": "24066db486f033b61e106807ee253fbba548a4417dd2edaf5a0816b2b067d056",
+        "bytes": 974,
+        "contentType": "application/json",
+        "project": "mobile-chrome"
+      },
+      {
+        "path": "tmp/S28-query-base-downloads/mobile-chrome/pendulum-triple.csv",
+        "sha256": "cb53b3611dbd3ffadfa3a00fd5634b8f8df3049e25760caa2ee85e352537baa6",
+        "bytes": 396,
+        "contentType": "text/csv",
+        "project": "mobile-chrome"
+      }
+    ],
+    "source": "Exact actual browser download attachment bodies, base64 decoded from Playwright final report."
+  },
+  "coverage": [
+    "Explicit default double/compound/triple selector with preserved legacy-query-base checkbox/default-double path; uploaded canonical snapshots are read-only and require a separate preview and confirmation.",
+    "Strict256KiB declared and actual-byte limits, fatal UTF-8 decoding, strict duplicate/unsafe JSON rejection, full canonical and model-specific validation; unsupported families never guessed or transplanted.",
+    "Deferred reads canceled by cancel, source edits, mode changes, replacement and route disposal cannot restore stale snapshots or previews. A replacement read preserves the newly selected file.",
+    "Nondefault triple uploaded base preserves every source physical parameter, native gauss2 ID and1e-9 tolerance, inherited angle/velocity vectors and explicit URL override. Actual native one-step trajectory and canonical/CSV/full-envelope exports are verified.",
+    "Safe options/base descriptor inspection occurs before reads and canonical hashing; programmatic getters and toJSON never execute. Invalid duration rejection remains unchanged.",
+    "Different explicit bases receive different opaque product keys, equal/reordered base content is stable, conflicting existing keys are never overwritten, and old v1 envelope source IDs and stored bytes round-trip unchanged.",
+    "Both base modes have320px overflow checks, keyboard coverage and component-scoped WCAG2A/AA+2.1A/AA axe checks; screenshots visually inspected."
+  ],
+  "preservation": "Only product persistence adapter/UI files and focused tests/report were changed in this group. Native equations, steppers, public APIs, legacy DB structures, collectors, dependencies and legacy storage keys were not changed. No legacy DB enumeration/read is performed for base upload.",
+  "limitations": [
+    "The explicit base must be a complete supported pendulum-experiment/v1 canonical snapshot; session/project files and unsupported model families require their own existing import path.",
+    "Canonical migration creates a new bounded physical restart. Native integrator history/buffers and an earlier run are not continued.",
+    "Correlation hashes and checksums establish identity/byte integrity, not authentication or scientific validity.",
+    "Pixel5 is browser emulation. This report does not claim physical-device testing, external science/human review, all parity rows closed or S28 completion."
+  ]
+}

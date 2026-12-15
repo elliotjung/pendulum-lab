@@ -1,0 +1,65 @@
+[
+  {
+    "name": "bind-certificates",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "node_modules/tsx/dist/cli.mjs",
+      "tmp/s28-bind-final-certificates.ts"
+    ],
+    "startedAt": "2026-11-17T00:28:24.2734362Z",
+    "finishedAt": "2026-11-17T00:28:55.7524876Z",
+    "actualExitCode": 0,
+    "log": "tmp/S28-final-bind-certificates-20261117-r2.log",
+    "sha256": "096afb6e68ac9661f8549d17848b57ac20392f7992810d93cd6500faaf458703"
+  },
+  {
+    "name": "write-matrix",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "node_modules/tsx/dist/cli.mjs",
+      "scripts/redesign/parity-audit.ts",
+      "--write"
+    ],
+    "startedAt": "2026-11-17T00:28:55.8232787Z",
+    "finishedAt": "2026-11-17T00:29:31.4092511Z",
+    "actualExitCode": 0,
+    "log": "tmp/S28-final-write-matrix-20261117-r2.log",
+    "sha256": "8549bb9cf22a35762a554a8c08b05f8adb22055798f439c6bcc4a7a200671195"
+  },
+  {
+    "name": "certify-matrix",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "node_modules/tsx/dist/cli.mjs",
+      "scripts/redesign/parity-audit.ts",
+      "--check",
+      "--certify"
+    ],
+    "startedAt": "2026-11-17T00:29:31.4265903Z",
+    "finishedAt": "2026-11-17T00:30:05.9490113Z",
+    "actualExitCode": 0,
+    "log": "tmp/S28-final-certify-matrix-20261117-r2.log",
+    "sha256": "8549bb9cf22a35762a554a8c08b05f8adb22055798f439c6bcc4a7a200671195"
+  },
+  {
+    "name": "positive-parity-tests",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "node_modules/tsx/dist/cli.mjs",
+      "scripts/redesign/parity-capture.ts",
+      "vitest",
+      "--capture",
+      "documents/redesign/parity/evidence/final-positive-parity-20261117-r2.capture.json",
+      "--report",
+      "documents/redesign/parity/evidence/final-positive-parity-20261117-r2.report.json",
+      "--",
+      "--maxWorkers=1",
+      "tests/product/parity"
+    ],
+    "startedAt": "2026-11-17T00:30:05.9582249Z",
+    "finishedAt": "2026-11-17T00:31:03.6099251Z",
+    "actualExitCode": 1,
+    "log": "tmp/S28-final-positive-parity-tests-20261117-r2.log",
+    "sha256": "a20a97fbb51156d8db18731daabe121449e6d6d9b4b9184a9273041e3754d938"
+  }
+]

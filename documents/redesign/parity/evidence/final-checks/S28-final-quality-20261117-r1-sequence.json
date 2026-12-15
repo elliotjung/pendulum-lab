@@ -1,0 +1,242 @@
+{
+  "schema": "pendulum-s28-final-quality-sequence/v1",
+  "phase": "quality",
+  "inspectedHead": "527e0c91a67e5bbb99a604995dd2a740f401b24c",
+  "records": [
+    {
+      "label": "typecheck",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "typecheck"
+      ],
+      "startedAtUtc": "2026-11-17T00:34:37.8671681Z",
+      "finishedAtUtc": "2026-11-17T00:35:08.0517688Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-typecheck.log",
+      "logSha256": "84c2b92126c9a6c56ea89050da0c715444851bc5ddcf4809d156d95ce12c7c8b",
+      "stdout": "tmp/S28-final-quality-20261117-r1-typecheck.log.stdout",
+      "stdoutSha256": "aba79ddf14cc2c63b8bdaf9a7113c4d2f9f207cb3a38bc190f52c0ff1860115d",
+      "stderr": "tmp/S28-final-quality-20261117-r1-typecheck.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "lint",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "lint"
+      ],
+      "startedAtUtc": "2026-11-17T00:35:08.3535794Z",
+      "finishedAtUtc": "2026-11-17T00:36:24.6832682Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-lint.log",
+      "logSha256": "4c611707110f8d6a25e06e2394e44e98c6227082de95ee47753ca5f261bab890",
+      "stdout": "tmp/S28-final-quality-20261117-r1-lint.log.stdout",
+      "stdoutSha256": "175fedf2f057df263a23a829283e5508bfa2ba2c5225140cbb38602d7cd1d82c",
+      "stderr": "tmp/S28-final-quality-20261117-r1-lint.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "format-check",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "format:check"
+      ],
+      "startedAtUtc": "2026-11-17T00:36:24.9234256Z",
+      "finishedAtUtc": "2026-11-17T00:36:54.8896847Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-format-check.log",
+      "logSha256": "f66fa1f09416533de276ab99b6785d934e0c4c4966687abf124e279a6dfdc797",
+      "stdout": "tmp/S28-final-quality-20261117-r1-format-check.log.stdout",
+      "stdoutSha256": "8353d37798ce370f90a70fd10e59eb6e8563582833a155e3fdab4a9b5109edbc",
+      "stderr": "tmp/S28-final-quality-20261117-r1-format-check.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "redesign-check",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "redesign:check"
+      ],
+      "startedAtUtc": "2026-11-17T00:36:55.1285238Z",
+      "finishedAtUtc": "2026-11-17T00:36:56.1346103Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-redesign-check.log",
+      "logSha256": "5e346819d8d34cedc3f17c7e9cfc7ddc0e4a6c4baacf85797726f2b301b08d08",
+      "stdout": "tmp/S28-final-quality-20261117-r1-redesign-check.log.stdout",
+      "stdoutSha256": "286c895c323cf8532785288108d917892d8bdbb77c9a2fc5dbf08908348f6b73",
+      "stderr": "tmp/S28-final-quality-20261117-r1-redesign-check.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "redesign-catalog-check",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "redesign:catalog:check"
+      ],
+      "startedAtUtc": "2026-11-17T00:36:56.4909456Z",
+      "finishedAtUtc": "2026-11-17T00:36:59.5182465Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-redesign-catalog-check.log",
+      "logSha256": "3eb4b9dc5e1c721e9864629a86bcc533af667051874a5ea3d343d54e63d788b0",
+      "stdout": "tmp/S28-final-quality-20261117-r1-redesign-catalog-check.log.stdout",
+      "stdoutSha256": "be2854af0f16eba51d9540c362b35d4afc2340093fc561289b3cd943b53c7034",
+      "stderr": "tmp/S28-final-quality-20261117-r1-redesign-catalog-check.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "redesign-learn-check",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "redesign:learn:check"
+      ],
+      "startedAtUtc": "2026-11-17T00:36:59.8481658Z",
+      "finishedAtUtc": "2026-11-17T00:37:01.5798476Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-redesign-learn-check.log",
+      "logSha256": "8823258822006fd92958f03ed1c78a73b36403be021d914c04872882d0dd9b04",
+      "stdout": "tmp/S28-final-quality-20261117-r1-redesign-learn-check.log.stdout",
+      "stdoutSha256": "c4386f54d9117551f40c46584b118a8501d0d97b53cba0ef2f985ce764cfede5",
+      "stderr": "tmp/S28-final-quality-20261117-r1-redesign-learn-check.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "claims-check",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "claims:check"
+      ],
+      "startedAtUtc": "2026-11-17T00:37:01.8200002Z",
+      "finishedAtUtc": "2026-11-17T00:37:02.8392882Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-claims-check.log",
+      "logSha256": "13f822751f6a5c1584f41e845a7f671e6f56e3e5e7d8cd1335638036f3ea0f1d",
+      "stdout": "tmp/S28-final-quality-20261117-r1-claims-check.log.stdout",
+      "stdoutSha256": "2520f9767cbaf699c7627a9757a3f1c20931f86a08580db304f901ad64d1138a",
+      "stderr": "tmp/S28-final-quality-20261117-r1-claims-check.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "quality-contracts",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "quality:contracts"
+      ],
+      "startedAtUtc": "2026-11-17T00:37:03.0813622Z",
+      "finishedAtUtc": "2026-11-17T00:37:04.9211715Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-quality-contracts.log",
+      "logSha256": "5b48f021b7e13de7c41a16c87231c16cee65ea158c6337de508d2afabd93226d",
+      "stdout": "tmp/S28-final-quality-20261117-r1-quality-contracts.log.stdout",
+      "stdoutSha256": "fd681b8be803f1c5999cc3e5e679c747712d39b3a878bee2c0902e6a2c7a2830",
+      "stderr": "tmp/S28-final-quality-20261117-r1-quality-contracts.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audit-markdown-assets",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "audit:markdown-assets"
+      ],
+      "startedAtUtc": "2026-11-17T00:37:05.1824288Z",
+      "finishedAtUtc": "2026-11-17T00:37:06.6928246Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-audit-markdown-assets.log",
+      "logSha256": "c9b33cf7d642d9931f938ed63f647fe5fa27373a828fb1e3c642f23a26269c9c",
+      "stdout": "tmp/S28-final-quality-20261117-r1-audit-markdown-assets.log.stdout",
+      "stdoutSha256": "f14ef9fd8efc449459147e7dac2d683fea6073ae368650f5e83e5cf6ed481bf1",
+      "stderr": "tmp/S28-final-quality-20261117-r1-audit-markdown-assets.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audit-public-artifacts",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "audit:public-artifacts"
+      ],
+      "startedAtUtc": "2026-11-17T00:37:07.0109522Z",
+      "finishedAtUtc": "2026-11-17T00:37:08.1296835Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-audit-public-artifacts.log",
+      "logSha256": "dfd0c21150b1bb4eb61a39b175ab27ab5c134dd130a1e544469fdb0f18a0c524",
+      "stdout": "tmp/S28-final-quality-20261117-r1-audit-public-artifacts.log.stdout",
+      "stdoutSha256": "bc6b9d37ddaa059ca4dddf8393a44fe8790d11b2b3c52c491690f7c3d0571c29",
+      "stderr": "tmp/S28-final-quality-20261117-r1-audit-public-artifacts.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audit-modules",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "audit:modules"
+      ],
+      "startedAtUtc": "2026-11-17T00:37:08.3643234Z",
+      "finishedAtUtc": "2026-11-17T00:37:09.8257921Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-audit-modules.log",
+      "logSha256": "110c74e346443b20227c314d7fd50647047a49f7a4a7406797e96e188770729f",
+      "stdout": "tmp/S28-final-quality-20261117-r1-audit-modules.log.stdout",
+      "stdoutSha256": "7ce4edef7bb0d258e50dac543a7d49fd18f34d0c331df32a4dfa9c77d19a8845",
+      "stderr": "tmp/S28-final-quality-20261117-r1-audit-modules.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "smoke-miniflare-images",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "smoke:miniflare-images"
+      ],
+      "startedAtUtc": "2026-11-17T00:37:10.0595959Z",
+      "finishedAtUtc": "2026-11-17T00:37:12.8714040Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-smoke-miniflare-images.log",
+      "logSha256": "5f3e7a475e4399e2fc4eb4bca232016915b317e9fba4306734128c2e1d2021da",
+      "stdout": "tmp/S28-final-quality-20261117-r1-smoke-miniflare-images.log.stdout",
+      "stdoutSha256": "c03c62117f5453baaa4b4b1435b8483ef59ea0343cfb577d6d6479971fd4590f",
+      "stderr": "tmp/S28-final-quality-20261117-r1-smoke-miniflare-images.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "validate-scope",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "validate:scope"
+      ],
+      "startedAtUtc": "2026-11-17T00:37:13.1105550Z",
+      "finishedAtUtc": "2026-11-17T00:37:14.1935972Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-quality-20261117-r1-validate-scope.log",
+      "logSha256": "b72ab4fef81a0ca0ac38f8b149a229885af20510a4f7f80edc268fbd939242d8",
+      "stdout": "tmp/S28-final-quality-20261117-r1-validate-scope.log.stdout",
+      "stdoutSha256": "f59ec629ba0cc85a78cd0caa8b18a50d008ea54eb69e0cdb1577a1a3fa979678",
+      "stderr": "tmp/S28-final-quality-20261117-r1-validate-scope.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "complete": true
+}

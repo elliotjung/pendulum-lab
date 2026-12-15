@@ -1,0 +1,26 @@
+{
+  "schema": "pendulum-s28-final-quality-sequence/v1",
+  "phase": "standalone",
+  "inspectedHead": "527e0c91a67e5bbb99a604995dd2a740f401b24c",
+  "records": [
+    {
+      "label": "file-standalone",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "smoke:standalone"
+      ],
+      "startedAtUtc": "2026-11-17T00:37:14.9511390Z",
+      "finishedAtUtc": "2026-11-17T00:37:30.4857731Z",
+      "exitCode": 0,
+      "log": "tmp/S28-final-standalone-20261117-r1-file-standalone.log",
+      "logSha256": "cdc22e0caf4d85a678f3373e0492d4e381f3e0cf1377df5ad139525136c60ad3",
+      "stdout": "tmp/S28-final-standalone-20261117-r1-file-standalone.log.stdout",
+      "stdoutSha256": "b06312d1e278aafa142bce1b08c6e540ed8fd09d2c502a0c48717f8d58afa1b6",
+      "stderr": "tmp/S28-final-standalone-20261117-r1-file-standalone.log.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "complete": true
+}

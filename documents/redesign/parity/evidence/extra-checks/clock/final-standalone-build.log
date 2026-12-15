@@ -1,0 +1,30 @@
+
+> @elliotjung/pendulum-lab@10.36.0 prebuild:standalone
+> npm run redesign:catalog:check
+
+
+> @elliotjung/pendulum-lab@10.36.0 redesign:catalog:check
+> tsx scripts/redesign/validate-catalog.ts
+
+catalog check ok: 135 definitions; 35 systems, 51 analyses, 21 integrators, 28 auxiliary; bidirectional baseline coverage and source exports verified
+
+> @elliotjung/pendulum-lab@10.36.0 build:standalone
+> vite build --config vite.config.standalone.ts && node scripts/copy-css-into-standalone.mjs
+
+vite v8.1.4 building client environment for production...
+[2K
+transforming...✓ 400 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: app-BOlwpeN7.js
+[plugin vite:singlefile] Inlining: style-DJPr63IY.css
+computing gzip size...
+standalone/labSidePlots.worker.js     15.85 kB
+standalone/mainCanvas.worker.js       18.36 kB
+standalone/expansion.worker.js        77.21 kB
+standalone/chaos.worker.js           131.13 kB
+standalone/app.html                1,513.66 kB │ gzip: 451.84 kB
+
+✓ built in 465ms
+Wrote self-contained standalone/index.html (+4 worker siblings)

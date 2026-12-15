@@ -1,0 +1,376 @@
+{
+  "schemaVersion": "pendulum-s28-api-capture-checkpoint/v1",
+  "stage": 28,
+  "checkpoint": "CP6-API",
+  "completion": false,
+  "scope": "Explicit base browser namespace and separately opted-in versioned15-method research adapter over actual S21/S22/S24 providers; opt-in native IMU/camera-derived observations. Original native public API, engines and browser collectors are not rewritten.",
+  "sources": [
+    {
+      "path": "e2e/redesign/browser-api.spec.ts",
+      "sha256": "0033440662490ed4a42e7a7e4f617e3b305c6f01c71ef90a7f4574312da4a73a"
+    },
+    {
+      "path": "e2e/redesign/live-capture.spec.ts",
+      "sha256": "08c545d7b6e5f4a23a22472cfdd932d91d964dd55f8bbe0183e86dbbe536fb62"
+    },
+    {
+      "path": "e2e/redesign/research-api.spec.ts",
+      "sha256": "083ef318ea08c491eb9a16c4fff5d996969731bca71a2876c34ab45cbd519dba"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "a58c9ddb4fb2c7bfe47b512f2aee23a873a4054207b5d7b50ba5807b42655819"
+    },
+    {
+      "path": "src/product/app/browser-api-binding.ts",
+      "sha256": "a5562411937c305c6f54fcc9adfec90935f099b16226e164bd2225460bcd0a30"
+    },
+    {
+      "path": "src/product/app/browser-api-provider.ts",
+      "sha256": "e9af7c500fa3a8d7d7077569ece99b56ebe29a3993a70752619a1e441f7615f0"
+    },
+    {
+      "path": "src/product/app/browser-api-publication.ts",
+      "sha256": "09f0f77bf1467d52e6d32feba2e92a9e1668f155c2096e16a059c37e7bf0c8cc"
+    },
+    {
+      "path": "src/product/app/browser-api-runtime.ts",
+      "sha256": "82fa6730d54a9dc38db832e5213efa7896e3f3444f45ee21136bf4593ba7e83d"
+    },
+    {
+      "path": "src/product/app/browser-api-worker-url.d.ts",
+      "sha256": "be66757330776215ca14aafe6cbf143d08aea055ee5bba70aca70698b9219961"
+    },
+    {
+      "path": "src/product/app/browser-api.ts",
+      "sha256": "81e70aa1e9e7a0ef083a0999bf0881e0ef1ddeef3810df95a131ef7d74c7463a"
+    },
+    {
+      "path": "src/product/app/research-api-binding.ts",
+      "sha256": "2d4a4f0f3e1597e62f0fd5591fa85a4fc4eb1803c386ebd3f18566ab2ffb06d5"
+    },
+    {
+      "path": "src/product/app/research-api-export.ts",
+      "sha256": "4128f26eaf546175f50154a175d04b5d898456932a5370e63b3da3ef83094b13"
+    },
+    {
+      "path": "src/product/app/research-api-runtime.ts",
+      "sha256": "774b11f5fe3e917bf93abd7079275d129355dc4d67848989b4af091f27cb0a33"
+    },
+    {
+      "path": "src/product/lab/experiments/panel.ts",
+      "sha256": "a2d7a5128ae8bae4fb4beb972acb87266e9b2b9d72e9f29a7786b9265016821d"
+    },
+    {
+      "path": "src/product/lab/projects/panel.ts",
+      "sha256": "bb1985e3272ddeee73474639231b069cae39e8d98ff6fd9330445f1e4e774e0a"
+    },
+    {
+      "path": "src/product/lab/research/capture/artifact.ts",
+      "sha256": "7bb2ed41b5ee00d09fb7b1eb0bba8e2baef750a1fb4b281d8a9b05eb08af1f75"
+    },
+    {
+      "path": "src/product/lab/research/capture/camera.ts",
+      "sha256": "413d1df9c95d65f2aad0c2e92c947b0fa1fd5b774870bb89309a2f84ba8b972d"
+    },
+    {
+      "path": "src/product/lab/research/capture/contracts.ts",
+      "sha256": "5ea0cd8d1c77aaa255f79b2ea550c0faf24dca676a8741b6eedbd8da297631de"
+    },
+    {
+      "path": "src/product/lab/research/capture/imu.ts",
+      "sha256": "fce8d25b9688f4334fd20292686c4a72b8410353116deec8fa25856cd14485a7"
+    },
+    {
+      "path": "src/product/lab/research/capture/index.ts",
+      "sha256": "21984e9f5f62b3d65039d69770c7ab71010ce684d54b2eddd7f8af1805e7f647"
+    },
+    {
+      "path": "src/product/lab/research/capture/panel.ts",
+      "sha256": "3f9b3b7da56e7fa15ff33c0112961b6d6a893d328b39b0ebda53278f2c9dbf11"
+    },
+    {
+      "path": "src/product/lab/research/panel.ts",
+      "sha256": "322575408526e0457fe2c78a00a8e103038b0b6ce8ce5a9ecfcdc3db224b9cce"
+    },
+    {
+      "path": "tests/characterization/numerical-golden.fixture.json",
+      "sha256": "79d36988f19f22d4ce3d622081c20024de839a08a5a42145969a52273a4d5430"
+    },
+    {
+      "path": "tests/product/app/browser-api-provider.test.ts",
+      "sha256": "e7bbeb1879f52d7f2a56d75a82f92567be7637fd912535d0ea0ebcde74ddfca2"
+    },
+    {
+      "path": "tests/product/app/browser-api.test.ts",
+      "sha256": "f869872a7280c8d3f5ed3cb6600fe03f499d0f21e51322bf186150c02fe60824"
+    },
+    {
+      "path": "tests/product/app/research-api.test.ts",
+      "sha256": "b972cff876d6bbc630b658cd23f95bbf39953cfb181b0789457ae914d4e16c66"
+    },
+    {
+      "path": "tests/product/observations/live-capture.test.ts",
+      "sha256": "c4dbb8ab00fc8d72c5657623e8fe3dc32ed5aaa281a871901a54b972f55de395"
+    },
+    {
+      "path": "tmp/s28-api-finish-playwright.config.ts",
+      "sha256": "a1fdfddcdc7113c9ecd56a10c26fa77ae8e5ad16e5d14a21465137863eb7210c"
+    }
+  ],
+  "sourceSha256Basis": "UTF8 CRLF normalized to LF. These owned source/test/config paths matched before/after the final research browser run. This is scoped evidence, not a whole-current-tree dependency-closure capture.",
+  "browser": {
+    "path": "tmp/S28-api-finish-browser-final.json",
+    "sha256": "15e1b2793cc4955eee12acf88891a9c6c55bf52577dad39e4812dd96f8428f1c",
+    "stats": {
+      "startTime": "2026-11-09T04:24:16.577Z",
+      "duration": 79983.551,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "browserExitCode": 0,
+  "browserBuild": {
+    "root": "tmp/S28-api-finish-dist-20261109-r1",
+    "exitCode": 0,
+    "log": "tmp/S28-api-finish-build.log",
+    "postRunManifest": "tmp/S28-api-finish-build-manifest.json",
+    "manifestSha256": "1f4cd8ac6c0860618b9257fb4572239e507641b6f27f57e96fce65163c80c740",
+    "files": 288,
+    "scope": "Dedicated frozen production output, not shared dist. No automated pre/post build-byte capture was used for this group; final whole-stage attestation remains required."
+  },
+  "runnerPolicy": {
+    "projects": [
+      "chromium",
+      "mobile-chrome"
+    ],
+    "workers": 1,
+    "retries": 0,
+    "timeoutMs": 30000,
+    "expectTimeoutMs": 5000,
+    "video": "off (diagnostic only)",
+    "trace": "retain-on-failure",
+    "screenshot": "only-on-failure",
+    "assertions": "Exact plan/input/method/identity/count/axis/unit/warning checks. New cross-runtime summary-float comparison uses the unchanged S01 numeric bounds."
+  },
+  "crossRuntime": {
+    "fixture": "tests/characterization/numerical-golden.fixture.json",
+    "fixtureSha256": "79d36988f19f22d4ce3d622081c20024de839a08a5a42145969a52273a4d5430",
+    "numericBounds": {
+      "absolute": 1e-11,
+      "relative": 1e-10
+    },
+    "observed": [
+      {
+        "project": "chromium",
+        "maximumAbsolute": 2.7755575615628914e-17
+      },
+      {
+        "project": "mobile-chrome",
+        "maximumAbsolute": 2.7755575615628914e-17
+      }
+    ],
+    "initialFailure": {
+      "path": "tmp/S28-api-finish-browser-initial.json",
+      "sha256": "a8b6e54652ceb3713dccbd8e2f0536a925f38ecfbcd7e65fd204ffa878586886",
+      "stats": {
+        "startTime": "2026-11-09T04:21:05.699Z",
+        "duration": 83233.954,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      }
+    },
+    "correction": "The new Node-vs-Chromium computed-summary exact-equality assertion failed by1–2ULP. It was changed to the existing S01 numerical comparison, while plan/metadata/counts stayed exact. Native fixtures and tolerance values were not changed; initial screenshots/traces remain in tmp/S28-api-finish-results."
+  },
+  "retainedExports": [
+    {
+      "project": "chromium",
+      "name": "pendulum-product-paper-pack-v1.json",
+      "path": "tmp/S28-api-finish-downloads/chromium/pendulum-product-paper-pack-v1.json",
+      "bytes": 6336,
+      "sha256": "896577d1304b74508e6f7d341a2f28ae424fe6bd31eacd6659c3eb77b607202e",
+      "contentType": "application/json",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "chromium",
+      "name": "pendulum-product-figure-manifest-v1.json",
+      "path": "tmp/S28-api-finish-downloads/chromium/pendulum-product-figure-manifest-v1.json",
+      "bytes": 875,
+      "sha256": "944f1a03ffaa59824956234ac54bcd4b94eac7e9d5222d89fa383ad89c5e32b7",
+      "contentType": "application/json",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "chromium",
+      "name": "pendulum-product-research-figures-v1.html",
+      "path": "tmp/S28-api-finish-downloads/chromium/pendulum-product-research-figures-v1.html",
+      "bytes": 18160,
+      "sha256": "cad5d656e533333a9c6b3bb16c0cd9d819ecf0fa4b37a7e9b8cf0434e6f19fee",
+      "contentType": "text/html",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "chromium",
+      "name": "pendulum-product-research-methods-v1.tex",
+      "path": "tmp/S28-api-finish-downloads/chromium/pendulum-product-research-methods-v1.tex",
+      "bytes": 1309,
+      "sha256": "f85a38da01f2d5ac01019069a2a0b1d41d5561d5916d1dc9e3fcff5068e155ef",
+      "contentType": "application/x-tex",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "chromium",
+      "name": "pendulum-product-research-v1.ipynb",
+      "path": "tmp/S28-api-finish-downloads/chromium/pendulum-product-research-v1.ipynb",
+      "bytes": 10715,
+      "sha256": "f52e4766252f6623597646f05509845374564b80323fd13ec412c99fec324ae9",
+      "contentType": "application/json",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "chromium",
+      "name": "pendulum-project-41158eaa-5edb-4165-a5f9-359a9ff67b40.zip",
+      "path": "tmp/S28-api-finish-downloads/chromium/pendulum-project-41158eaa-5edb-4165-a5f9-359a9ff67b40.zip",
+      "bytes": 38837,
+      "sha256": "181f617c7ed401f36f8c39a0a683d767a6be617e3b2e837302d4193407bcb195",
+      "contentType": "application/zip",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "mobile-chrome",
+      "name": "pendulum-product-paper-pack-v1.json",
+      "path": "tmp/S28-api-finish-downloads/mobile-chrome/pendulum-product-paper-pack-v1.json",
+      "bytes": 6336,
+      "sha256": "3d9c1b0a290f7b5837ff8672ebf706a2bc655b749c92d337facee029253e1a05",
+      "contentType": "application/json",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "mobile-chrome",
+      "name": "pendulum-product-figure-manifest-v1.json",
+      "path": "tmp/S28-api-finish-downloads/mobile-chrome/pendulum-product-figure-manifest-v1.json",
+      "bytes": 875,
+      "sha256": "141d3d013eb166ce4fc376795c017048ce732faccd77d36de7d51df42edd5951",
+      "contentType": "application/json",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "mobile-chrome",
+      "name": "pendulum-product-research-figures-v1.html",
+      "path": "tmp/S28-api-finish-downloads/mobile-chrome/pendulum-product-research-figures-v1.html",
+      "bytes": 18160,
+      "sha256": "498e90e5efd7b83dd15d43716d3b13bcd0439f50332e16c56cd9f0cf14335cfe",
+      "contentType": "text/html",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "mobile-chrome",
+      "name": "pendulum-product-research-methods-v1.tex",
+      "path": "tmp/S28-api-finish-downloads/mobile-chrome/pendulum-product-research-methods-v1.tex",
+      "bytes": 1309,
+      "sha256": "e9a56aff2bbd148eb4c0e0f9429832ac911243bd3785bbcb0ebe2393636be41a",
+      "contentType": "application/x-tex",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "mobile-chrome",
+      "name": "pendulum-product-research-v1.ipynb",
+      "path": "tmp/S28-api-finish-downloads/mobile-chrome/pendulum-product-research-v1.ipynb",
+      "bytes": 10715,
+      "sha256": "171cc596ad5c100df2e2cfc3dee42047835ae21ceab429f39825c2831ae304fb",
+      "contentType": "application/json",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    },
+    {
+      "project": "mobile-chrome",
+      "name": "pendulum-project-1394ebcb-bd1f-4cd0-9c94-03964a569e83.zip",
+      "path": "tmp/S28-api-finish-downloads/mobile-chrome/pendulum-project-1394ebcb-bd1f-4cd0-9c94-03964a569e83.zip",
+      "bytes": 38837,
+      "sha256": "2cf4a70e7a626e870678c4e32350c6be69b32426f03b16f7a400fb7cda8afda9",
+      "contentType": "application/zip",
+      "source": "Exact Playwright JSON attachment body (base64 decoded)"
+    }
+  ],
+  "notebookExecution": {
+    "python": "3.12.9",
+    "exitCode": 0,
+    "log": "tmp/S28-api-finish-notebooks-python.log",
+    "logSha256": "ade1ad2d1142d818139c7fc2383a3e19943b38fa5265310696e3a9dc0fac05ee",
+    "scope": "Executed every code cell (one per notebook) from both actual browser-downloaded notebook attachment bodies. Compared project identity/schema with each actual exported S24 ZIP; verified every declared project artifact byte length and SHA256. Exported notebooks remain unchanged with null execution counts."
+  },
+  "priorTargetedUnits": {
+    "path": "tmp/S28-research-api-unit.json",
+    "sha256": "a6ff63a5c91f3ceac32a4a4a875144f9f2d086ef820a2589d0edc3769219160c",
+    "stats": {
+      "success": true,
+      "numTotalTests": 32,
+      "numPassedTests": 32,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    }
+  },
+  "priorBrowserGroups": {
+    "baseApi": {
+      "path": "tmp/S28-browser-api-browser.json",
+      "sha256": "5a58b0f9d3a30803641c9f32cb7e65cc83aa57b9fb95cdfd25b32e7236c610b2",
+      "stats": {
+        "startTime": "2026-11-06T00:38:00.329Z",
+        "duration": 72400.252,
+        "expected": 10,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "liveCapture": {
+      "path": "tmp/S28-live-capture-browser.json",
+      "sha256": "f69083b0bd18ee34befaddf6ec25ebe2be3c9c67721ce8d1fcfa5f899b722885",
+      "stats": {
+        "startTime": "2026-11-06T00:59:44.758Z",
+        "duration": 98266.255,
+        "expected": 10,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "scope": "Historical production groups, each10passed. Current research run independently exercises base activation/state command and S22/S24 relationships. Camera metadata units were subsequently narrowed to s/rad; its native session unit assertion covers the correction. Final full-stage browser gate must cover current shared source."
+  },
+  "checks": {
+    "targetEslint": {
+      "exitCode": 0,
+      "log": "tmp/S28-api-finish-eslint.log"
+    },
+    "scopedTypecheck": {
+      "exitCode": 0,
+      "command": "npx tsc --noEmit -p tmp/tsconfig-S28-api-finish.json",
+      "configSha256": "35bf950eb2c144770b2c914ac913a5ef01eccb34e08ec815bd4e47965ce742f1",
+      "log": "tmp/S28-api-finish-scoped-typecheck.log"
+    },
+    "wholeTypecheck": {
+      "exitCode": 2,
+      "log": "tmp/S28-api-finish-typecheck.log",
+      "scope": "Only in-progress scripts/redesign/parity-certificate.ts diagnostics; no API/capture/research-family diagnostics. Not asserted passed."
+    }
+  },
+  "coverage": [
+    "All15 exact native research method names use real open providers and declare product-research-api/v1 return schemas; unopened providers fail explicitly.",
+    "S21 actual settings, native workers, cancellation, explicit resume and route-disposal rejection.",
+    "S22 raw CSV preview/original lineage and separate confirmation; live capture uses unchanged native collectors with bounded streams and late-permission cleanup.",
+    "S24 actual recorded run files, capture busy guards, data-backed SVG figures, paper pack/figure manifest/offline HTML/LaTeX/notebook/actual ZIP exports.",
+    "Unknown global namespaces and user replacements are preserved; base/research publication and both disposal orders are unit-tested.",
+    "320px keyboard/full axe checks and actual browser MediaStream fixtures were exercised in the relevant cases."
+  ],
+  "limitations": [
+    "Pixel5 is browser emulation; physical IMU/camera devices, browser permission UX on physical devices and other browser engines remain unverified.",
+    "Live camera capture preserves native derived CSV/calibration/metadata; camera frames/video/audio are not recorded. It is imported as sensor-derived data, never as fabricated retained video.",
+    "Versioned product research returns do not impersonate legacy browser-storage/PNG-canvas structures; original native app API is unchanged.",
+    "Checksums establish byte integrity and lineage, not external authenticity, scientific/human review or solver-buffer continuation.",
+    "This report does not certify all134parity rows, S28 completion, user approval or cutover."
+  ]
+}

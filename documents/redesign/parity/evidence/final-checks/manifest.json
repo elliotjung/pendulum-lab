@@ -1,0 +1,878 @@
+{
+  "schema": "pendulum-s28-final-checks-exact-byte-archive/v1",
+  "createdAt": "2026-11-17T00:46:53.716496+00:00",
+  "purpose": "Exact original receipts/logs, with portable sidecar path mappings. Raw receipt JSON and historical tmp paths inside it are unchanged.",
+  "sourceCount": 55,
+  "uniquePortableFiles": 41,
+  "outcomes": [
+    {
+      "category": "quality",
+      "source": "tmp/S28-final-quality-20261117-r1-sequence.json",
+      "recordedComplete": true,
+      "recordCount": 13,
+      "recordedExitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inspectedHead": "527e0c91a67e5bbb99a604995dd2a740f401b24c"
+    },
+    {
+      "category": "standalone",
+      "source": "tmp/S28-final-standalone-20261117-r1-sequence.json",
+      "recordedComplete": true,
+      "recordCount": 1,
+      "recordedExitCodes": [
+        0
+      ],
+      "inspectedHead": "527e0c91a67e5bbb99a604995dd2a740f401b24c"
+    },
+    {
+      "category": "post-browser-history",
+      "source": "tmp/S28-post-browser-evidence-20261117-r2-sequence.json",
+      "recordedExitCodes": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "interpretation": "First three successful commands remain actual0. Original fourth command remains actual1 negative history; separate successful positive capture is not written into this sequence."
+    },
+    {
+      "category": "epoch-reconciliation",
+      "source": "tmp/S28-final-unit-epoch-reconciliation-20261117-r2.json",
+      "acceptedSourceEpochReconciliation": true,
+      "comparisons": [
+        {
+          "epoch": "whole-r4",
+          "changed": 19,
+          "added": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "protectedSourceChanges": 0
+        },
+        {
+          "epoch": "selected-724",
+          "changed": 8,
+          "added": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "protectedSourceChanges": 0
+        }
+      ],
+      "actualExitCode": null,
+      "exitNote": "No exit field in this source; accepted:true is retained without inventing an actual0 receipt."
+    },
+    {
+      "category": "preservation",
+      "source": "tmp/S28-final-preservation-20261117-r1.json",
+      "baselineFiles": 2175,
+      "equivalentFiles": 2101,
+      "changedFileCount": 74,
+      "unexpectedProtectedChanges": [],
+      "protectedComparisonPassesWithDeclaredExceptions": true,
+      "desktopRawHashesAllMatch": true,
+      "actualExitCode": null,
+      "exitNote": "Only reported decision fields are copied; no absent exit field is invented."
+    },
+    {
+      "category": "separate-positive-success",
+      "capture": {
+        "path": "documents/redesign/parity/evidence/final-positive-parity-20261117-r3.capture.json",
+        "sha256": "434ebdc6283aa396701fb0234388f859fe5f3380ddb4fada0e3da127143417ab"
+      },
+      "report": {
+        "path": "documents/redesign/parity/evidence/final-positive-parity-20261117-r3.report.json",
+        "sha256": "1754aafc68cb125beea51af5ccc871ca14c94482d8ff4ba5aa5c6e4993b70d8e"
+      },
+      "actualExitCode": 0,
+      "actualExitCodeSource": "documents/redesign/parity/evidence/final-positive-parity-20261117-r3.capture.json#exitCode",
+      "captureValid": true,
+      "reportedPassed": 109,
+      "reportedPending": 0,
+      "actualReportFiles": 7,
+      "note": "Capture/report already portable in evidence; not duplicated in final-checks."
+    },
+    {
+      "category": "prehash-stop-history",
+      "source": "tmp/S28-cache-r2-pre-move-stop-20261117.json",
+      "taskPid": 3180,
+      "archiveDirectoryCreated": false,
+      "sourceCacheDirectoriesAllPresent": true,
+      "rawFailedEvidenceMutated": false,
+      "actualExitCode": null,
+      "note": "Preserve the stop record without inventing a process exit code."
+    }
+  ],
+  "files": [
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-sequence.json",
+      "sha256": "0092522534bcaef980a970e8e5cdda1afa1582c991f0a7ce57cc54a06fe10472",
+      "bytes": 11846,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "Unchanged actual sequence receipt"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-sequence.json"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-typecheck.log",
+      "sha256": "84c2b92126c9a6c56ea89050da0c715444851bc5ddcf4809d156d95ce12c7c8b",
+      "bytes": 64,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "typecheck / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#typecheck.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-typecheck.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-typecheck.log.stdout",
+      "sha256": "aba79ddf14cc2c63b8bdaf9a7113c4d2f9f207cb3a38bc190f52c0ff1860115d",
+      "bytes": 62,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "typecheck / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#typecheck.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-typecheck.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-typecheck.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "typecheck / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#typecheck.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-lint.log",
+      "sha256": "4c611707110f8d6a25e06e2394e44e98c6227082de95ee47753ca5f261bab890",
+      "bytes": 328,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "lint / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#lint.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-lint.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-lint.log.stdout",
+      "sha256": "175fedf2f057df263a23a829283e5508bfa2ba2c5225140cbb38602d7cd1d82c",
+      "bytes": 326,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "lint / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#lint.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-lint.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-lint.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "lint / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#lint.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-format-check.log",
+      "sha256": "f66fa1f09416533de276ab99b6785d934e0c4c4966687abf124e279a6dfdc797",
+      "bytes": 171,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "format-check / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#format-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-format-check.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-format-check.log.stdout",
+      "sha256": "8353d37798ce370f90a70fd10e59eb6e8563582833a155e3fdab4a9b5109edbc",
+      "bytes": 169,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "format-check / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#format-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-format-check.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-format-check.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "format-check / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#format-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-check.log",
+      "sha256": "5e346819d8d34cedc3f17c7e9cfc7ddc0e4a6c4baacf85797726f2b301b08d08",
+      "bytes": 155,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-check / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-redesign-check.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-check.log.stdout",
+      "sha256": "286c895c323cf8532785288108d917892d8bdbb77c9a2fc5dbf08908348f6b73",
+      "bytes": 153,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-check / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-redesign-check.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-check.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-check / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-catalog-check.log",
+      "sha256": "3eb4b9dc5e1c721e9864629a86bcc533af667051874a5ea3d343d54e63d788b0",
+      "bytes": 255,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-catalog-check / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-catalog-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-redesign-catalog-check.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-catalog-check.log.stdout",
+      "sha256": "be2854af0f16eba51d9540c362b35d4afc2340093fc561289b3cd943b53c7034",
+      "bytes": 253,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-catalog-check / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-catalog-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-redesign-catalog-check.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-catalog-check.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-catalog-check / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-catalog-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-learn-check.log",
+      "sha256": "8823258822006fd92958f03ed1c78a73b36403be021d914c04872882d0dd9b04",
+      "bytes": 211,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-learn-check / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-learn-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-redesign-learn-check.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-learn-check.log.stdout",
+      "sha256": "c4386f54d9117551f40c46584b118a8501d0d97b53cba0ef2f985ce764cfede5",
+      "bytes": 209,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-learn-check / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-learn-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-redesign-learn-check.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-redesign-learn-check.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "redesign-learn-check / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#redesign-learn-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-claims-check.log",
+      "sha256": "13f822751f6a5c1584f41e845a7f671e6f56e3e5e7d8cd1335638036f3ea0f1d",
+      "bytes": 148,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "claims-check / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#claims-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-claims-check.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-claims-check.log.stdout",
+      "sha256": "2520f9767cbaf699c7627a9757a3f1c20931f86a08580db304f901ad64d1138a",
+      "bytes": 146,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "claims-check / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#claims-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-claims-check.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-claims-check.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "claims-check / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#claims-check.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-quality-contracts.log",
+      "sha256": "5b48f021b7e13de7c41a16c87231c16cee65ea158c6337de508d2afabd93226d",
+      "bytes": 547,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "quality-contracts / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#quality-contracts.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-quality-contracts.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-quality-contracts.log.stdout",
+      "sha256": "fd681b8be803f1c5999cc3e5e679c747712d39b3a878bee2c0902e6a2c7a2830",
+      "bytes": 545,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "quality-contracts / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#quality-contracts.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-quality-contracts.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-quality-contracts.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "quality-contracts / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#quality-contracts.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-markdown-assets.log",
+      "sha256": "c9b33cf7d642d9931f938ed63f647fe5fa27373a828fb1e3c642f23a26269c9c",
+      "bytes": 162,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-markdown-assets / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-markdown-assets.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-audit-markdown-assets.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-markdown-assets.log.stdout",
+      "sha256": "f14ef9fd8efc449459147e7dac2d683fea6073ae368650f5e83e5cf6ed481bf1",
+      "bytes": 160,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-markdown-assets / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-markdown-assets.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-audit-markdown-assets.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-markdown-assets.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-markdown-assets / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-markdown-assets.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-public-artifacts.log",
+      "sha256": "dfd0c21150b1bb4eb61a39b175ab27ab5c134dd130a1e544469fdb0f18a0c524",
+      "bytes": 191,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-public-artifacts / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-public-artifacts.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-audit-public-artifacts.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-public-artifacts.log.stdout",
+      "sha256": "bc6b9d37ddaa059ca4dddf8393a44fe8790d11b2b3c52c491690f7c3d0571c29",
+      "bytes": 189,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-public-artifacts / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-public-artifacts.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-audit-public-artifacts.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-public-artifacts.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-public-artifacts / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-public-artifacts.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-modules.log",
+      "sha256": "110c74e346443b20227c314d7fd50647047a49f7a4a7406797e96e188770729f",
+      "bytes": 164,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-modules / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-modules.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-audit-modules.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-modules.log.stdout",
+      "sha256": "7ce4edef7bb0d258e50dac543a7d49fd18f34d0c331df32a4dfa9c77d19a8845",
+      "bytes": 162,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-modules / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-modules.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-audit-modules.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-audit-modules.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "audit-modules / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#audit-modules.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-smoke-miniflare-images.log",
+      "sha256": "5f3e7a475e4399e2fc4eb4bca232016915b317e9fba4306734128c2e1d2021da",
+      "bytes": 177,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "smoke-miniflare-images / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#smoke-miniflare-images.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-smoke-miniflare-images.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-smoke-miniflare-images.log.stdout",
+      "sha256": "c03c62117f5453baaa4b4b1435b8483ef59ea0343cfb577d6d6479971fd4590f",
+      "bytes": 175,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "smoke-miniflare-images / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#smoke-miniflare-images.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-smoke-miniflare-images.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-smoke-miniflare-images.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "smoke-miniflare-images / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#smoke-miniflare-images.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-validate-scope.log",
+      "sha256": "b72ab4fef81a0ca0ac38f8b149a229885af20510a4f7f80edc268fbd939242d8",
+      "bytes": 197,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "validate-scope / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#validate-scope.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-validate-scope.log"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-validate-scope.log.stdout",
+      "sha256": "f59ec629ba0cc85a78cd0caa8b18a50d008ea54eb69e0cdb1577a1a3fa979678",
+      "bytes": 195,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "validate-scope / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#validate-scope.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-quality-20261117-r1-validate-scope.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-quality-20261117-r1-validate-scope.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "quality",
+          "role": "validate-scope / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-quality-20261117-r1-sequence.json#validate-scope.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-final-standalone-20261117-r1-sequence.json",
+      "sha256": "325459803140edb7423e47c46ec0181b3b0b8ecfe1a5713310c3c3b24c6feb0e",
+      "bytes": 1096,
+      "contexts": [
+        {
+          "category": "standalone",
+          "role": "Unchanged actual sequence receipt"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-standalone-20261117-r1-sequence.json"
+    },
+    {
+      "source": "tmp/S28-final-standalone-20261117-r1-file-standalone.log",
+      "sha256": "cdc22e0caf4d85a678f3373e0492d4e381f3e0cf1377df5ad139525136c60ad3",
+      "bytes": 262,
+      "contexts": [
+        {
+          "category": "standalone",
+          "role": "file-standalone / log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-standalone-20261117-r1-sequence.json#file-standalone.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-standalone-20261117-r1-file-standalone.log"
+    },
+    {
+      "source": "tmp/S28-final-standalone-20261117-r1-file-standalone.log.stdout",
+      "sha256": "b06312d1e278aafa142bce1b08c6e540ed8fd09d2c502a0c48717f8d58afa1b6",
+      "bytes": 260,
+      "contexts": [
+        {
+          "category": "standalone",
+          "role": "file-standalone / stdout",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-standalone-20261117-r1-sequence.json#file-standalone.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-standalone-20261117-r1-file-standalone.log.stdout"
+    },
+    {
+      "source": "tmp/S28-final-standalone-20261117-r1-file-standalone.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "contexts": [
+        {
+          "category": "standalone",
+          "role": "file-standalone / stderr",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-final-standalone-20261117-r1-sequence.json#file-standalone.exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/shared-empty-output.log"
+    },
+    {
+      "source": "tmp/S28-post-browser-evidence-20261117-r2-sequence.json",
+      "sha256": "f7ec43a7d106a083616345bca79524ee8e72cb6cac527a503d9e350310376bae",
+      "bytes": 2305,
+      "contexts": [
+        {
+          "category": "post-browser-history",
+          "role": "Original four-step sequence; preserves initial failed positive step"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-post-browser-evidence-20261117-r2-sequence.json"
+    },
+    {
+      "source": "tmp/S28-final-bind-certificates-20261117-r2.log",
+      "sha256": "096afb6e68ac9661f8549d17848b57ac20392f7992810d93cd6500faaf458703",
+      "bytes": 190,
+      "contexts": [
+        {
+          "category": "post-browser-core-success",
+          "role": "bind-certificates",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-post-browser-evidence-20261117-r2-sequence.json#bind-certificates.actualExitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-bind-certificates-20261117-r2.log"
+    },
+    {
+      "source": "tmp/S28-final-write-matrix-20261117-r2.log",
+      "sha256": "8549bb9cf22a35762a554a8c08b05f8adb22055798f439c6bcc4a7a200671195",
+      "bytes": 186,
+      "contexts": [
+        {
+          "category": "post-browser-core-success",
+          "role": "write-matrix",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-post-browser-evidence-20261117-r2-sequence.json#write-matrix.actualExitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-write-matrix-20261117-r2.log"
+    },
+    {
+      "source": "tmp/S28-final-certify-matrix-20261117-r2.log",
+      "sha256": "8549bb9cf22a35762a554a8c08b05f8adb22055798f439c6bcc4a7a200671195",
+      "bytes": 186,
+      "contexts": [
+        {
+          "category": "post-browser-core-success",
+          "role": "certify-matrix",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "tmp/S28-post-browser-evidence-20261117-r2-sequence.json#certify-matrix.actualExitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-write-matrix-20261117-r2.log"
+    },
+    {
+      "source": "tmp/S28-final-positive-parity-tests-20261117-r2.log",
+      "sha256": "a20a97fbb51156d8db18731daabe121449e6d6d9b4b9184a9273041e3754d938",
+      "bytes": 2384,
+      "contexts": [
+        {
+          "category": "initial-positive-negative",
+          "role": "positive-parity-tests",
+          "actualExitCode": 1,
+          "actualExitCodeSource": "tmp/S28-post-browser-evidence-20261117-r2-sequence.json#positive-parity-tests.actualExitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-positive-parity-tests-20261117-r2.log"
+    },
+    {
+      "source": "tmp/S28-final-unit-epoch-reconciliation-20261117-r2.json",
+      "sha256": "266780c15a12e189d3cee122092326017b0164f58b553cb22b1afca31eaf1967",
+      "bytes": 20912,
+      "contexts": [
+        {
+          "category": "epoch-reconciliation",
+          "role": "Accepted whole/current and724/current byte-epoch comparison, not a new unit execution"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-unit-epoch-reconciliation-20261117-r2.json"
+    },
+    {
+      "source": "tmp/S28-final-unit-epoch-reconciliation-20261117-r2.log",
+      "sha256": "de5577342993ac1562b6f4823b1806696d2eb4c18c9b73b95784b64fbf717084",
+      "bytes": 322,
+      "contexts": [
+        {
+          "category": "epoch-reconciliation",
+          "role": "Original command output; this log has no explicit exit field"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-unit-epoch-reconciliation-20261117-r2.log"
+    },
+    {
+      "source": "tmp/S28-final-preservation-20261117-r1.json",
+      "sha256": "bfba443db02e786023091e466e8cd7094ed15943924def93554bc0c7d31b0fb2",
+      "bytes": 755024,
+      "contexts": [
+        {
+          "category": "preservation",
+          "role": "Original complete read-only preservation report"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-preservation-20261117-r1.json"
+    },
+    {
+      "source": "tmp/S28-final-preservation-20261117-r1.log",
+      "sha256": "96f3210c150f27c13242eca522c011a5c70682dd61f80ea6634f08bfb47c9809",
+      "bytes": 199,
+      "contexts": [
+        {
+          "category": "preservation",
+          "role": "Original command output; no explicit exit field"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-final-preservation-20261117-r1.log"
+    },
+    {
+      "source": "tmp/S28-positive-parity-recheck-20261117-r3.log",
+      "sha256": "f5700002eba5f4e588bc11576df39fd634254d7fe7719061fa0c36429bee73e6",
+      "bytes": 149,
+      "contexts": [
+        {
+          "category": "separate-positive-success",
+          "role": "Original separate positive-recheck command log",
+          "actualExitCode": 0,
+          "actualExitCodeSource": "documents/redesign/parity/evidence/final-positive-parity-20261117-r3.capture.json#exitCode"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-positive-parity-recheck-20261117-r3.log"
+    },
+    {
+      "source": "tmp/S28-cache-r2-pre-move-stop-20261117.json",
+      "sha256": "957b0f5cbbfb9f6d0aac31caafe605e460f9797e6dd639ba4d4d70db3b392af6",
+      "bytes": 542,
+      "contexts": [
+        {
+          "category": "prehash-stop-history",
+          "role": "Task-owned slow prehash was stopped before archive creation/movement; not a passing test or final archival receipt"
+        }
+      ],
+      "portablePath": "documents/redesign/parity/evidence/final-checks/S28-cache-r2-pre-move-stop-20261117.json"
+    }
+  ],
+  "missingSources": [],
+  "secrets": "Not collected: secret scan has not run; no secret result is fabricated.",
+  "newAuditOrTestExecution": false,
+  "rawHistoricalReceiptMutation": false,
+  "deduplication": "Only byte-identical files share a portable artifact, notably empty stderr streams and identical matrix write/certify logs."
+}

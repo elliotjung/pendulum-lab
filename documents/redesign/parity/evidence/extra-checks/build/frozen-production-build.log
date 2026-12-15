@@ -1,0 +1,301 @@
+catalog check ok: 135 definitions; 35 systems, 51 analyses, 21 integrators, 28 auxiliary; bidirectional baseline coverage and source exports verified
+vite v8.1.4 building client environment for production...
+[2K
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "C:/Users/junge/Desktop/pendulum_lab_modular/src/runtime/wasmNChain.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:url" has been externalized for browser compatibility, imported by "C:/Users/junge/Desktop/pendulum_lab_modular/src/runtime/wasmNChain.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "C:/Users/junge/Desktop/pendulum_lab_modular/src/runtime/wasmEnsemble.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:url" has been externalized for browser compatibility, imported by "C:/Users/junge/Desktop/pendulum_lab_modular/src/runtime/wasmEnsemble.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "C:/Users/junge/Desktop/pendulum_lab_modular/src/runtime/wasmNChain.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:url" has been externalized for browser compatibility, imported by "C:/Users/junge/Desktop/pendulum_lab_modular/src/runtime/wasmNChain.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "C:/Users/junge/Desktop/pendulum_lab_modular/src/runtime/wasmEnsemble.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:url" has been externalized for browser compatibility, imported by "C:/Users/junge/Desktop/pendulum_lab_modular/src/runtime/wasmEnsemble.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+transforming...✓ 952 modules transformed.
+rendering chunks...
+computing gzip size...
+tmp/S28-final-production-dist-20261110-r1/reviewer.html                                           1.14 kB │ gzip:   0.57 kB
+tmp/S28-final-production-dist-20261110-r1/next.html                                               1.21 kB │ gzip:   0.70 kB
+tmp/S28-final-production-dist-20261110-r1/assets/physics.worker-BCYK8ieF.js                       2.90 kB
+tmp/S28-final-production-dist-20261110-r1/assets/pendulum-kernel-CLdaOOY5.wasm                    6.27 kB │ gzip:   3.00 kB
+tmp/S28-final-production-dist-20261110-r1/assets/field-resonance.worker-ete_GC3G.js              15.24 kB
+tmp/S28-final-production-dist-20261110-r1/assets/labSidePlots.worker-AmSouqpY.js                 15.85 kB
+tmp/S28-final-production-dist-20261110-r1/assets/mainCanvas.worker-RkgrcYFU.js                   18.36 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-expansion.worker-VhSbYYKA.js             76.26 kB
+tmp/S28-final-production-dist-20261110-r1/assets/data-driven.worker-BqOayrul.js                  76.34 kB
+tmp/S28-final-production-dist-20261110-r1/assets/expansion.worker-BwNW0Gix.js                    77.21 kB
+tmp/S28-final-production-dist-20261110-r1/app.html                                               96.56 kB │ gzip:  15.96 kB
+tmp/S28-final-production-dist-20261110-r1/assets/chaos.worker-BB4WkyZu.js                       131.13 kB
+tmp/S28-final-production-dist-20261110-r1/assets/ogy.worker-CLT6Ydcb.js                         158.61 kB
+tmp/S28-final-production-dist-20261110-r1/assets/discrete.worker-dWp_aMgC.js                    165.92 kB
+tmp/S28-final-production-dist-20261110-r1/assets/network.worker-D1q7pD0C.js                     179.00 kB
+tmp/S28-final-production-dist-20261110-r1/assets/constraint.worker-DqGpsCr2.js                  181.95 kB
+tmp/S28-final-production-dist-20261110-r1/assets/nonlinear.worker-XVGtcO6q.js                   184.47 kB
+tmp/S28-final-production-dist-20261110-r1/assets/driven.worker-D10ig9jO.js                      185.22 kB
+tmp/S28-final-production-dist-20261110-r1/assets/field.worker-Ba1rB50f.js                       189.09 kB
+tmp/S28-final-production-dist-20261110-r1/assets/chain.worker-BEJFB7D0.js                       203.05 kB
+tmp/S28-final-production-dist-20261110-r1/assets/runtime-acceleration.worker-CJ-qPcRV.js        208.50 kB
+tmp/S28-final-production-dist-20261110-r1/assets/planar.worker-__V7mVOu.js                      211.64 kB
+tmp/S28-final-production-dist-20261110-r1/assets/spatial.worker-63ZYWUPl.js                     216.27 kB
+tmp/S28-final-production-dist-20261110-r1/assets/structure-diagnostics.worker-CQOhwSpr.js       225.51 kB
+tmp/S28-final-production-dist-20261110-r1/assets/core.worker-89Bjrxtd.js                        397.18 kB
+tmp/S28-final-production-dist-20261110-r1/assets/advanced.worker-B5WB_uAR.js                    419.75 kB
+tmp/S28-final-production-dist-20261110-r1/assets/stability.worker-B4mVZwy4.js                   424.54 kB
+tmp/S28-final-production-dist-20261110-r1/assets/batch.worker-D8jF6-Kl.js                       433.69 kB
+tmp/S28-final-production-dist-20261110-r1/assets/inverse.worker-Bkguymxk.js                     486.55 kB
+tmp/S28-final-production-dist-20261110-r1/assets/extended.worker-DNcIeqwd.js                    501.15 kB
+tmp/S28-final-production-dist-20261110-r1/assets/package.worker-dx7CTdSb.js                     591.75 kB
+tmp/S28-final-production-dist-20261110-r1/assets/research-focus.worker-CK54MMY6.js              948.33 kB
+tmp/S28-final-production-dist-20261110-r1/assets/project-DsGlxrel.css                             0.76 kB │ gzip:   0.33 kB
+tmp/S28-final-production-dist-20261110-r1/assets/chain-lab-Bcnp_PPx.css                           0.97 kB │ gzip:   0.44 kB
+tmp/S28-final-production-dist-20261110-r1/assets/spatial-lab-DfdtZ0NE.css                         1.17 kB │ gzip:   0.49 kB
+tmp/S28-final-production-dist-20261110-r1/assets/constraint-lab-BlEFXzzp.css                      1.20 kB │ gzip:   0.49 kB
+tmp/S28-final-production-dist-20261110-r1/assets/driven-lab-BLBSQMnq.css                          1.28 kB │ gzip:   0.45 kB
+tmp/S28-final-production-dist-20261110-r1/assets/discrete-lab-DAd0eslQ.css                        1.37 kB │ gzip:   0.50 kB
+tmp/S28-final-production-dist-20261110-r1/assets/nonlinear-lab-CNxyR6Al.css                       1.51 kB │ gzip:   0.49 kB
+tmp/S28-final-production-dist-20261110-r1/assets/network-lab-DX2yUDct.css                         1.68 kB │ gzip:   0.55 kB
+tmp/S28-final-production-dist-20261110-r1/assets/field-lab-dzuszA5d.css                           1.88 kB │ gzip:   0.61 kB
+tmp/S28-final-production-dist-20261110-r1/assets/reviewer-BK5HKbT9.css                            5.86 kB │ gzip:   1.82 kB
+tmp/S28-final-production-dist-20261110-r1/assets/diagnostics-B3i6pc9O.css                         9.68 kB │ gzip:   1.61 kB
+tmp/S28-final-production-dist-20261110-r1/assets/next--VP4hhOQ.css                               38.20 kB │ gzip:   7.02 kB
+tmp/S28-final-production-dist-20261110-r1/assets/app-DJPr63IY.css                               113.18 kB │ gzip:  20.79 kB
+tmp/S28-final-production-dist-20261110-r1/assets/schema-8AW0wuug.js                               0.02 kB │ gzip:   0.04 kB
+tmp/S28-final-production-dist-20261110-r1/assets/session-C6v-ROh7.js                              0.15 kB │ gzip:   0.13 kB
+tmp/S28-final-production-dist-20261110-r1/assets/rolldown-runtime-DK3Fl9T5.js                     0.15 kB │ gzip:   0.15 kB
+tmp/S28-final-production-dist-20261110-r1/assets/browser-api-binding-BUmKp_qF.js                  0.29 kB │ gzip:   0.27 kB
+tmp/S28-final-production-dist-20261110-r1/assets/dom-CuEJMCJS.js                                  0.40 kB │ gzip:   0.24 kB
+tmp/S28-final-production-dist-20261110-r1/assets/research-api-binding-Bv265eH3.js                 0.45 kB │ gzip:   0.38 kB
+tmp/S28-final-production-dist-20261110-r1/assets/browser-api-publication-C-gxgUWk.js              0.52 kB │ gzip:   0.36 kB
+tmp/S28-final-production-dist-20261110-r1/assets/focus-notice-r-m-KObf.js                         0.59 kB │ gzip:   0.47 kB
+tmp/S28-final-production-dist-20261110-r1/assets/artifact-DZH5229X.js                             0.60 kB │ gzip:   0.38 kB
+tmp/S28-final-production-dist-20261110-r1/assets/learn-source-Bx80AIlB.js                         0.62 kB │ gzip:   0.46 kB
+tmp/S28-final-production-dist-20261110-r1/assets/modulepreload-polyfill-Dezn_h7o.js               0.69 kB │ gzip:   0.39 kB
+tmp/S28-final-production-dist-20261110-r1/assets/artifact-D2vjO7HQ.js                             0.91 kB │ gzip:   0.53 kB
+tmp/S28-final-production-dist-20261110-r1/assets/product-setup-legacy-DhIQXORK.js                 1.15 kB │ gzip:   0.71 kB
+tmp/S28-final-production-dist-20261110-r1/assets/preload-helper-HclGiUj8.js                       1.21 kB │ gzip:   0.67 kB
+tmp/S28-final-production-dist-20261110-r1/assets/result-C72PuJHC.js                               1.45 kB │ gzip:   0.83 kB
+tmp/S28-final-production-dist-20261110-r1/assets/client-D4FNeDTK.js                               1.51 kB │ gzip:   0.84 kB
+tmp/S28-final-production-dist-20261110-r1/assets/json-Cehc3YKM.js                                 1.52 kB │ gzip:   0.77 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-densitytab-DE1TrcLP.js                       1.57 kB │ gzip:   0.83 kB
+tmp/S28-final-production-dist-20261110-r1/assets/AudioSonifier-DWn27mjq.js                        1.68 kB │ gzip:   0.74 kB
+tmp/S28-final-production-dist-20261110-r1/assets/reproducibility-focus-config--zexnboa.js         1.74 kB │ gzip:   1.02 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tabs-gBW9HMss.js                                 2.01 kB │ gzip:   0.94 kB
+tmp/S28-final-production-dist-20261110-r1/assets/transfer-B7og8nsl.js                             2.08 kB │ gzip:   1.03 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-link-session-B-P_O6nR.js                  2.12 kB │ gzip:   1.10 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-clvtab-DmjBz4Wl.js                           2.14 kB │ gzip:   1.04 kB
+tmp/S28-final-production-dist-20261110-r1/assets/safe-BGPPUcYu.js                                 2.16 kB │ gzip:   1.26 kB
+tmp/S28-final-production-dist-20261110-r1/assets/diagnostic-handoff-CpO_iyU5.js                   2.19 kB │ gzip:   1.14 kB
+tmp/S28-final-production-dist-20261110-r1/assets/reproducibility-focus-definitions-B1nyV5Ii.js    2.29 kB │ gzip:   1.27 kB
+tmp/S28-final-production-dist-20261110-r1/assets/playback-clock-rqVF5tlk.js                       2.36 kB │ gzip:   1.26 kB
+tmp/S28-final-production-dist-20261110-r1/assets/safe-data-C-YcoIVS.js                            2.43 kB │ gzip:   1.23 kB
+tmp/S28-final-production-dist-20261110-r1/assets/quantities-D4aXwNok.js                           2.46 kB │ gzip:   1.17 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-zeroonetab-DYdGagMS.js                       2.49 kB │ gzip:   1.24 kB
+tmp/S28-final-production-dist-20261110-r1/assets/state-BCbja3Fg.js                                2.57 kB │ gzip:   1.21 kB
+tmp/S28-final-production-dist-20261110-r1/assets/reproducibility-focus-project-aU2Dvma4.js        2.60 kB │ gzip:   1.49 kB
+tmp/S28-final-production-dist-20261110-r1/assets/client-BGdWEwpc.js                               2.66 kB │ gzip:   1.24 kB
+tmp/S28-final-production-dist-20261110-r1/assets/browser-api-runtime-C7FkOyht.js                  2.94 kB │ gzip:   1.53 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-lyapunovtab-DDFBcLJd.js                      3.00 kB │ gzip:   1.43 kB
+tmp/S28-final-production-dist-20261110-r1/assets/share-route-DFQ6JRpq.js                          3.08 kB │ gzip:   1.36 kB
+tmp/S28-final-production-dist-20261110-r1/assets/chaos-focus-definitions-CbxLXd2L.js              3.08 kB │ gzip:   1.43 kB
+tmp/S28-final-production-dist-20261110-r1/assets/command-index-Bdl5Zg8u.js                        3.27 kB │ gzip:   1.46 kB
+tmp/S28-final-production-dist-20261110-r1/assets/authoring-course-five-opFCe8yj.js                3.30 kB │ gzip:   1.66 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-rqatab-B41fA7uE.js                           3.35 kB │ gzip:   1.42 kB
+tmp/S28-final-production-dist-20261110-r1/assets/next-XVY5Efjy.js                                 3.35 kB │ gzip:   1.76 kB
+tmp/S28-final-production-dist-20261110-r1/assets/primitives-CBDR0Ghk.js                           3.36 kB │ gzip:   1.44 kB
+tmp/S28-final-production-dist-20261110-r1/assets/queue-DllL8zwX.js                                3.39 kB │ gzip:   1.62 kB
+tmp/S28-final-production-dist-20261110-r1/assets/dialog-BlN3npv-.js                               3.59 kB │ gzip:   1.66 kB
+tmp/S28-final-production-dist-20261110-r1/assets/network-DW1XeJAm.js                              3.84 kB │ gzip:   1.99 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-migration-session-CJhy40OS.js             3.99 kB │ gzip:   2.08 kB
+tmp/S28-final-production-dist-20261110-r1/assets/nonlinear-focus-definitions-DlvYfaCf.js          4.16 kB │ gzip:   1.76 kB
+tmp/S28-final-production-dist-20261110-r1/assets/nonlinear-focus-authoring-DPmFUJQ1.js            4.33 kB │ gzip:   2.15 kB
+tmp/S28-final-production-dist-20261110-r1/assets/core-plots-C5knsMp5.js                           4.42 kB │ gzip:   2.25 kB
+tmp/S28-final-production-dist-20261110-r1/assets/quantity-ChS8fCG2.js                             4.56 kB │ gzip:   2.11 kB
+tmp/S28-final-production-dist-20261110-r1/assets/extended-definitions-CUttdvhN.js                 4.67 kB │ gzip:   1.62 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-ftletab-BjfmQ-7b.js                          4.68 kB │ gzip:   2.01 kB
+tmp/S28-final-production-dist-20261110-r1/assets/SimulationClock-CpzSr2yX.js                      4.77 kB │ gzip:   1.54 kB
+tmp/S28-final-production-dist-20261110-r1/assets/s27-authoring-DQEb2qtb.js                        4.81 kB │ gzip:   2.37 kB
+tmp/S28-final-production-dist-20261110-r1/assets/product-setup-aLER-ycH.js                        4.83 kB │ gzip:   2.22 kB
+tmp/S28-final-production-dist-20261110-r1/assets/project-JoJ0oiM9.js                              5.01 kB │ gzip:   2.34 kB
+tmp/S28-final-production-dist-20261110-r1/assets/package-CNt7jSfA.js                              5.05 kB │ gzip:   1.93 kB
+tmp/S28-final-production-dist-20261110-r1/assets/native-display-DMluPGaR.js                       5.31 kB │ gzip:   2.68 kB
+tmp/S28-final-production-dist-20261110-r1/assets/native-display-renderer-DkPJvND9.js              5.32 kB │ gzip:   2.61 kB
+tmp/S28-final-production-dist-20261110-r1/assets/planar-schema-B_FBNp73.js                        5.70 kB │ gzip:   2.53 kB
+tmp/S28-final-production-dist-20261110-r1/assets/settings-DRAqv6Yo.js                             5.88 kB │ gzip:   2.56 kB
+tmp/S28-final-production-dist-20261110-r1/assets/library-UVwDk6fw.js                              5.93 kB │ gzip:   3.00 kB
+tmp/S28-final-production-dist-20261110-r1/assets/ResearchPlusSensorUi-akR15_Pf.js                 6.00 kB │ gzip:   2.62 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-sweeptab-DjCP9rZm.js                         6.13 kB │ gzip:   2.53 kB
+tmp/S28-final-production-dist-20261110-r1/assets/source-BKzduAJP.js                               6.17 kB │ gzip:   2.57 kB
+tmp/S28-final-production-dist-20261110-r1/assets/experimentWorkflowPolicy-HmeImA3b.js             6.28 kB │ gzip:   2.98 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-goldencentertab-CJbMy-0e.js                  6.45 kB │ gzip:   2.38 kB
+tmp/S28-final-production-dist-20261110-r1/assets/authoring-course-three-Bvqm2VmV.js               6.76 kB │ gzip:   3.49 kB
+tmp/S28-final-production-dist-20261110-r1/assets/controls-C0E8GCgJ.js                             6.83 kB │ gzip:   3.23 kB
+tmp/S28-final-production-dist-20261110-r1/assets/version-Ce7FOHK8.js                              6.85 kB │ gzip:   3.00 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.7-BLXXCiQT.js                                  6.85 kB │ gzip:   3.26 kB
+tmp/S28-final-production-dist-20261110-r1/assets/validation-BWxSLo2E.js                           6.90 kB │ gzip:   2.77 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-phase3dtab-BStxc5_V.js                       7.07 kB │ gzip:   2.84 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.6-JNiKLmcW.js                                  7.11 kB │ gzip:   3.40 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.9-BEPf20HD.js                                  7.14 kB │ gzip:   3.27 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.5-D6Q8SOJ5.js                                  7.15 kB │ gzip:   3.44 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.1-DmQ417DE.js                                  7.21 kB │ gzip:   3.37 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.3-DFvAxm2A.js                                  7.24 kB │ gzip:   3.39 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-researchplustab-CYHFN9xo.js                  7.27 kB │ gzip:   3.23 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.1-C4h-u7UW.js                                  7.30 kB │ gzip:   3.47 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.11-BrMbl1kB.js                                 7.31 kB │ gzip:   3.46 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.2-Cf7xQTH_.js                                  7.39 kB │ gzip:   3.41 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.10-CDFhZkpa.js                                 7.45 kB │ gzip:   3.54 kB
+tmp/S28-final-production-dist-20261110-r1/assets/research-api-runtime-BSyeNXiS.js                 7.49 kB │ gzip:   3.43 kB
+tmp/S28-final-production-dist-20261110-r1/assets/share-00OAPIje.js                                7.55 kB │ gzip:   2.94 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.4-Bpup2lYa.js                                  7.63 kB │ gzip:   3.61 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.2-rFCFk30v.js                                  7.64 kB │ gzip:   3.76 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.8-DSbTZuj7.js                                  7.67 kB │ gzip:   3.72 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.8-Dx2OPZQo.js                                  7.68 kB │ gzip:   3.59 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.5-DdzCkYH7.js                                  7.74 kB │ gzip:   3.55 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.12-BqOK0bBN.js                                 7.77 kB │ gzip:   3.72 kB
+tmp/S28-final-production-dist-20261110-r1/assets/ResearchPlusResearchUi-CeeVpvBm.js               7.86 kB │ gzip:   3.48 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.12-CtVQTyfO.js                                 7.87 kB │ gzip:   3.84 kB
+tmp/S28-final-production-dist-20261110-r1/assets/render-Dt1lm13D.js                               7.88 kB │ gzip:   3.74 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.2-DWnP1j3w.js                                  7.91 kB │ gzip:   3.68 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.8-ZgDZPmIF.js                                  7.91 kB │ gzip:   3.78 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.11-e1SuvLGi.js                                 7.91 kB │ gzip:   3.61 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.6-DvafDkx5.js                                  7.95 kB │ gzip:   3.74 kB
+tmp/S28-final-production-dist-20261110-r1/assets/6.4-DfpYy9Oa.js                                  7.97 kB │ gzip:   3.66 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.4-BUylL7xT.js                                  7.97 kB │ gzip:   3.52 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.12-DtJxc9wX.js                                 7.98 kB │ gzip:   3.46 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.3-DLU7fxVO.js                                  8.00 kB │ gzip:   3.75 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.2-S1qdoRWV.js                                  8.01 kB │ gzip:   3.46 kB
+tmp/S28-final-production-dist-20261110-r1/assets/settings-Cz-fW7c0.js                             8.08 kB │ gzip:   3.55 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.5-DyipeYXw.js                                  8.10 kB │ gzip:   3.81 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.1-Cir_HfpZ.js                                  8.15 kB │ gzip:   3.47 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.4-CeHe1dl5.js                                  8.19 kB │ gzip:   3.82 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.3-B-7Crmxi.js                                  8.19 kB │ gzip:   3.87 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.6-BbdaGOdB.js                                  8.20 kB │ gzip:   3.56 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.3-DECWH1tK.js                                  8.20 kB │ gzip:   3.52 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.7-CRgDa3P0.js                                  8.21 kB │ gzip:   3.89 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.5-CHjqwqix.js                                  8.24 kB │ gzip:   3.55 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.6-D3DQyX5X.js                                  8.26 kB │ gzip:   3.82 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.1-ChCTFFCV.js                                  8.26 kB │ gzip:   3.85 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.10-CzMR-B7X.js                                 8.26 kB │ gzip:   3.76 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.6-CUAJnQ1-.js                                  8.29 kB │ gzip:   3.85 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.2-eK0-J5yk.js                                  8.30 kB │ gzip:   4.01 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.10-BeKpJXb1.js                                 8.34 kB │ gzip:   3.89 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.7-RFRjkvUJ.js                                  8.36 kB │ gzip:   3.99 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.9-BcPJaCWD.js                                  8.43 kB │ gzip:   3.55 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.7-CLvFH1-4.js                                  8.43 kB │ gzip:   4.02 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.13-CHvjZ8RP.js                                 8.44 kB │ gzip:   4.06 kB
+tmp/S28-final-production-dist-20261110-r1/assets/5.9-DxypNYGx.js                                  8.44 kB │ gzip:   3.77 kB
+tmp/S28-final-production-dist-20261110-r1/assets/locale-C4ii_K3G.js                               8.48 kB │ gzip:   4.18 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-migration-BQEcYV7c.js                     8.59 kB │ gzip:   3.74 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.7-AM1P9TDf.js                                  8.65 kB │ gzip:   3.93 kB
+tmp/S28-final-production-dist-20261110-r1/assets/builders-DV_VXq8b.js                             8.67 kB │ gzip:   4.04 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.2-xMQz0AL1.js                                  8.72 kB │ gzip:   4.04 kB
+tmp/S28-final-production-dist-20261110-r1/assets/research-focus-definitions-CuPzn869.js           8.73 kB │ gzip:   3.57 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.11-i-eW3-KD.js                                 8.76 kB │ gzip:   4.08 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.3-r8NUBl2P.js                                  8.76 kB │ gzip:   4.12 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.8-umQ3T8Eq.js                                  8.80 kB │ gzip:   3.83 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.4-CWO3oqgD.js                                  8.80 kB │ gzip:   4.18 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.4-CGj8R-SX.js                                  8.82 kB │ gzip:   4.00 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.9-CutLhRWH.js                                  8.82 kB │ gzip:   3.94 kB
+tmp/S28-final-production-dist-20261110-r1/assets/experiment-validation-BwIFgcd1.js                8.82 kB │ gzip:   3.27 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.10-xE5KciwC.js                                 8.98 kB │ gzip:   3.83 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.9-CmjQW9mm.js                                  9.01 kB │ gzip:   4.17 kB
+tmp/S28-final-production-dist-20261110-r1/assets/artifact-D9STonF_.js                             9.04 kB │ gzip:   3.30 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.13-BO9ffvqa.js                                 9.07 kB │ gzip:   3.78 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.1-D3c0JPHg.js                                  9.09 kB │ gzip:   4.26 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.5-8Be9ca-s.js                                  9.15 kB │ gzip:   4.25 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.6-Cu2bpLwG.js                                  9.16 kB │ gzip:   4.18 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-workspace-panel-BamtxDH7.js               9.24 kB │ gzip:   3.80 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-workspace-panel-sRh5kRQt.js               9.24 kB │ gzip:   3.80 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.7-BPbkB3de.js                                  9.31 kB │ gzip:   4.06 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.8-PVnNpIoR.js                                  9.31 kB │ gzip:   4.27 kB
+tmp/S28-final-production-dist-20261110-r1/assets/8.12-Ca8397FL.js                                 9.40 kB │ gzip:   4.25 kB
+tmp/S28-final-production-dist-20261110-r1/assets/videoMarkerCapture-DlRAe0Fl.js                   9.41 kB │ gzip:   3.07 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.1-v0hAn5Yw.js                                  9.44 kB │ gzip:   4.30 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.9-Bli5cySV.js                                  9.61 kB │ gzip:   4.18 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.5-ZbXx8gDh.js                                  9.95 kB │ gzip:   4.49 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.8-ka_Ee66D.js                                 10.07 kB │ gzip:   4.61 kB
+tmp/S28-final-production-dist-20261110-r1/assets/4.10-CC4KCrGT.js                                10.13 kB │ gzip:   4.61 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-comparetab-BhrtoXnF.js                      10.17 kB │ gzip:   3.83 kB
+tmp/S28-final-production-dist-20261110-r1/assets/diagnostics-CN_VRNEt.js                         10.21 kB │ gzip:   2.66 kB
+tmp/S28-final-production-dist-20261110-r1/assets/gallery-CtHCGU6A.js                             10.22 kB │ gzip:   4.34 kB
+tmp/S28-final-production-dist-20261110-r1/assets/3.3-CEgCevZ7.js                                 10.45 kB │ gzip:   4.53 kB
+tmp/S28-final-production-dist-20261110-r1/assets/planar-EekW5djE.js                              10.70 kB │ gzip:   4.30 kB
+tmp/S28-final-production-dist-20261110-r1/assets/panel-Bup2sTYL.js                               11.19 kB │ gzip:   5.00 kB
+tmp/S28-final-production-dist-20261110-r1/assets/discrete-contract-AS4kKWYc.js                   11.49 kB │ gzip:   4.42 kB
+tmp/S28-final-production-dist-20261110-r1/assets/experimentShareCodec-3P10EVlW.js                12.37 kB │ gzip:   5.19 kB
+tmp/S28-final-production-dist-20261110-r1/assets/panel-Bw_rR5gG.js                               12.42 kB │ gzip:   5.40 kB
+tmp/S28-final-production-dist-20261110-r1/assets/spatial-LhfCAIKW.js                             12.52 kB │ gzip:   5.25 kB
+tmp/S28-final-production-dist-20261110-r1/assets/constraint-bFaEefvB.js                          13.00 kB │ gzip:   5.40 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-bifurcationtab-kskUVAqD.js                  13.06 kB │ gzip:   5.09 kB
+tmp/S28-final-production-dist-20261110-r1/assets/validation-B4YoFQWo.js                          13.16 kB │ gzip:   4.81 kB
+tmp/S28-final-production-dist-20261110-r1/assets/artifact-C054zKoz.js                            13.18 kB │ gzip:   5.47 kB
+tmp/S28-final-production-dist-20261110-r1/assets/app-tabs-BPVzPDoj.js                            13.26 kB │ gzip:   4.87 kB
+tmp/S28-final-production-dist-20261110-r1/assets/7.11-Sq86JHK7.js                                13.31 kB │ gzip:   5.64 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-researchmatrixtab-B9k5Ai4p.js               13.44 kB │ gzip:   4.88 kB
+tmp/S28-final-production-dist-20261110-r1/assets/artifact-DwHEFMNm.js                            13.85 kB │ gzip:   5.30 kB
+tmp/S28-final-production-dist-20261110-r1/assets/reviewer-DBA3h8G1.js                            14.99 kB │ gzip:   5.93 kB
+tmp/S28-final-production-dist-20261110-r1/assets/panel-BX_KgoEk.js                               15.52 kB │ gzip:   6.39 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-run-list-panel-eZ5HeRS_.js               16.01 kB │ gzip:   6.28 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.1-D9s50HES.js                                 16.06 kB │ gzip:   5.52 kB
+tmp/S28-final-production-dist-20261110-r1/assets/application-fvv-AFxi.js                         16.10 kB │ gzip:   6.62 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.6-DTMl7wG0.js                                 16.62 kB │ gzip:   5.72 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.4-DbOR-mXG.js                                 16.77 kB │ gzip:   5.67 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.2-3JyXQV86.js                                 16.79 kB │ gzip:   5.91 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.9-CGg5ff5G.js                                 16.88 kB │ gzip:   5.77 kB
+tmp/S28-final-production-dist-20261110-r1/assets/field-contract-_JCcniWu.js                      17.68 kB │ gzip:   6.98 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.8-CBJdvErn.js                                 17.70 kB │ gzip:   6.11 kB
+tmp/S28-final-production-dist-20261110-r1/assets/network-contract-CfFFmHQp.js                    17.81 kB │ gzip:   6.86 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.5-DO_R71Xk.js                                 18.17 kB │ gzip:   6.43 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.3-DnIVbCWc.js                                 18.33 kB │ gzip:   6.32 kB
+tmp/S28-final-production-dist-20261110-r1/assets/2.7-Cf8EVlS4.js                                 18.34 kB │ gzip:   6.35 kB
+tmp/S28-final-production-dist-20261110-r1/assets/1.8-CayJNqDc.js                                 18.37 kB │ gzip:   6.68 kB
+tmp/S28-final-production-dist-20261110-r1/assets/diagnostics-panel-Byto3Y4f.js                   18.52 kB │ gzip:   7.69 kB
+tmp/S28-final-production-dist-20261110-r1/assets/1.6-CX8pEDjS.js                                 18.54 kB │ gzip:   6.43 kB
+tmp/S28-final-production-dist-20261110-r1/assets/nonlinear-contract-BlCTBc81.js                  18.85 kB │ gzip:   6.78 kB
+tmp/S28-final-production-dist-20261110-r1/assets/1.2-CPOb1-FE.js                                 19.31 kB │ gzip:   5.95 kB
+tmp/S28-final-production-dist-20261110-r1/assets/artifact-CAdkASKh.js                            19.49 kB │ gzip:   7.15 kB
+tmp/S28-final-production-dist-20261110-r1/assets/1.1-CXaqFQji.js                                 19.62 kB │ gzip:   6.85 kB
+tmp/S28-final-production-dist-20261110-r1/assets/1.7-DwkDf8Ze.js                                 19.78 kB │ gzip:   6.31 kB
+tmp/S28-final-production-dist-20261110-r1/assets/project-Benq6u5w.js                             19.84 kB │ gzip:   7.18 kB
+tmp/S28-final-production-dist-20261110-r1/assets/1.5-DYpHze6L.js                                 20.14 kB │ gzip:   6.31 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-expansionlabtab-l4N_p1oF.js                 20.32 kB │ gzip:   7.05 kB
+tmp/S28-final-production-dist-20261110-r1/assets/curriculum-BKyeXs-d.js                          21.79 kB │ gzip:   5.87 kB
+tmp/S28-final-production-dist-20261110-r1/assets/1.3-TuHTm3zK.js                                 22.19 kB │ gzip:   6.81 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-workspace-view-CMIb4Q-p.js               22.20 kB │ gzip:   8.81 kB
+tmp/S28-final-production-dist-20261110-r1/assets/view-BY_vl_6Y.js                                23.48 kB │ gzip:   9.47 kB
+tmp/S28-final-production-dist-20261110-r1/assets/artifact-validation-KTg1UV22.js                 23.59 kB │ gzip:   9.04 kB
+tmp/S28-final-production-dist-20261110-r1/assets/LabRenderPolicy-cqXY8KOf.js                     23.74 kB │ gzip:   8.03 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-expansion-panel-18oSvjA8.js              23.96 kB │ gzip:   8.97 kB
+tmp/S28-final-production-dist-20261110-r1/assets/panel-wMRLz_aS.js                               24.24 kB │ gzip:   8.83 kB
+tmp/S28-final-production-dist-20261110-r1/assets/panel-C7o0zdyd.js                               25.50 kB │ gzip:  10.22 kB
+tmp/S28-final-production-dist-20261110-r1/assets/driven-Cggi_Kft.js                              25.89 kB │ gzip:   8.67 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-basintab-DBYRikLo.js                        27.51 kB │ gzip:   9.62 kB
+tmp/S28-final-production-dist-20261110-r1/assets/stability-panel-NafD-qyB.js                     28.09 kB │ gzip:  10.29 kB
+tmp/S28-final-production-dist-20261110-r1/assets/panel-CCy83qj3.js                               28.41 kB │ gzip:  11.25 kB
+tmp/S28-final-production-dist-20261110-r1/assets/legacy-link-DV2QALh3.js                         28.56 kB │ gzip:  10.54 kB
+tmp/S28-final-production-dist-20261110-r1/assets/advanced-diagnostics-panel-DQ6apVvN.js          28.93 kB │ gzip:  11.22 kB
+tmp/S28-final-production-dist-20261110-r1/assets/1.4-yjS1phs8.js                                 31.33 kB │ gzip:   7.87 kB
+tmp/S28-final-production-dist-20261110-r1/assets/extended-view-BGX6pF8G.js                       31.56 kB │ gzip:  11.38 kB
+tmp/S28-final-production-dist-20261110-r1/assets/research-focus-view-33FphMRW.js                 33.13 kB │ gzip:  12.25 kB
+tmp/S28-final-production-dist-20261110-r1/assets/chain-lab-BA4d-dag.js                           36.94 kB │ gzip:  13.32 kB
+tmp/S28-final-production-dist-20261110-r1/assets/artifact-C1Sj1rb7.js                            38.20 kB │ gzip:  12.93 kB
+tmp/S28-final-production-dist-20261110-r1/assets/constraint-lab-Ctmzv2si.js                      39.44 kB │ gzip:  14.53 kB
+tmp/S28-final-production-dist-20261110-r1/assets/lab-FKXxTGWp.js                                 40.28 kB │ gzip:  13.77 kB
+tmp/S28-final-production-dist-20261110-r1/assets/core-lab-Cx-pGxVI.js                            40.54 kB │ gzip:  14.64 kB
+tmp/S28-final-production-dist-20261110-r1/assets/driven-lab-Csx4julQ.js                          40.71 kB │ gzip:  15.09 kB
+tmp/S28-final-production-dist-20261110-r1/assets/spatial-lab-CZnfVLrf.js                         43.14 kB │ gzip:  16.33 kB
+tmp/S28-final-production-dist-20261110-r1/assets/nonlinear-lab-jM0iU54J.js                       45.67 kB │ gzip:  16.80 kB
+tmp/S28-final-production-dist-20261110-r1/assets/discrete-lab-CxLWaZZB.js                        46.72 kB │ gzip:  16.15 kB
+tmp/S28-final-production-dist-20261110-r1/assets/network-lab-BPsZV2so.js                         46.73 kB │ gzip:  16.75 kB
+tmp/S28-final-production-dist-20261110-r1/assets/TheoryTab-BYzq3yg_.js                           50.00 kB │ gzip:  16.84 kB
+tmp/S28-final-production-dist-20261110-r1/assets/learn-DE4mVvR0.js                               55.82 kB │ gzip:  17.17 kB
+tmp/S28-final-production-dist-20261110-r1/assets/field-lab-DwxyRAG9.js                           66.29 kB │ gzip:  24.05 kB
+tmp/S28-final-production-dist-20261110-r1/assets/native-setup-panel-PIvMG8uC.js                  85.94 kB │ gzip:  28.57 kB
+tmp/S28-final-production-dist-20261110-r1/assets/research-CoIpmmyA.js                            89.44 kB │ gzip:  29.67 kB
+tmp/S28-final-production-dist-20261110-r1/assets/tab-validationtab-BzKGnasQ.js                   91.30 kB │ gzip:  31.07 kB
+tmp/S28-final-production-dist-20261110-r1/assets/physics-v3_idUWC.js                            107.07 kB │ gzip:  33.76 kB
+tmp/S28-final-production-dist-20261110-r1/assets/catalog-DFu_EvC8.js                            136.49 kB │ gzip:  46.06 kB
+tmp/S28-final-production-dist-20261110-r1/assets/chaos-rEALh0o_.js                              146.09 kB │ gzip:  45.12 kB
+tmp/S28-final-production-dist-20261110-r1/assets/app-D2O_dSzl.js                                256.62 kB │ gzip:  83.39 kB
+tmp/S28-final-production-dist-20261110-r1/assets/research-ui-BLe1lI9Z.js                        388.62 kB │ gzip: 122.52 kB
+
+✓ built in 1.30s
+Copied tmp/S28-final-production-dist-20261110-r1/app.html -> tmp/S28-final-production-dist-20261110-r1/index.html
+Public artifact privacy audit passed: 23 text artifact(s), 1 binary artifact(s) skipped.

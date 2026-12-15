@@ -1,0 +1,43 @@
+
+> @elliotjung/pendulum-lab@10.36.0 prebuild:lib
+> npm run redesign:catalog:check
+
+
+> @elliotjung/pendulum-lab@10.36.0 redesign:catalog:check
+> tsx scripts/redesign/validate-catalog.ts
+
+catalog check ok: 135 definitions; 35 systems, 51 analyses, 21 integrators, 28 auxiliary; bidirectional baseline coverage and source exports verified
+
+> @elliotjung/pendulum-lab@10.36.0 build:lib
+> vite build --config vite.config.lib.ts && tsc -p tsconfig.lib.json
+
+vite v8.1.4 building client environment for production...
+[2Ktransforming...✓ 175 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-lib/worker.js                           0.15 kB │ gzip:  0.14 kB
+dist-lib/rolldown-runtime-Dy4uBu1J.js        0.24 kB │ gzip:  0.21 kB
+dist-lib/experimental.js                     1.06 kB │ gzip:  0.50 kB
+dist-lib/fft-D2PDN2R0.js                     1.87 kB │ gzip:  0.79 kB │ map:   5.67 kB
+dist-lib/figureRaster-DVfDfgMv.js            2.89 kB │ gzip:  1.28 kB │ map:   9.03 kB
+dist-lib/quantumKickedRotor-pf1v9KE-.js      3.08 kB │ gzip:  1.27 kB │ map:  11.22 kB
+dist-lib/accelerationContract-BO5BqdQQ.js    4.00 kB │ gzip:  1.51 kB │ map:   9.17 kB
+dist-lib/analysis.js                         4.43 kB │ gzip:  1.98 kB
+dist-lib/kuramoto-BdvNnZvk.js                5.42 kB │ gzip:  1.95 kB │ map:  14.94 kB
+dist-lib/core.js                             7.35 kB │ gzip:  2.92 kB
+dist-lib/complexEig-CI4AwbQU.js              7.76 kB │ gzip:  2.58 kB │ map:  27.77 kB
+dist-lib/browser.js                         15.64 kB │ gzip:  5.02 kB │ map:  50.58 kB
+dist-lib/pendulum-lab-core.js               16.60 kB │ gzip:  6.44 kB
+dist-lib/node.js                            17.84 kB │ gzip:  6.89 kB
+dist-lib/codimTwo-BbVzxknk.js               27.15 kB │ gzip:  8.46 kB │ map:  89.06 kB
+dist-lib/ftle-tuovezmm.js                   30.58 kB │ gzip:  8.73 kB │ map: 107.59 kB
+dist-lib/JobEngine-hDGOp9t-.js              32.41 kB │ gzip:  8.71 kB │ map:  93.16 kB
+dist-lib/eventLocator-CVmIw3Fc.js           33.61 kB │ gzip:  9.50 kB │ map: 122.48 kB
+dist-lib/variational-BcZVowt3.js            62.18 kB │ gzip: 16.63 kB │ map: 200.53 kB
+dist-lib/analysis-DeajAI6T.js               81.79 kB │ gzip: 24.83 kB │ map: 293.77 kB
+dist-lib/experimental-KQ81gJK0.js           96.21 kB │ gzip: 25.23 kB │ map: 180.34 kB
+dist-lib/research.js                       121.45 kB │ gzip: 36.42 kB │ map: 359.39 kB
+dist-lib/core-BUXF0Lvo.js                  121.66 kB │ gzip: 31.95 kB │ map: 402.50 kB
+
+✓ built in 147ms
+

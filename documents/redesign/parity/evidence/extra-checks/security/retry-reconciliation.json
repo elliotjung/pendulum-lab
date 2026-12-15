@@ -1,0 +1,105 @@
+{
+  "schema": "pendulum-s28-security-reconciliation/v1",
+  "generatedAtUtc": "2026-11-10T01:19:27.946Z",
+  "baselineCommit": "b78cdae4ea8e707e70ecd5a454173507f60aca2a",
+  "packageLockSha256": "c19b38e230056a32b42bc9189720031accb0c214ccee7fa7c590578936ba0d33",
+  "baselinePackageLockSha256": "c19b38e230056a32b42bc9189720031accb0c214ccee7fa7c590578936ba0d33",
+  "packageLockRawBytesEqual": true,
+  "initial": {
+    "baseCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 18,
+      "high": 11,
+      "critical": 0,
+      "total": 29
+    },
+    "headCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 16,
+      "high": 14,
+      "critical": 0,
+      "total": 30
+    },
+    "sbomExitCodeObserved": 1,
+    "findings": [
+      "@stryker-mutator/core→ajv",
+      "@stryker-mutator/core→minimatch",
+      "ajv→fast-uri",
+      "minimatch→brace-expansion"
+    ],
+    "report": {
+      "path": "tmp/S28-release-security-20261110-r1/sbom-diff.md",
+      "sha256": "1c760231a1eeb1887fe939014b4c39ddd8aca4f0930b43e258caa69bb776d72f"
+    }
+  },
+  "rerun": {
+    "baseAuditExitCodeObserved": 1,
+    "headAuditExitCodeObserved": 1,
+    "sbomDiffExitCodeObserved": 0,
+    "baseCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 16,
+      "high": 14,
+      "critical": 0,
+      "total": 30
+    },
+    "headCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 16,
+      "high": 14,
+      "critical": 0,
+      "total": 30
+    },
+    "directAdvisoryRecordsEqualAcrossAllFourActualRuns": true,
+    "directAdvisoryRecordCount": 54,
+    "remainingNonAdvisoryMetadataDifferences": [
+      "@typescript-eslint/type-utils.effects",
+      "@typescript-eslint/utils.effects",
+      "brace-expansion.fixAvailable",
+      "minimatch.fixAvailable"
+    ],
+    "reports": [
+      {
+        "path": "tmp/S28-release-security-20261110-r1/base-audit-r2.json",
+        "sha256": "a96adce932cee8bc7e65c9a55a3b1cdc51e7f16a45fe1c998ef8cba6db4fce11"
+      },
+      {
+        "path": "tmp/S28-release-security-20261110-r1/head-audit-r2.json",
+        "sha256": "8623864499c4981af0ac809a10aa3ad9a3a224e33d1db832dd69f06ab0b92c1b"
+      },
+      {
+        "path": "tmp/S28-release-security-20261110-r1/sbom-diff-r2.md",
+        "sha256": "5d8393dc825b03452dac71715dc83ae074338dbe388cb538ffcef72f48aa8ca0"
+      }
+    ]
+  },
+  "diagnosis": {
+    "confirmed": "Identical dependency inputs produced different npm-derived transitive vulnerability metadata on the cold first run and subsequent runs. All direct registry advisory records remained equal, and the unchanged SBOM gate passed against actual fresh rerun snapshots.",
+    "inference": "The installed npm11.16 metadata/cache calculation is sensitive to the first cold packument/calculation pass; initial base took59s while subsequent actual audits took3–6s. The exact internal cause is not proven.",
+    "noGateWeakened": true,
+    "noDependencyUpdates": true,
+    "failedOriginalEvidenceRetained": true
+  },
+  "secretScan": {
+    "path": "tmp/S28-release-security-20261110-r1/secret-scan-r2.json",
+    "sha256": "bca7f3459597c1d0efa68487d5b51fcf444ca91822ffdae73b02794177571864",
+    "exitCodeObserved": 0,
+    "sourceCommit": "a4e260d735838dceadf0a26583fe0c1402cae0af",
+    "trackedFiles": 2349,
+    "textFiles": 2058,
+    "findings": 0,
+    "limitation": "Tracked working-tree text only; repeat after remaining implementation paths are tracked."
+  },
+  "unresolved": {
+    "currentHigh": 14,
+    "currentCritical": 0,
+    "npmAuditDepsPasses": false,
+    "userApprovedWaiver": false,
+    "releaseSecurityCleanClaimAllowed": false
+  },
+  "observations": "Exit codes were observed in direct exec tool results. This reconciliation does not replace a source-bound final parity capture or certify a fresh CI run."
+}

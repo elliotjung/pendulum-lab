@@ -1,0 +1,5 @@
+
+> @elliotjung/pendulum-lab@10.36.0 audit:public-artifacts
+> tsx scripts/audit-public-artifacts.ts
+
+Public artifact privacy audit passed: 22 text artifact(s), 1 binary artifact(s) skipped.

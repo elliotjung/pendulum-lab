@@ -18,9 +18,27 @@ const {closure}=taskRequire('./s28-source-closure.cjs') as {closure:(entries:str
 const read=(file:string)=>JSON.parse(fs.readFileSync(evidencePath(root,file),'utf8'));
 const plan=read('tmp/S28-certificate-case-plan.json');
 const policy=read('documents/redesign/parity/S28-certificate-policy.json') as ParityCertificatePolicy;
+// Keep the original lookup plan immutable. These annotations use only concrete
+// routes independently reviewed against the exact captured test callbacks.
+const routeOverlayPath='tmp/S28-ui-route-overlay-20261117.json';
+const uiRouteAnnotations=read(routeOverlayPath) as {rowId:string;file:string;title:string;project:string;oldRoute:string;newRoute:string;sourceSHA:string;evidenceSourceLines:{line:number;text:string}[]}[];
+if(!Array.isArray(uiRouteAnnotations)||uiRouteAnnotations.length!==148)throw Error('The exact reviewed148 UI route annotations are required.');
+const annotatedRouteKeys=new Set<string>();
+for(const annotation of uiRouteAnnotations){
+ const key=JSON.stringify([annotation.rowId,annotation.file,annotation.title,annotation.project]);
+ if(annotatedRouteKeys.has(key)||!/^\/next\.html#\/lab\/[a-z][a-z0-9-]*$/.test(annotation.newRoute)||sourceHash(root,annotation.file)!==annotation.sourceSHA)
+  throw Error('Duplicate, nonconcrete or stale reviewed UI route annotation.');
+ const sourceLines=fs.readFileSync(evidencePath(root,annotation.file),'utf8').split(/\r?\n/);
+ if(!annotation.evidenceSourceLines.length||annotation.evidenceSourceLines.some(line=>!Number.isSafeInteger(line.line)||sourceLines[line.line-1]!==line.text))
+  throw Error('Reviewed UI route source lines changed.');
+ const matches=plan.entries.filter((entry:any)=>entry.facet==='ui'&&entry.rowId===annotation.rowId&&entry.file===annotation.file&&entry.title===annotation.title&&entry.project===annotation.project&&entry.route===annotation.oldRoute);
+ if(matches.length!==1)throw Error('Reviewed route annotation has no unique unchanged lookup entry.');
+ matches[0].route=annotation.newRoute;
+ annotatedRouteKeys.add(key);
+}
 if(plan.missing.length||plan.summary.rowsWithAllFourFacets!==134||policy.rowIds.length!==134)
  throw Error('The reviewed candidate/policy plan is incomplete.');
-const executionPlanPath=process.env.S28_BROWSER_CAPTURE_PLAN??'tmp/S28-final-browser-capture-plan-r5.json';
+const executionPlanPath=process.env.S28_BROWSER_CAPTURE_PLAN??'tmp/S28-final-browser-capture-plan-r8.json';
 const executionPlan=read(executionPlanPath);
 const browserGroups=executionPlan.groups;
 if(executionPlan.schema!=='pendulum-s28-browser-capture-plan/v1'||!Array.isArray(browserGroups)||!browserGroups.length||
@@ -139,7 +157,7 @@ for(const id of ['exporter:zip','exporter:package']){
 }
 const bundle:ParityCertificateBundle={schema:'pendulum-parity-certificates/v1',inventorySha256:policy.inventorySha256,captures,rows};
 let result=validateParityCertificates(root,bundle,policy);
-if(!result.valid){fs.writeFileSync('tmp/S28-final-certificate-binding-errors.json',JSON.stringify(result,null,2)+'\n');throw Error(result.errors.slice(0,12).join('\n'));}
+if(!result.valid){const failedOutput=process.env.S28_BINDING_ERROR_OUTPUT??'tmp/S28-final-certificate-binding-errors-20261117-r2.json';fs.writeFileSync(evidencePath(root,failedOutput),JSON.stringify(result,null,2)+'\n',{flag:'wx'});throw Error(result.errors.slice(0,12).join('\n'));}
 
 const retainedRows=new Set<string>(),artifactByIdentity=new Map<string,{retained:EvidenceDigest;name?:string}>();
 const artifacts:{rowId:string;captureId:string;file:string;title:string;project:string|null;attachmentName:string;digest:EvidenceDigest;provenance:string}[]=[];
@@ -208,5 +226,5 @@ fs.mkdirSync(evidencePath(root,outputRoot),{recursive:true});
 fs.writeFileSync(`${outputRoot}/S28-certificates.json`,JSON.stringify(bundle,null,2)+'\n');
 fs.writeFileSync(outputRoot==='documents/redesign/parity'?ledgerFile:`${outputRoot}/S28-preservation-exceptions.json`,JSON.stringify(ledger,null,2)+'\n');
 const indexPath=outputRoot==='documents/redesign/parity'?'documents/redesign/parity/evidence/retained-export-index.json':`${outputRoot}/retained-export-index.json`;
-fs.writeFileSync(indexPath,JSON.stringify({schema:'pendulum-executed-export-index/v1',browserCollection:{plan:{path:executionPlanPath,sha256:evidenceHash(fs.readFileSync(evidencePath(root,executionPlanPath)))},actualCases:totalCases,actualGroupCount:browserGroups.length,expectedCasesByProject:requiredTotals},browserConfigurations:{scope:'Explicit producer command/report/current-config precheck receipts; not a claim of an additional core-validator check.',actualBrowserCaptures:configurationReceipts.length,receipts:configurationReceipts},artifacts,archiveDerivatives},null,2)+'\n');
+fs.writeFileSync(indexPath,JSON.stringify({schema:'pendulum-executed-export-index/v1',browserCollection:{plan:{path:executionPlanPath,sha256:evidenceHash(fs.readFileSync(evidencePath(root,executionPlanPath)))},actualCases:totalCases,actualGroupCount:browserGroups.length,expectedCasesByProject:requiredTotals},uiRouteAnnotations:{lookupPlan:{path:'tmp/S28-certificate-case-plan.json',sha256:evidenceHash(fs.readFileSync(evidencePath(root,'tmp/S28-certificate-case-plan.json')))},overlay:{path:routeOverlayPath,sha256:evidenceHash(fs.readFileSync(evidencePath(root,routeOverlayPath)))},count:uiRouteAnnotations.length,scope:'Producer-only concrete route annotations reviewed against exact unchanged captured test source SHA and callback lines; original lookup plan, validator and raw execution artifacts are unchanged.'},browserConfigurations:{scope:'Explicit producer command/report/current-config precheck receipts; not a claim of an additional core-validator check.',actualBrowserCaptures:configurationReceipts.length,receipts:configurationReceipts},artifacts,archiveDerivatives},null,2)+'\n');
 console.log(JSON.stringify({outputRoot,verifiedRows:result.verifiedIds.length,captureCount:captures.length,browserGroups:browserGroups.length,actualBrowserCases:totalCases,bindings:rows.reduce((n,r)=>n+r.evidence.length,0),retainedExports:artifacts.length,preservationExceptions:ledger.exceptions.length}));

@@ -1,0 +1,5 @@
+
+> @elliotjung/pendulum-lab@10.36.0 validate:scope
+> tsx scripts/independent-validation-scope.ts
+
+Independent validation scope passed: 2 external runtimes; MATLAB explicitly unavailable/optional

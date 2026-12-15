@@ -1,0 +1,25 @@
+{
+  "expectedPreformatSha256": "4178e066d7951cff08f4f1ec2e6e1373ad4bc96e255c4112ff37725a0b9e8ba9",
+  "reconstructedPreformatSha256": "4178e066d7951cff08f4f1ec2e6e1373ad4bc96e255c4112ff37725a0b9e8ba9",
+  "currentSha256": "f1198ad55f87fde974c0119bccd58c4f6e4e73d8cd648a900879b8f5a8bc6327",
+  "emittedJSBeforeSha256": "da7ccf306ffb87b2d2ae6a30a23b9357a3659d73a0d80b6a94103c7e4d5e079a",
+  "emittedJSAfterSha256": "da7ccf306ffb87b2d2ae6a30a23b9357a3659d73a0d80b6a94103c7e4d5e079a",
+  "emittedJSIdentical": true,
+  "prettierCheckPassed": true,
+  "formattedStatements": 5,
+  "scope": "After eleven new error-string edits, Prettier only joined five new throw statements. No governing math, guard, old error message, budget, timeout or baseline changed.",
+  "unit": {
+    "passed": 51,
+    "total": 51,
+    "failed": 0,
+    "success": true
+  },
+  "standalone": {
+    "raw": 1473043,
+    "gzip": 445436,
+    "cap": 445440,
+    "withinCap": true,
+    "sha256": "326959d372b372e42391770d63842e2e6fcf53b61bc807714b4ce3b02202f1d0",
+    "clockSha256": "f1198ad55f87fde974c0119bccd58c4f6e4e73d8cd648a900879b8f5a8bc6327"
+  }
+}

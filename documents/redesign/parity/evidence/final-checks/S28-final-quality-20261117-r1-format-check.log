@@ -1,0 +1,7 @@
+
+> @elliotjung/pendulum-lab@10.36.0 format:check
+> prettier --check src scripts tests e2e *.ts *.json
+
+Checking formatting...
+All matched files use Prettier code style!
+
