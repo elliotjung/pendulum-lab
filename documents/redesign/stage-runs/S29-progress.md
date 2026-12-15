@@ -54,3 +54,10 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 현재 CI와 동일한 `npm run audit:deps`는 32개 항목(치명적 1, 높음 15, 보통 16)으로 종료 코드 1을 반환했다. `tmp/S29-resume-verification/audit-deps-required.json`에 원본을 보존했다. 검증 워크플로가 이 단계에서 시작하므로 호스팅 CI로 전체 브라우저 검증을 대체할 수 없다.
 - 게시 후보의 동일한 호스팅 산출물 407개로 브라우저 5개 프로필의 전환 검사 15/15와 Chromium 지연 로딩·성능 검사 4/4를 통과했다. 같은 빌드의 PWA 수명주기 3/3도 재시도 없이 한 번에 통과했다. `tmp/S29-final-checkpoint-cross-engine/results.json`, `tmp/S29-final-checkpoint-performance/results.json`, `tmp/S29-verification/hosted-checkpoint-pwa-suite.json`. 게시 후보 예산 원문은 `tmp/S29-hosted-checkpoint/reports/bundle-budget.json`에 있다.
 - 직전 전체 Vitest에서 7,308/7,309건이 통과했다. 한 건은 같은 S28 증거를 두 번 읽는 감사 검사에서 30초를 초과했다. 아카이브 비교에만 같은 120초 한도를 사용한 뒤 해당 감사 파일을 다시 실행해 기존 단언 12/12를 통과했다. `tmp/S29-resume-verification/vitest-checkpoint.json`, `tmp/S29-resume-verification/vitest-parity-checkpoint.json`.
+
+## 게시된 구현과 완료 게이트
+
+- 구현 커밋 `c769ea5f16370a60d54a3f945c1d95460126315b`를 `origin/codex/redesign`에 정상 게시했다. `git ls-remote`에서 같은 해시를 확인했고 깨끗한 브랜치에서 S29 preflight가 통과했다. `tmp/S29-resume-verification/implementation-push-receipt.json`.
+- 위 구현 커밋에서 전체 Vitest 7,309/7,309가 통과했다. 추적 파일 2,822개 중 텍스트 2,418개를 알려진 자격 증명 패턴으로 검사했고 발견은 0건이었다. `tmp/S29-resume-verification/vitest-published.json`, `tmp/S29-resume-verification/known-pattern-published.json`.
+- 같은 호스팅 빌드의 전체 Playwright는 4,195건 가운데 27건 통과 후 V4 공유 주소 검사에서 30초를 초과해 중단됐다. 4,167건은 실행되지 않았다. 동일한 빌드와 제한 시간의 단독 재실행은 15.8초에 통과했다. `tmp/S29-browser-release-published/results.json`, `tmp/S29-published-share-replay/results.json`.
+- 전체 Playwright와 CI 의존성 감사가 완료 게이트를 충족하지 못해 단계 완료 status를 게시하지 않았다. 원격 `status.json`의 진행은 `S29-verify`이며 다음 유효 단계는 29다.
