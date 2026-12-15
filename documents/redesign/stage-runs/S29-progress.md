@@ -10,7 +10,7 @@
 |---|---|---|
 | S29-start | `status.json`, 이 기록 | plan, preflight 29, S28 live certification 134/134 통과. 사용자 요청으로 승인 28 기록. `8b2e6909dafb9d921fa46faf58007bdf454f3561`의 정상 push와 동일한 원격 HEAD 확인 |
 | S29-cutover | `app.html`, `next.html`, `legacy.html`, `src/product/`, Vite/PWA/standalone, 검증 도구 및 테스트 | 최종 대상 검사 통과. 호스팅·단일 파일과 별도 복구 빌드를 검증했고 기존 제품 HTML의 원본 Git blob을 보존했다. |
-| S29-verify | 검증 및 [복구 기록](S29-rollback.md) | 호스팅·단일 파일 예산 12/12 통과. 전체 브라우저 회귀 및 저장소 CI 의존성 감사에 미결 결과가 있어 `nextStage`는 29다. |
+| S29-verify | 검증 및 [복구 기록](S29-rollback.md) | 호스팅·단일 파일 예산 12/12 통과. 전체 브라우저 회귀 검증이 남아 `nextStage`는 29다. 의존성 감사 결과는 아래에 기록했다. |
 
 S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 보고서에 표시한다. 이전 보안 감사와 lazy worker 예산 초과는 S29 실행 결과와 구분한다. 두 Desktop 전달본의 SHA-256은 저장소 원본과 일치한다.
 
@@ -60,4 +60,15 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 구현 커밋 `c769ea5f16370a60d54a3f945c1d95460126315b`를 `origin/codex/redesign`에 정상 게시했다. `git ls-remote`에서 같은 해시를 확인했고 깨끗한 브랜치에서 S29 preflight가 통과했다. `tmp/S29-resume-verification/implementation-push-receipt.json`.
 - 위 구현 커밋에서 전체 Vitest 7,309/7,309가 통과했다. 추적 파일 2,822개 중 텍스트 2,418개를 알려진 자격 증명 패턴으로 검사했고 발견은 0건이었다. `tmp/S29-resume-verification/vitest-published.json`, `tmp/S29-resume-verification/known-pattern-published.json`.
 - 같은 호스팅 빌드의 전체 Playwright는 4,195건 가운데 27건 통과 후 V4 공유 주소 검사에서 30초를 초과해 중단됐다. 4,167건은 실행되지 않았다. 동일한 빌드와 제한 시간의 단독 재실행은 15.8초에 통과했다. `tmp/S29-browser-release-published/results.json`, `tmp/S29-published-share-replay/results.json`.
-- 전체 Playwright와 CI 의존성 감사가 완료 게이트를 충족하지 못해 단계 완료 status를 게시하지 않았다. 원격 `status.json`의 진행은 `S29-verify`이며 다음 유효 단계는 29다.
+- 게시된 빌드로 Chromium 기능 회귀의 다음 30건을 실행해 모두 통과했다. 키보드 탐색, 모바일 배치, 3D 진자, 워커, 오디오, 분기·카오스 진단과 Research+를 포함한다. 검사 ID와 게시 빌드 407개 파일의 SHA-256을 확인했다. `tmp/S29-r3-functional-chromium-02/receipt.json`.
+- 같은 빌드에서 Firefox, WebKit, iPhone 13 에뮬레이션이 각각 10/10을 통과했다. 기본·기존·공유 주소, Lab 320px 키보드 조작과 200% 확대, Learn 키보드 탐색·수식 이름, axe를 확인했다. 실행 앞뒤에 호스팅 파일 407개와 테스트 입력 해시가 일치했다. `tmp/S29-published-cross-functional-2GDhiL/summary.json`.
+- 게시된 호스팅 파일 407개의 SHA-256을 측정 전후 대조했다. Chromium 149에서 18개 시작 표본의 첫 방문/재방문 준비 시간 중앙값은 배우기 372.6/149.7ms, 이중진자 Lab 319.9/203.6ms, 기존 앱 427.6/198.9ms였다. 브라우저 힙 중앙값 10,000,000바이트는 기존 한도 13,440,000바이트를 충족했다. `tmp/S29-published-perf-iUBkAo/summary.json`.
+- Windows에서 제품 기준 이미지는 Chromium과 Pixel 5 에뮬레이션용 260장이다. Firefox, WebKit, iPhone 13 에뮬레이션에는 각 56건의 시각 비교에 사용할 기준 이미지가 없다. Lab 시각 검사 표본을 기준 이미지 갱신 없이 실행한 결과 세 프로필에서 기준 이미지 누락으로 실패했다. `tmp/S29-r3-visual-profile-proof/results.json`.
+- 전체 수집 목록을 프로젝트·파일·검사 제목으로 고정하고, 실행 여건이 다른 개발 서버 전용 접근성 검사, 실제 WebGPU 검사, 기존 기준 이미지가 있는 시각 비교와 없는 시각 비교를 나눴다. `tmp/S29-R-browser-ledger-v2/ledger.json` 및 `classification-delta.json`에 검사 ID와 분류 근거를 보존했다.
+- 같은 검사에서 WebKit의 CSP 진단은 Playwright의 스크린샷 준비가 `<style>body {}</style>`을 삽입하는 시점에 발생했다. 보존된 S28 `/next.html`과 게시된 S29 `/next.html`, `/app.html`에서 재현했다. 스크린샷 전 탐색·필터·axe 검사에서는 CSP 오류와 axe 위반이 없었다. `tmp/S29-webkit-screenshot-csp-i4whTq/results.json`.
+- 시각 회귀 환경 선택을 위임받아 기존 기준 이미지가 있는 Chromium·Pixel 5에서 픽셀을 비교하고, 다섯 프로필에서 기능·키보드·접근성을 검사하기로 했다. 기존 Chromium과 Pixel 5의 픽셀 허용 기준은 유지한다.
+- 시각 비교만 분리한 격리 소스에서 전체 테스트 4,195건과 기준 이미지가 없던 세 프로필의 해당 검사 168건이 그대로 수집됐다. 먼저 재현한 Lab 검사 3건은 모두 통과했다. WebKit 계열에서도 탐색·axe와 브라우저 로그 검사를 실행했다. `tmp/S29-r3-scope-overlay/full-list.txt`, `smoke.log`.
+- 기존 기준과 어긋난 S19, S21, S10 두 화면, S11의 동일 검사는 보존된 S28 호스팅 빌드에서 5/5가 통과했다. S28 빌드 파일 348개를 동결된 SHA-256과 대조했다. S29에는 셸의 미리보기 표지와 기존 앱 바로가기 제거에 따른 레이아웃 차이 및 일부 좁은 화면의 1px 차이가 있다. `tmp/S29-r3-visual-s28-control/results.json`.
+- 실제 WebGPU 첫 실행은 Pixel 5 에뮬레이션에서 Lyapunov, CLV·FTLE, N-chain oracle 3건을 통과했다. 나머지 5건은 GPU 호출 전 Vite 개발 페이지의 `load`를 기다리다 30초를 초과했다. 이 실행은 WebGPU 원인 판정이 가능한 상태까지 도달한 세 검사만 통과로 기록한다. `tmp/S29-r3-native-gpu/results.json`.
+- S29의 R 프로필은 의존성·비밀정보·공급망 감사와 높음·치명적 판정 기록을 요구한다. 실제 CI는 높음 이상의 의존성 항목에서 중단된다. 감사 항목 해결 또는 승인된 보류와 전체 CI 통과는 실행 계획에서 S30의 완료 조건으로 지정한다.
+- 전체 Playwright 검증이 남아 단계 완료 status를 게시하지 않았다. 원격 `status.json`의 진행은 `S29-verify`이며 다음 유효 단계는 29다.
