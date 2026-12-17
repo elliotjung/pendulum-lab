@@ -95,7 +95,11 @@ test('rail search and mode controls do not overlap', async ({ page }) => {
       audience,
       searchAudienceOverlap: overlap(search, audience),
       modeGuideOverlap: overlap(mode, guide),
-      searchInsideRail: Boolean(rail && search && search.left >= rail.left && search.right <= rail.right),
+      searchInsideRail: Boolean(
+        rail && search && search.left >= rail.left && search.right <= rail.right &&
+          search.top >= rail.top && search.bottom <= rail.bottom
+      ),
+      searchAboveRail: Boolean(rail && search && search.bottom <= rail.top),
       audienceInsideRail: Boolean(rail && audience && audience.left >= rail.left && audience.right <= rail.right)
     };
   });
@@ -103,7 +107,7 @@ test('rail search and mode controls do not overlap', async ({ page }) => {
   expect(layout.searchAudienceOverlap).toBe(false);
   expect(layout.modeGuideOverlap).toBe(false);
   if ((page.viewportSize()?.width ?? 1280) > 560) expect(layout.searchInsideRail).toBe(true);
-  else expect(layout.searchInsideRail).toBe(false); // floating above the bottom rail on touch screens
+  else expect(layout.searchAboveRail).toBe(true);
   expect(layout.audienceInsideRail).toBe(true);
 });
 

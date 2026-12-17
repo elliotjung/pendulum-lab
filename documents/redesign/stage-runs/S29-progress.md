@@ -120,3 +120,14 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 제품 단일 HTML의 gzip은 1,757,022바이트이며 이전 정식 파일과 해시가 같았다. 같은 소스에서 재생성한 복구 단일 HTML은 gzip 445,315바이트로 기존 상한 445,440바이트를 충족했다. `standalone-manifest.json`, `tmp/S29-r7-drawer-final/bundle-budget.log`.
 - 정식 산출물의 PWA 수명주기 검사 3/3에서 오프라인 탐색, 업데이트 안내와 실행 중 데이터의 저장·복원을 확인했다. 파일 직접 열기에서는 새 제품의 계산·새로고침·내보내기와 복구 파일의 렌더링·워커 대체 경로가 통과했다. `tmp/S29-r7-drawer-final/{pwa-results.json,standalone-smoke.log,standalone-rollback-smoke.log}`.
 - 타입 검사와 린트가 통과했다. S01과 S24의 원본 재현, 이전 UI 계약 및 PWA 계약을 포함한 5개 파일의 Vitest 검사 71/71이 통과했다. `tmp/S29-r7-drawer-final/{typecheck.log,lint.log,targeted-unit.json}`.
+
+## 기존 앱의 키보드 조작과 좁은 화면 회귀
+
+- 게시 커밋 `0ab52511d4fc82205a26c74fce2c69c234c5d5ca`의 Vitest를 24개 묶음으로 검증했다. 실행 환경 중단과 경합으로 시간 제한에 걸린 사례는 기존 시간 제한으로 단독 재실행했다. 초기 목록의 중복 제목을 포함한 416개 파일 7,309건의 통과를 대조했다. 같은 산출물의 다섯 프로필 전환·복구·공유 검사 15/15, 실제 Intel Arc 수치 검사 8/8과 Chromium 전용 WebGPU 가드 12건도 검증했다. `tmp/S29-r7-drawer-final/continuous/vitest-coverage-after-replays.json`, `tmp/S29-r7-drawer-final/cutover/results.json`, `tmp/S29-r7-hosted-gpu/numerical-5IR42X/summary.json`.
+- 동일 lockfile의 의존성 재검사는 전체 34건을 보고했다. 개발 의존성 범위의 치명적 2건과 높음 13건을 기록했고 프로덕션 범위의 보고 항목은 0건이었다. 조치와 수락 상태는 미결이다. `tmp/S29-r7-audit/summary.json`.
+- iPhone WebKit에서 기존 진단 창의 스크롤 본문이 Tab 순서에 없었다. S28 보존본에서도 같은 axe 단언을 재현했다. 진단 창을 초기화할 때 스크롤 영역을 Tab 순서에 넣었고 좁은 화면의 기존 스크롤·Escape 검사와 axe가 통과했다. 보존본 HTML과 스타일시트는 같은 바이트로 유지했다. `tmp/S29-r8-drawer-scroll-draft/{archive,validation}/results.json`.
+- WebKit의 명령 팔레트는 클릭한 버튼의 포커스를 브라우저에 의존했다. 고정 레일 버튼과 기존 Commands 버튼이 자신을 전달하고, 접히는 서브메뉴로 열었으면 현재 화면에 남는 레일 버튼으로 돌아가도록 했다. Ctrl+K, 검색, Escape, 바깥 클릭과 기존 명령 실행을 확인했다. `tmp/S29-r10-keyboard-draft/{desktop,other-launchers}/results.json`.
+- 컴팩트 화면에서 설정 버튼이 명령 버튼에 겹쳤다. 기존 설정 버튼 왼쪽에 명령 버튼을 배치했다. iPhone·Pixel 5에서 클릭·Escape가 동작했고, 레일 위의 위치를 상하 좌표로 확인하는 단언과 두 컨트롤의 비겹침 검사도 세 프로필에서 통과했다. Pixel 5의 레거시 기준 이미지 3장을 갱신 없이 비교했다. `tmp/S29-r10-keyboard-draft/{mobile,pixel,geometry}/results.json`.
+- 정식 호스팅 파일 442개는 수정 후보와 해시가 모두 일치했고, 이전 정식 파일의 워커·공유 런타임 자산 118개를 보존했다. 정식·롤백 빌드, 타입·린트, 용량 검사 12/12, 대상 Vitest 71/71과 최신 세 프로필 레이아웃 검사가 통과했다. `tmp/S29-r10-keyboard-final/{build.json,worker-continuity.json,targeted-unit.json,geometry-final/results.json}`.
+- 새 제품의 단일 HTML은 gzip 1,757,022바이트이며 기록된 SHA-256과 일치했다. 같은 소스의 복구 단일 HTML은 gzip 445,383바이트로 상한 445,440바이트를 충족했다. 두 파일을 직접 열어 계산·내보내기 또는 기존 렌더링·워커 대체 경로를 검증했다. `tmp/S29-r10-keyboard-final/{standalone-file-proof.json,standalone-smoke.log,standalone-rollback-smoke.log}`.
+- PWA 첫 실행은 2/3이었다. 세 번째 사례의 업데이트 워커 스크립트와 사전 캐시 URL 384개는 HTTP 200을 반환했고 설치 상태 대기가 기존 15초 제한을 초과했다. 동일한 빌드와 제한에서 그 사례를 단독 실행해 데이터 저장·업데이트·일시 정지 상태 복원까지 통과했다. `tmp/S29-r10-keyboard-final/{pwa-results.json,pwa-replay-results.json}`.

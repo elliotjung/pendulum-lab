@@ -480,11 +480,13 @@ export function renderCommandList(query: string): void {
   updateActiveSelection(commandPaletteActiveIndex);
 }
 
-export function showCommandPalette(): void {
+export function showCommandPalette(invoker?: HTMLElement | null): void {
   const palette = $('rgv8Cmd');
   if (!palette || hasOpenNativeDialog()) return;
-  const active = document.activeElement;
   if (palette.hasAttribute('hidden')) {
+    const active = invoker?.closest('.rail-section')
+      ? document.querySelector<HTMLElement>('.rail-palette-launcher') ?? invoker
+      : invoker ?? document.activeElement;
     commandPaletteReturnFocus = active instanceof HTMLElement && !active.closest('#rgv8Cmd') ? active : null;
   }
   document.querySelectorAll<HTMLElement>('.rail-section.open[data-rail-section]').forEach((section) => {

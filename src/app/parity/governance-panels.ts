@@ -154,7 +154,7 @@ export function installResearchStatusCards(): void {
     append(
       actions,
       button('rgv7RunTestsShadow', 'Run validation', () => runLegacyValidationSurface(), 'primary'),
-      button('rgv7ShowCommandsShadow', 'Commands', () => showCommandPalette())
+      button('rgv7ShowCommandsShadow', 'Commands', () => showCommandPalette($('rgv7ShowCommandsShadow')))
     );
     append(
       panel,

@@ -53,11 +53,11 @@ export function bindExtraTabClicks(): void {
 }
 
 export function bindRailActions(): void {
-  const mappings: Record<string, () => void | Promise<void>> = {
+  const mappings: Record<string, (invoker: HTMLElement) => void | Promise<void>> = {
     runtime: () => setActiveTab('architecture'),
     audit: () => setActiveTab('aplus'),
     integrity: () => showFeaturePanel(),
-    palette: () => showCommandPalette(),
+    palette: showCommandPalette,
     report: () => exportFeatureReport(),
     manifest: () => exportManifest('pendulum_submission_manifest_v10_ts.json'),
     floquet: () => runFloquetProbe(true)
@@ -69,7 +69,7 @@ export function bindRailActions(): void {
     if (!run) return;
     btn.dataset.parityBound = 'true';
     btn.addEventListener('click', () => {
-      void run();
+      void run(btn);
     });
     if (action === 'palette') {
       btn.addEventListener('keydown', (event) => {
@@ -81,7 +81,7 @@ export function bindRailActions(): void {
         )
           return;
         event.preventDefault();
-        showCommandPalette();
+        showCommandPalette(btn);
       });
     }
   });

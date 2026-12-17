@@ -61,6 +61,7 @@ export function installTrustDrawer(): void {
   if (installed || typeof document === 'undefined' || !drawer()) return;
   installed = true;
 
+  document.querySelector('#trustDrawer .trust-drawer-body')?.setAttribute('tabindex', '0');
   const toggle = document.getElementById('trustDrawerToggle');
   toggle?.addEventListener('click', () => {
     const root = drawer();
