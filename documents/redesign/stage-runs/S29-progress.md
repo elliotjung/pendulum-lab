@@ -110,3 +110,13 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 지원되는 Node 24에서 정식 Vite 개발 서버를 재시도했다. 준비 보고서가 생성되지 않아 218.9초 뒤 해당 프로세스를 종료했다. GitHub API의 최신 조회는 사용 가능한 저장소 러너 목록 0건을 반환했다. 별도 실행에서 정식 파일 442개의 해시, 수치 소스 32개와 네 수치 검사 본문의 동일성을 확인하고 로컬 Intel Arc 140V로 데스크톱 Chrome과 Pixel 5 에뮬레이션의 8/8을 통과했다. `tmp/S29-r6-final-candidate/supplementals/canonical-gpu-watchdog.json`, `tmp/S29-r6-hosted-gpu/numerical-WnAFUb/{summary,adapter}.json`.
 - 개발 전용 S05 접근성 검사는 Vite가 변환한 원본 TypeScript와 바이트가 동일한 HTML·CSS를 제공하는 격리 서버에서 실행했다. 518개 입력 해시를 대조하고 기존 다섯 프로필, 사례별 시간 제한, 키보드·포커스 단언을 적용해 30/30을 통과했다. 정식 개발 서버 준비 제한 결과도 기록에 남겼다. `tmp/S29-r6-source-fixture/test-compiled-aRx5db/{summary,playwright-results}.json`, `tmp/S29-r6-final-candidate/supplementals/summary.json`.
 - Chromium의 일반 기능 회귀는 첫 30건을 시작했다. 4,195개 전체 수집 목록이 아직 검증 중이므로 원격 상태의 다음 단계는 S29다. `tmp/S29-r6-functional-queue/epochs/published-02/attempts/`.
+
+## 기존 진단 창의 WebKit 포커스 복귀
+
+- 일반 Windows WebKit 회귀에서 Escape로 진단 창을 닫은 뒤 포커스가 버튼으로 돌아오지 않았다. 정식 S29 파일과 해시로 고정한 S28 보존본에서 동일한 포커스 단언을 재현했다. 창 열기와 닫기, 강제 색상, 움직임 감소 단언은 통과했다. `tmp/S29-r6-final-candidate/drawer-replay/results.json`, `tmp/S29-r7-drawer-archive/results.json`.
+- `src/app/trustDrawer.ts`에서 열기 호출 요소를 받을 수 있게 하고 토글과 `src/app/TheoryTab.ts`의 링크가 자신을 전달하도록 했다. 기존 공개 호출 형태와 이미 열린 창의 첫 호출 요소를 보존했다. 후보의 기존 WebKit 접근성 검사는 14.3초에 통과했고 Theory 링크에서 같은 포커스 순환도 통과했다. `tmp/S29-r7-drawer-draft/{validation,theory-validation}/results.json`.
+- 실행 환경 중단 뒤 일반 호스팅 4,145개를 최대 10건씩 재개하도록 나눴다. 최신 소스 비교에 앞서 이전 산출물로 진행하던 두 검사 대기열을 멈추고 통과·실패 보고서를 보존했다. 총 4,195건 검증과 단계 완료 게이트가 남아 있다.
+- 격리 후보와 정식 빌드의 파일 442개가 일치했고 이전 정식 빌드의 워커·공유 런타임 자산 118개와 해시가 같았다. 정식 빌드에서 진단 창의 다섯 프로필 검사 5/5와 WebKit Theory 링크 포커스 검사 1/1을 통과했다. 정식 및 호스팅 복구 빌드의 공개 산출물 감사와 용량 검사 12/12도 통과했다. `tmp/S29-r7-drawer-final/build.json`, `tmp/S29-r7-drawer-final/{drawer,theory}/results.json`.
+- 제품 단일 HTML의 gzip은 1,757,022바이트이며 이전 정식 파일과 해시가 같았다. 같은 소스에서 재생성한 복구 단일 HTML은 gzip 445,315바이트로 기존 상한 445,440바이트를 충족했다. `standalone-manifest.json`, `tmp/S29-r7-drawer-final/bundle-budget.log`.
+- 정식 산출물의 PWA 수명주기 검사 3/3에서 오프라인 탐색, 업데이트 안내와 실행 중 데이터의 저장·복원을 확인했다. 파일 직접 열기에서는 새 제품의 계산·새로고침·내보내기와 복구 파일의 렌더링·워커 대체 경로가 통과했다. `tmp/S29-r7-drawer-final/{pwa-results.json,standalone-smoke.log,standalone-rollback-smoke.log}`.
+- 타입 검사와 린트가 통과했다. S01과 S24의 원본 재현, 이전 UI 계약 및 PWA 계약을 포함한 5개 파일의 Vitest 검사 71/71이 통과했다. `tmp/S29-r7-drawer-final/{typecheck.log,lint.log,targeted-unit.json}`.

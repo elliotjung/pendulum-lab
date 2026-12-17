@@ -21,11 +21,11 @@ export function trustSection(name: TrustSection): HTMLElement | null {
   return document.querySelector<HTMLElement>(`#trustDrawer [data-trust-panel="${name}"]`);
 }
 
-export function openTrustDrawer(section?: TrustSection): void {
+export function openTrustDrawer(section?: TrustSection, invoker?: HTMLElement | null): void {
   const root = drawer();
   if (!root) return;
   if (root.hidden) {
-    const active = document.activeElement;
+    const active = invoker ?? document.activeElement;
     returnFocus = active instanceof HTMLElement && !root.contains(active) ? active : null;
   }
   root.hidden = false;
@@ -65,7 +65,7 @@ export function installTrustDrawer(): void {
   toggle?.addEventListener('click', () => {
     const root = drawer();
     if (!root) return;
-    if (root.hidden) openTrustDrawer();
+    if (root.hidden) openTrustDrawer(undefined, toggle);
     else closeTrustDrawer();
   });
   document.getElementById('trustDrawerClose')?.addEventListener('click', () => {

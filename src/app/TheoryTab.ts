@@ -121,7 +121,7 @@ function linkElement(document: Document, link: TheoryLink, locale: TheoryLocale)
     anchor.addEventListener('click', (event) => {
       if (!document.getElementById('trustDrawer')) return;
       event.preventDefault();
-      openTrustDrawer(link.section);
+      openTrustDrawer(link.section, anchor);
     });
   } else {
     anchor.target = '_blank';
