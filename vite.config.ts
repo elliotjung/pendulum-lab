@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { copyFile, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, normalizePath, type Plugin } from 'vite';
 import { writeRollbackPwaManifests } from './scripts/redesign/rollback-pwa';
 
 /**
@@ -67,6 +67,13 @@ function stampServiceWorkerRevision(): Plugin {
   };
 }
 
+function watchPathKey(path: string): string {
+  const normalized = normalizePath(resolve(import.meta.dirname, path));
+  return process.platform === 'win32' ? normalized.toLowerCase() : normalized;
+}
+
+const temporaryArtifactsDirectory = watchPathKey('tmp');
+
 export default defineConfig({
   appType: 'mpa',
   plugins: [serveAppShellAtRoot(), stampServiceWorkerRevision()],
@@ -78,6 +85,13 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5173,
     strictPort: false,
+    watch: {
+      // Generated verification artifacts live under the repo-local tmp directory.
+      ignored(path: string) {
+        const candidate = watchPathKey(path);
+        return candidate === temporaryArtifactsDirectory || candidate.startsWith(`${temporaryArtifactsDirectory}/`);
+      }
+    },
     headers: {
       'Content-Security-Policy': [
         "default-src 'self'",

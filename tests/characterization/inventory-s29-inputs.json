@@ -85,7 +85,7 @@
     "tests/ui-hardening-contracts-2026-07.test.ts": "4b2738e31e0a5ec1d01e25906b4d225cc694999d54aefd33f1f02ebf7d195a99",
     "tests/ux-accessibility-contracts.test.ts": "fe1d92fbb8913b96e92d0dfb856720d13e25ef1f1f5115c61bf4661d487e388d",
     "vite.config.standalone.ts": "21884838cad3522d6e29ec835a0902f556afafcda860c2a426ea7658da7c9ae6",
-    "vite.config.ts": "02e2e12e306ee246df8c5bc8b14fc4a9bbdaf452a8a9c477a274c3e5ef5d8c1f"
+    "vite.config.ts": "5aef067741fa99deca5b8cb262727c3416311c8b9f60ce590e26d0e4865b6465"
   },
   "newFactIds": [
     "cli-command:package.json#prebuild:rollback",
