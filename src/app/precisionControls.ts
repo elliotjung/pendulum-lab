@@ -360,7 +360,7 @@ function installCompanion(spec: PrecisionControlSpec): void {
   // float.
   const authoredStep = Number(range.dataset.precisionKeyboardStep ?? range.step);
   range.dataset.precisionKeyboardStep = Number.isFinite(authoredStep) && authoredStep > 0 ? String(authoredStep) : '1';
-  range.dataset.precisionCanonical = range.value;
+  range.dataset.precisionCanonical = String(Number(range.value));
   if (spec.kind === 'epsilon-exponent') epsilonCanonicalValue(range);
   range.step = 'any';
   const input = document.createElement('input');

@@ -47,7 +47,13 @@ test('command palette uses one modal and closes from search actions', async ({ p
 
   await page.keyboard.press('Control+K');
   await expect(page.locator('#rgv8Cmd')).toHaveClass(/show/);
-  await page.mouse.click(16, 16);
+  const backdropPoint = await page.locator('#rgv8Cmd').evaluate((backdrop) => {
+    const { left, top } = backdrop.getBoundingClientRect();
+    const point = { x: Math.ceil(left) + 2, y: Math.ceil(top) + 2 };
+    return document.elementFromPoint(point.x, point.y) === backdrop ? point : null;
+  });
+  expect(backdropPoint, 'The click must hit the palette backdrop itself').not.toBeNull();
+  await page.mouse.click(backdropPoint!.x, backdropPoint!.y);
   await expect(page.locator('#rgv8Cmd')).not.toHaveClass(/show/);
 });
 

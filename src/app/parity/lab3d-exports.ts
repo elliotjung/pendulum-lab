@@ -6,7 +6,7 @@
 import { DoubleStringPendulum } from '../../physics/doubleString';
 import { SphericalChain } from '../../physics/sphericalChain';
 import { downloadBytes, downloadJson } from '../../export/manifest';
-import { dataUrlToBytes, textToBytes } from '../../research/zipBundle';
+import { buildZip, dataUrlToBytes, textToBytes } from '../../research/zipBundle';
 import { hashText } from '../../research/researchExportUtils';
 import { clampNumber } from './storage-sync';
 import { $, numberFrom, toast } from './shared';
@@ -177,14 +177,13 @@ export function exportChainSnapshot(): void {
   toast('Chain snapshot exported (PNG + JSON)');
 }
 
-/** Export a paper-ready 3D diagnostic snapshot: PNG of the scene + JSON diagnostics. */
+/** Export the 3D scene PNG and diagnostics JSON as a single snapshot archive. */
 export function exportSphereSnapshot(): void {
   const canvas = $('s3Canvas');
   if (!(canvas instanceof HTMLCanvasElement) || !lab3d.sphere) {
     toast('Run the spherical pendulum first');
     return;
   }
-  downloadBytes('pendulum_3d_snapshot.png', dataUrlToBytes(canvas.toDataURL('image/png')), 'image/png');
   const diag = lab3d.sphere.diagnostics();
   const payload = {
     schemaVersion: 'pendulum-3d-diagnostics/v1',
@@ -199,12 +198,17 @@ export function exportSphereSnapshot(): void {
       JSON.stringify({ params: lab3d.sphere.params, state: lab3d.sphere.current(), dt: diag.dt })
     )
   };
-  downloadJson('pendulum_3d_diagnostics.json', payload);
+  const filename = 'pendulum_3d_snapshot.zip';
+  const archive = buildZip([
+    { path: 'pendulum_3d_snapshot.png', data: dataUrlToBytes(canvas.toDataURL('image/png')) },
+    { path: 'pendulum_3d_diagnostics.json', data: textToBytes(JSON.stringify(payload, null, 2)) }
+  ]);
+  downloadBytes(filename, archive, 'application/zip');
   logResearchRun(
     'export',
     '3D diagnostic snapshot',
     `spherical pendulum, E drift ${diag.energyDrift.toExponential(2)}, Lz drift ${diag.lzDrift.toExponential(2)}`,
-    'pendulum_3d_snapshot.png'
+    filename
   );
   toast('3D snapshot exported (PNG + JSON)');
 }

@@ -131,3 +131,12 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 정식 호스팅 파일 442개는 수정 후보와 해시가 모두 일치했고, 이전 정식 파일의 워커·공유 런타임 자산 118개를 보존했다. 정식·롤백 빌드, 타입·린트, 용량 검사 12/12, 대상 Vitest 71/71과 최신 세 프로필 레이아웃 검사가 통과했다. `tmp/S29-r10-keyboard-final/{build.json,worker-continuity.json,targeted-unit.json,geometry-final/results.json}`.
 - 새 제품의 단일 HTML은 gzip 1,757,022바이트이며 기록된 SHA-256과 일치했다. 같은 소스의 복구 단일 HTML은 gzip 445,383바이트로 상한 445,440바이트를 충족했다. 두 파일을 직접 열어 계산·내보내기 또는 기존 렌더링·워커 대체 경로를 검증했다. `tmp/S29-r10-keyboard-final/{standalone-file-proof.json,standalone-smoke.log,standalone-rollback-smoke.log}`.
 - PWA 첫 실행은 2/3이었다. 세 번째 사례의 업데이트 워커 스크립트와 사전 캐시 URL 384개는 HTTP 200을 반환했고 설치 상태 대기가 기존 15초 제한을 초과했다. 동일한 빌드와 제한에서 그 사례를 단독 실행해 데이터 저장·업데이트·일시 정지 상태 복원까지 통과했다. `tmp/S29-r10-keyboard-final/{pwa-results.json,pwa-replay-results.json}`.
+
+### 구면 진자 내보내기와 정밀 입력 후속 검증
+
+- Windows의 데스크톱 WebKit과 iPhone 에뮬레이션 프로필에서 구면 진자 스냅숏이 요청한 두 파일 중 진단 JSON만 내려받았다. 기존 버튼이 원래 이름의 PNG와 JSON을 포함한 `pendulum_3d_snapshot.zip` 하나를 내려받도록 바꿨다. 진단 스키마, JSON 직렬화, 물리 보존과 카메라 단언을 유지했다. 외부 자동화에서 개별 파일이 필요하면 ZIP을 풀어 사용할 수 있다. 이전 실패 보고서와 ZIP의 파일명·시그니처·진단 데이터를 검증한 다섯 프로필 통과 결과를 보존했다. `tmp/S29-r11-export-draft/sphere-export/results.json`.
+- Firefox가 첫 각도를 `2.0`으로 읽는 경우에도 초기 정규값을 기존 설정 함수와 같은 숫자 문자열 형식으로 저장한다. Firefox 정밀 입력 전체 5개 사례가 기존 단언과 제한으로 통과했다. 팔레트의 배경 클릭 검사는 실제 배경이 클릭 대상인지 확인하며 다섯 프로필에서 통과했다. `tmp/S29-r11-export-draft/{precision,palette-backdrop}/results.json`.
+- 첫 정식 호스팅 빌드의 442개 파일은 검증 후보와 모두 일치했다. 직전 파일 442개 중 392개가 같은 경로와 해시를 유지했다. 계산 워커와 공유 런타임 118개, CSS 41개의 바이트가 일치했다. 기존 앱의 정밀 입력과 3D 내보내기 외에 변경된 JavaScript 43개는 빌드가 생성한 파일명 참조만 갱신했다. `tmp/S29-r11-export-final-initial/build.json`.
+- 첫 후보는 타입 검사, 린트, 일반 용량 검사 12/12를 통과했다. 복구 HTML의 초기 수치는 gzip 레벨 9로 측정했다. 정식 스모크와 같은 기본 압축으로는 445,456바이트여서 기존 상한 445,440바이트를 초과했다. 기존 버튼과 완료 문구를 유지하고 PNG를 ZIP 항목으로 바로 기록했다. 정식 재빌드의 기본 gzip은 445,434바이트였으며 파일 직접 열기와 기존 워커 대체 경로도 통과했다. `tmp/S29-r11-export-final/{compact-rollback-size.json,compact-rollback-smoke.log}`.
+- 용량 수정 후 정식 호스팅 파일 442개를 브라우저 검사 전후로 대조했다. Chromium, Firefox, WebKit, Pixel 5와 iPhone 13 프로필에서 구면 진자 내보내기 5/5가 통과했다. 타입 검사, 린트, 원본 인벤토리·정밀 입력·ZIP·PWA 대상 검사 51/51, 호스팅·단일 HTML 용량 검사 12/12, 기본·복구 단일 HTML 스모크가 통과했다. 기본 단일 HTML의 SHA-256은 기존 매니페스트와 같았다. `tmp/S29-r11-export-final/{build.json,sphere-export/receipt.json,targeted-unit.json,reports/bundle-budget.json}`.
+- 이전 정식 Vite 구성에서 HTML보다 첫 CSS를 먼저 요청해도 120초 제한 안에 응답하지 않았다. 이전 브라우저 실행 증빙을 보존했고, 검증 대상 빌드를 새 체크포인트로 바꾸므로 최신 커밋에 결속된 전체 Playwright 결과를 다시 수집한다. `tmp/S29-r10-canonical-css-first/run-xWXuIm/{requests.ndjson,summary.json}`.

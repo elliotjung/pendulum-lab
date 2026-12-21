@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { bytesToText, parseZip } from '../src/research/zipBundle';
 import { openModernTab } from './shell';
 
 test('3D lab: rope pendulum goes slack with warnings and tension readout', async ({ page }) => {
@@ -121,16 +122,25 @@ test('3D lab: spherical pendulum conserves E and Lz, orbit camera rotates, snaps
   await page.locator('#s3Style').selectOption('rope');
   await expect(page.locator('#s3Warning')).toContainText('TENSION COLLAPSE');
 
-  // Export the 3D diagnostic snapshot (PNG + JSON fire back-to-back from one click).
+  // One click downloads the scene and diagnostics together.
   const downloads: import('@playwright/test').Download[] = [];
   page.on('download', (download) => downloads.push(download));
   await page.locator('#s3Export').click();
-  await expect.poll(() => downloads.length, { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
-  const names = downloads.map((download) => download.suggestedFilename());
-  expect(names).toContain('pendulum_3d_snapshot.png');
-  expect(names).toContain('pendulum_3d_diagnostics.json');
-  const jsonDownload = downloads.find((download) => download.suggestedFilename() === 'pendulum_3d_diagnostics.json')!;
-  const diagnostics = JSON.parse(await readFile((await jsonDownload.path())!, 'utf8'));
+  await expect.poll(() => downloads.length, { timeout: 15_000 }).toBe(1);
+  const download = downloads[0]!;
+  expect(download.suggestedFilename()).toBe('pendulum_3d_snapshot.zip');
+  const entries = parseZip(new Uint8Array(await readFile((await download.path())!)));
+  expect(entries.map((entry) => entry.path).sort()).toEqual([
+    'pendulum_3d_diagnostics.json',
+    'pendulum_3d_snapshot.png'
+  ]);
+  const scene = entries.find((entry) => entry.path === 'pendulum_3d_snapshot.png')!.data;
+  expect(Array.from(scene.subarray(0, 8))).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  expect(bytesToText(scene.subarray(12, 16))).toBe('IHDR');
+  const jsonEntry = entries.find((entry) => entry.path === 'pendulum_3d_diagnostics.json')!;
+  const jsonText = bytesToText(jsonEntry.data);
+  const diagnostics = JSON.parse(jsonText);
+  expect(jsonText).toBe(JSON.stringify(diagnostics, null, 2));
   expect(diagnostics.schemaVersion).toBe('pendulum-3d-diagnostics/v1');
   expect(diagnostics.system).toBe('spherical-pendulum');
   expect(diagnostics.diagnostics.method).toBe('rk4');
