@@ -74,9 +74,34 @@ function watchPathKey(path: string): string {
 
 const temporaryArtifactsDirectory = watchPathKey('tmp');
 
+function resolveModulePreloads(
+  filename: string,
+  dependencies: string[],
+  { hostId, hostType }: { hostId: string; hostType: 'html' | 'js' }
+): string[] {
+  // The recovery shell can use its normal module imports without eager HTML hints.
+  if (hostType === 'html' && hostId === 'legacy.html') return [];
+  // Older WebKit builds can retain a failed modulepreload across a page reload.
+  // Let the curriculum unit import request its own entry while preloading its dependencies.
+  if (hostType === 'js' && /^assets\/learn-[^/]+\.js$/.test(hostId) && /^assets\/[1-8]\.\d+-[^/]+\.js$/.test(filename))
+    return dependencies.filter((dependency) => dependency !== filename);
+  return dependencies;
+}
+
 export default defineConfig({
   appType: 'mpa',
-  plugins: [serveAppShellAtRoot(), stampServiceWorkerRevision()],
+  plugins: [
+    serveAppShellAtRoot(),
+    stampServiceWorkerRevision(),
+    {
+      name: 'hash-learn-preload-policy',
+      apply: 'build',
+      augmentChunkHash(chunk) {
+        // Vite rewrites preload dependencies after Rolldown computes the chunk hash.
+        if (chunk.name === 'learn') return resolveModulePreloads.toString();
+      }
+    }
+  ],
   // Relative asset URLs so the production build works when served from any path
   // (e.g. a GitHub Pages project site under /repo/, or a plain static server),
   // not only from the web root.
@@ -133,10 +158,7 @@ export default defineConfig({
     sourcemap: false,
     modulePreload: {
       polyfill: true,
-      resolveDependencies(_filename, dependencies, { hostId, hostType }) {
-        // The recovery shell can use its normal module imports without eager HTML hints.
-        return hostType === 'html' && hostId === 'legacy.html' ? [] : dependencies;
-      }
+      resolveDependencies: resolveModulePreloads
     },
     target: 'es2022',
     rollupOptions: {

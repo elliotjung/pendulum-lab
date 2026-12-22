@@ -84,16 +84,31 @@ test.describe('S27 complete learning index', () => {
   });
   test('recovers a failed index chunk through reload while preserving original progress data', async ({ page }) => {
     const match = /(?:\/assets\/8\.12-[^/]+\.js|\/content\/learn\/course-8\/8\.12(?:\.ts)?)(?:\?.*)?$/;
-    await page.route(match, (route) => route.abort('failed'));
+    // Model a temporary server failure with a response that can be fetched again after reload.
+    await page.route(match, (route) =>
+      route.fulfill({
+        status: 503,
+        headers: { 'cache-control': 'no-store' },
+        contentType: 'text/plain',
+        body: 'Temporarily unavailable'
+      })
+    );
     await page.goto('/next.html#/learn');
     await ready(page);
     await page.evaluate(() => localStorage.setItem('s27-original-progress-data', 'preserved'));
-    await page.locator('.learn-index summary').click();
+    // Firefox can report the intercepted, rejected module as a request failure.
+    await Promise.all([
+      page.waitForRequest((request) => match.test(request.url())),
+      page.locator('.learn-index summary').click()
+    ]);
     await expect(page.locator('.learn-index')).toContainText('색인을 불러오지 못했습니다');
     await page.unroute(match);
     await page.getByRole('button', { name: '페이지 다시 읽기', exact: true }).click();
     await ready(page);
-    await page.locator('.learn-index summary').click();
+    await Promise.all([
+      page.waitForResponse((response) => match.test(response.url()) && response.ok()),
+      page.locator('.learn-index summary').click()
+    ]);
     await expect(page.locator('.learn-index dl dt')).toHaveCount(94);
     expect(await page.evaluate(() => localStorage.getItem('s27-original-progress-data'))).toBe('preserved');
   });
