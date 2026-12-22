@@ -115,12 +115,22 @@ test('graphs expose collision-aware contextual help and surfaces use calm entran
   await expect(audienceButton).toHaveAttribute('aria-describedby', 'audienceModeHint');
   await page.locator('#audiencePreferencesToggle').click();
 
-  await page.locator('#panelToggle').click();
-  await page.locator('#panelToggle').click();
-  await expect(page.locator('#tab-lab .controls')).toBeVisible();
-  await expect
-    .poll(() => page.locator('#tab-lab .controls').evaluate((element) => getComputedStyle(element).transitionProperty))
-    .toContain('transform');
+  const panelToggle = page.locator('#panelToggle');
+  const panel = page.locator('#tab-lab .controls');
+  await panelToggle.click();
+  // Capture the computed style in the document before the opening classes are cleared.
+  await panel.evaluate((element) => {
+    const body = document.body;
+    const opening = new MutationObserver(() => {
+      if (!body.classList.contains('panel-opening') || !body.classList.contains('panel-transitioning')) return;
+      element.setAttribute('data-test-opening-transition-property', getComputedStyle(element).transitionProperty);
+      opening.disconnect();
+    });
+    opening.observe(body, { attributes: true, attributeFilter: ['class'] });
+  });
+  await panelToggle.click();
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveAttribute('data-test-opening-transition-property', /transform/);
   await expect(page.locator('body')).not.toHaveClass(/panel-transitioning/);
 
   await page.locator('#trustDrawerToggle').click();

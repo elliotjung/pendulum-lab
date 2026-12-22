@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { executeOgyRequest } from '../../src/product/lab/compatibility-tools/ogy';
-import type { OgyArtifact } from '../../src/product/lab/compatibility-tools/contracts';
+import type { OgyArtifact, OgyRow } from '../../src/product/lab/compatibility-tools/contracts';
 
 async function open(page: Page) {
   await page.goto('/next.html#/lab/double');
@@ -38,8 +38,35 @@ test.describe('S28 native sonification and independent OGY tools', () => {
     expect(artifact.benchmark).toBe('independent-henon-map');
     expect(artifact.controlled).toEqual(native.controlled);
     expect(artifact.uncontrolled).toEqual(native.uncontrolled);
-    expect(artifact.controlledRows).toEqual(native.controlledRows);
-    expect(artifact.uncontrolledRows).toEqual(native.uncontrolledRows);
+    expect(artifact.fixedPoint).toEqual(native.fixedPoint);
+    // Math.hypot is implementation-approximated. Use the worker's engine
+    // for distances while keeping the native reference coordinates exact.
+    const expectedRows = await page.evaluate(
+      ({ controlledRows, uncontrolledRows, fixedPoint, offsetX, offsetY }) => {
+        const [fixedX, fixedY] = fixedPoint;
+        const withBrowserDistances = (rows: readonly OgyRow[]): OgyRow[] =>
+          rows.map(([iteration, x, y, deltaA]) => [
+            iteration,
+            x,
+            y,
+            deltaA,
+            iteration === 0 ? Math.hypot(offsetX, offsetY) : Math.hypot(x - fixedX!, y - fixedY!)
+          ]);
+        return {
+          controlledRows: withBrowserDistances(controlledRows),
+          uncontrolledRows: withBrowserDistances(uncontrolledRows)
+        };
+      },
+      {
+        controlledRows: native.controlledRows,
+        uncontrolledRows: native.uncontrolledRows,
+        fixedPoint: native.fixedPoint,
+        offsetX: native.request.settings.offsetX,
+        offsetY: native.request.settings.offsetY
+      }
+    );
+    expect(artifact.controlledRows).toEqual(expectedRows.controlledRows);
+    expect(artifact.uncontrolledRows).toEqual(expectedRows.uncontrolledRows);
     expect(artifact.request.source.systemId).toBe('system:double');
     expect(artifact.controlled.captured).toBe(true);
     expect(artifact.uncontrolled.captured).toBe(false);

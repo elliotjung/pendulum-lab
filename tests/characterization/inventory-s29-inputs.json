@@ -14,7 +14,7 @@
     "e2e/expansion-lab.spec.ts": "3c0a9fc76f2352d48d77fda6fcfbe4c6acaec9b83737247399a505927d5a09aa",
     "e2e/experiment-share.spec.ts": "e0170fed19cf574aec019714978aa52495b64c72060f6a53c360bad140aa8862",
     "e2e/guided-ui.spec.ts": "9ba9c53e29b92ed3cae49824a60bb2d3707f87790cad25eca523c88b07a494e2",
-    "e2e/interaction-polish.spec.ts": "bfa364ad4dd00ded253760fcb5c9e657a1b3748d7ee0117ae3585748e573c9b9",
+    "e2e/interaction-polish.spec.ts": "316ad9df7fc27d4e88b6da5815a907c4fbe66490e71a63a005ed2721fcff2718",
     "e2e/lab3d.spec.ts": "5abc5442766edaca549c7c62fa1b4cdea72f179b90251dbbfb84f18dc42b7078",
     "e2e/lazy-mount.spec.ts": "b8e4071fc78a32b644e3a3ba9fad86f858e5d97574bbe019a8520e521a248063",
     "e2e/long-run-performance.spec.ts": "2dd6dbc3766cf541803a0c75aef102dcd9eec90951d5e1a5ef5b280c1fcf5426",
