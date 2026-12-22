@@ -73,6 +73,7 @@ function watchPathKey(path: string): string {
 }
 
 const temporaryArtifactsDirectory = watchPathKey('tmp');
+const reloadableModuleOwners: readonly string[] = ['entry', 'application', 'learn'];
 
 function resolveModulePreloads(
   filename: string,
@@ -82,8 +83,10 @@ function resolveModulePreloads(
   // The recovery shell can use its normal module imports without eager HTML hints.
   if (hostType === 'html' && hostId === 'legacy.html') return [];
   // Older WebKit builds can retain a failed modulepreload across a page reload.
-  // Let the curriculum unit import request its own entry while preloading its dependencies.
-  if (hostType === 'js' && /^assets\/learn-[^/]+\.js$/.test(hostId) && /^assets\/[1-8]\.\d+-[^/]+\.js$/.test(filename))
+  // Let reloadable modules request each import directly while preloading its dependencies.
+  if (hostType !== 'js' || !filename.endsWith('.js')) return dependencies;
+  const owner = /^assets\/([A-Za-z0-9_-]+)-[A-Za-z0-9_-]{8}\.js$/.exec(hostId)?.[1];
+  if (owner && reloadableModuleOwners.includes(owner))
     return dependencies.filter((dependency) => dependency !== filename);
   return dependencies;
 }
@@ -94,11 +97,13 @@ export default defineConfig({
     serveAppShellAtRoot(),
     stampServiceWorkerRevision(),
     {
-      name: 'hash-learn-preload-policy',
+      name: 'hash-recovery-preload-policy',
       apply: 'build',
       augmentChunkHash(chunk) {
         // Vite rewrites preload dependencies after Rolldown computes the chunk hash.
-        if (chunk.name === 'learn') return resolveModulePreloads.toString();
+        if (reloadableModuleOwners.includes(chunk.name)) {
+          return JSON.stringify([reloadableModuleOwners, resolveModulePreloads.toString()]);
+        }
       }
     }
   ],

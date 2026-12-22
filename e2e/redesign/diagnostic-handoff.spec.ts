@@ -70,7 +70,7 @@ test.describe('S26 exact native diagnostic handoff', () => {
     );
     await open(page, canonical);
     await expect(page.locator('#core-analysis-kind')).toHaveValue('state-time');
-    await expect(page.locator('#core-analysis .ds-field__error')).toBeHidden();
+    await expect(page.locator('#core-analysis .ds-field__error:visible')).toHaveCount(0);
     await page.locator('#core-diagnostics > summary').click();
     await expect(page.locator('#core-diagnostic-kind')).toHaveValue('lyapunov');
     await expect(page.locator('#core-diagnostic-renormEvery')).toHaveValue('3');
