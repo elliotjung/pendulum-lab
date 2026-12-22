@@ -147,3 +147,10 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 같은 Vite 최적화 캐시에서 기본 감시는 첫 CSS 응답을 120초 준비 제한 안에 완료하지 못했다. 저장소의 `tmp`만 제외한 두 실행은 24개 요청에 모두 응답했다. 일반 경로의 감시와 이웃 경로가 유지되도록 저장소 루트 기준으로 `tmp`와 그 하위 경로만 제외했다. `tmp/S29-r11-dev-watcher-probe/`.
 - 격리 작업 트리에서 수정본의 정식 `npm run dev` 명령이 24개 요청을 모두 처리했다. 일반 파일 변경 이벤트가 전달되고 `src/main.ts` 감시가 활성화됐으며 `tmp` 변경 이벤트는 전달되지 않았다. 정식 빌드 입력을 동일하게 맞추고 출력 442개의 경로와 SHA-256을 대조한 결과 차이는 0개였다. 배포 매니페스트 SHA-256은 `d396b347d417e091d26884a265d6e49d47543be42cc4a2e39553c8779c06bf42`다. `tmp/S29-r12-source/tmp/S29-r12-verification/{canonical-parallel-essential-jAeRbK/summary.json,watch-boundary-replay.log,compare-hosted.log}`.
 - 변경된 Vite 구성은 기존 인벤토리 정규화 함수를 적용한 해시로 기록했다. 타입 검사와 린트, S01 원본 재현·S24 보존·S22 미디어 정책·PWA 계약을 포함한 대상 Vitest 57/57이 통과했다. `tmp/S29-r12-source/tmp/S29-r12-verification/{typecheck,lint,targeted-unit-replay}.log`.
+
+### WebKit 자기 인력권 시각 검사의 검증 범위
+
+- 게시 커밋 `c47c26b64124473e3e72eed46d6c67c44b88cae3`의 전체 Vitest 7,309/7,309, 전환·구면 내보내기·Firefox 정밀 입력·PWA 28/28, 정식 Vite 개발 서버의 접근성 30/30과 WebGPU 수치 8/8이 통과했다. Chromium 전용 가드 12건은 명시된 사유로 건너뛰었다. 기본·복구 단일 파일 스모크, 호스팅 복구 빌드, 시작·벤치마크·메모리와 번들 예산 12개도 통과했다. `tmp/S29-r12-continuous/{runs,release-20261222-081929198-35860}/`, `tmp/S29-r12-targeted/run-RUOSC2/`, `tmp/S29-r12-hosted-gpu/guard-wzVxQT/summary.json`.
+- WebKit 데스크톱·iPhone의 2×2 격자와 셀당 최대 10,000단계 계산을 비교했다. S28 보관본 완료는 14.613·14.550초, S29 게시본 완료는 14.584·14.139초였다. 네 실행에서 네 좌표와 수렴 2개·미수렴 2개가 일치했고, CSV SHA-256도 모두 같았다. 비선형 진자는 두 WebKit 프로필에서 각각 기존 30초 제한의 단일 사례 실행을 통과했다. `tmp/S29-r13-candidate/{basin-measure-EM8EG6/summary.json,nonlinear-webkit-SLj9gw/receipt.json,nonlinear-mobile-webkit-C5OBKm/receipt.json}`.
+- S15의 네 네트워크 화면과 자기 인력권 화면을 별도 사례로 나눴다. 기존 입력, 수렴 마스크, 캡션, 기준 이미지 단언과 검사별 30초 제한을 유지했다. 실측상 약 15초가 걸리는 해당 격자의 완료 단언에만 20초를 적용했다. 변경 후보의 다섯 프로필 시각·취소·CSV 검사 15/15와 파일 린트가 통과했다. `tmp/S29-r13-candidate/s15-split-QzPjWg/receipt.json`.
+- 검증을 위한 정식 재빌드의 442개 파일은 경로와 SHA-256까지 직전 게시본과 같았다. 호스팅 목록은 다섯 프로필에서 분리한 두 사례를 모두 포함해 4,150건이다. 기존 사례의 원본 증거를 보존하고 새 목록으로 전수 검증을 이어간다. `tmp/S29-r12-source/tmp/S29-r13-split-build/build.json`, `tmp/S29-r13-hosted-queue/migration.json`.

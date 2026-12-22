@@ -494,44 +494,52 @@ test.describe('S15 magnetic and synchronization network laboratory', () => {
     await expectLegacyPanelScreenshot(page, 's15-magnetic-inspector-dark.png');
   });
 
-  test('frozen topology, aggregate order, individual phase, local coherence and basin layouts', async ({ page }) => {
+  test('frozen topology, aggregate order, individual phase and local coherence layouts', async ({ page }) => {
     const scenes = [
       { slug: 'pendulum-network', kind: 'state', file: 's15-pendulum-network-state-light.png', theme: 'light' },
       { slug: 'huygens-phase-pair', kind: 'phase', file: 's15-huygens-phase-light.png', theme: 'light' },
       { slug: 'kuramoto', kind: 'order', file: 's15-kuramoto-order-dark.png', theme: 'dark' },
-      { slug: 'chimera-exploration', kind: 'local', file: 's15-chimera-local-dark.png', theme: 'dark' },
-      { slug: 'magnetic', kind: 'basin', file: 's15-magnetic-basin-resolved-light.png', theme: 'light' }
+      { slug: 'chimera-exploration', kind: 'local', file: 's15-chimera-local-dark.png', theme: 'dark' }
     ];
     for (const scene of scenes) {
       await open(page, scene.slug);
       await shortRun(page);
-      if (scene.slug === 'magnetic') {
-        await panel(page, '조건');
-        await page.locator('#network-basin-size').fill('2');
-        await page.locator('#network-basin-maxSteps').fill('10000');
-        await page.locator('#network-basin-xMin').fill(String(-Math.sqrt(3) / 2));
-        await page.locator('#network-basin-xMax').fill(String(Math.sqrt(3) / 2));
-        await page.locator('#network-basin-yMin').fill('-0.5');
-        await page.locator('#network-basin-yMax').fill('1');
-        await apply(page);
-        await panel(page, '분석');
-        await page.locator('#network-basin-run').click();
-        await expect(page.locator('#network-basin-progress')).toHaveAttribute('value', '100');
-        await settled(page);
-        const cells = (await download(page, '격자 CSV 다운로드'))
-          .trim()
-          .split(/\r?\n/)
-          .map((row) => row.split(','));
-        const header = cells.shift()!;
-        const converged = header.indexOf('converged_1');
-        expect(cells.filter((row) => row[converged] === '1')).toHaveLength(2);
-        expect(cells.filter((row) => row[converged] === '0')).toHaveLength(2);
-      }
       await panel(page, '분석');
       await page.locator('#network-plot-kind').selectOption(scene.kind);
       await page.getByLabel('화면 테마', { exact: true }).selectOption(scene.theme);
       await caption(page);
       await expectLegacyPanelScreenshot(page, scene.file);
     }
+  });
+
+  test('frozen magnetic basin layout includes converged and unconverged cells', async ({ page }) => {
+    await open(page, 'magnetic');
+    await shortRun(page);
+    await panel(page, '조건');
+    await page.locator('#network-basin-size').fill('2');
+    await page.locator('#network-basin-maxSteps').fill('10000');
+    await page.locator('#network-basin-xMin').fill(String(-Math.sqrt(3) / 2));
+    await page.locator('#network-basin-xMax').fill(String(Math.sqrt(3) / 2));
+    await page.locator('#network-basin-yMin').fill('-0.5');
+    await page.locator('#network-basin-yMax').fill('1');
+    await apply(page);
+    await panel(page, '분석');
+    await page.locator('#network-basin-run').click();
+    // On WebKit, the S28 build took about 15 seconds for this grid at 10,000 steps per cell.
+    await expect(page.locator('#network-basin-progress')).toHaveAttribute('value', '100', { timeout: 20_000 });
+    await settled(page);
+    const cells = (await download(page, '격자 CSV 다운로드'))
+      .trim()
+      .split(/\r?\n/)
+      .map((row) => row.split(','));
+    const header = cells.shift()!;
+    const converged = header.indexOf('converged_1');
+    expect(cells.filter((row) => row[converged] === '1')).toHaveLength(2);
+    expect(cells.filter((row) => row[converged] === '0')).toHaveLength(2);
+    await panel(page, '분석');
+    await page.locator('#network-plot-kind').selectOption('basin');
+    await page.getByLabel('화면 테마', { exact: true }).selectOption('light');
+    await caption(page);
+    await expectLegacyPanelScreenshot(page, 's15-magnetic-basin-resolved-light.png');
   });
 });
