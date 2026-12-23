@@ -180,3 +180,13 @@ S28의 교육 86/86 source-checked 및 0/86 사람 검토 상태를 제품과 �
 - 두 WebKit 프로필에서 앱 시작과 실험실 4건, 세 종류의 Focus 6건이 실제 `503` 뒤 같은 모듈의 `200` 응답을 받았다. 새로고침 후 주소와 세션을 보존했고 Focus의 이론과 실제 계산을 확인했다. 다섯 프로필에서 기존 S04·S09·S25·S26 검사 45건도 통과했다. S26은 기존 진단 설정을 여는 화면에 보이는 오류가 0개인지 검사하고, 저장·새로고침 및 계산 결과 비교를 그대로 수행한다. `tmp/S29-r17-shell-http-candidate/targeted-2u7Az6/receipt.json`, `tmp/S29-r17-focus-http-candidate/targeted-e0BqDl/receipt.json`, `tmp/S29-r17-reload-route-candidate/targeted-5oOYbZ/receipt.json`.
 - S01 7건과 S24 14건, 카탈로그 정의 135개, 공개 보고서 텍스트 23개 검사를 통과했다. 동시 실행 중 시간 제한을 넘긴 재현 검사 2건은 브라우저 종료 후 같은 120초 제한으로 실행해 각각 27.7초와 29.6초에 통과했다. 바이너리 보고서 1개에는 텍스트 검사를 적용하지 않았다. `tmp/S29-r17-reload-validation/{receipt.json,retry-normal/receipt.json}`.
 - 위 매니페스트에 대해 릴리스 검증과 호스팅 전수 검사를 이어간다. S29의 완료 상태는 전수 검증과 복구 리허설 결과를 확인한 뒤 기록한다.
+
+### 초기 앱 주소 검증과 브라우저 자료 가져오기
+
+- 게시본 `bfd632031a4b4ccc77cf6f99069a60270da1893e`의 호스팅 전수 검사를 배치 경계에서 종료했다. 원본 집계는 통과 1,504건, 실패 26건, 명시된 건너뛰기 5건, 미보고 2,615건이다. S04·S28 검사에서 초기 앱이 잘못된 주소를 판정하기 전에 레거시 `app-tabs`, `chaos`, `physics`, `research`, `research-ui`를 요청했다. 요청과 원본 결과는 `tmp/S29-r17-continuous/hosted-boundary-park-20261223-051752065-40020/retired-status.json`과 `tmp/S29-r19-export-final/shell-closure.json`에 있다.
+- 주소 판정에 사용하는 숫자 필드 ID 17개를 의존성이 없는 모듈로 옮겼다. 기존 파서의 공개 내보내기와 입력 문법을 보존했다. 정식 빌드의 정적 import 및 사전 로딩 목록에서 초기 앱의 위 다섯 레거시 요청이 사라졌다. 다섯 프로필에서 잘못된 주소와 기존 저장소를 보존하고 계산 엔진을 요청하지 않는지 확인했다. 새 산출물 441개의 매니페스트 SHA-256은 `7a44fb9d6c0b2f1035cdae07bb201a1fe4355461e842f18ef952b8c84199e1cf`이다. 별도로 생성되는 공개 Vitest 집계 파일은 이 빌드 시점에 없었다. `tmp/S29-r19-export-final/{build,shell-closure}.json`, `tmp/S29-r19-candidate/invalid-route-20261223-051410803/receipt.json`.
+- 카메라와 영상이 지원되는 프로필은 실제 프레임 추출을 검사했다. Windows WebKit 두 프로필에서는 실제 카메라 API 부재와 같은 VP8 입력의 네이티브 디코딩 오류에 대한 복구 안내를 검사했다. IMU와 기존 저장소 검사는 별도로 실행했다. 공개 설정 가져오기는 취소를 누를 때 실제 모듈의 모든 보류 요청을 함께 해제하고, 늦은 결과가 화면에 나타나지 않으며 다시 불러올 수 있는지 검사한다. 원래 30초 제한을 유지했다.
+- 동일한 큰 작업공간 자료의 첫 미리보기는 두 WebKit 프로필에서 각각 7.031초와 7.063초에 완료됐다. 저장 후 다시 여는 경로도 같은 원본을 검증한다. 해당 사례의 두 미리보기 단언에 15초를 적용했다. 전체 90초 제한, 정확한 part 수, 원본 다운로드 바이트, 재열기, 기존 저장소 단언을 유지했다. `tmp/S29-r19-workspace-preview/preview-SjX8QJ/receipt.json`.
+- S01 원본 883개 입력은 바이트 단위로 재현했다. 현재 스캔에 추가된 숫자 ID 파일 한 개는 경로와 SHA-256을 지정했고 누락·미등록 경로를 검사했다. S01 7건, S24 14건, 수치 파싱 21건, 레거시·설정 160건, 카탈로그 정의 135개, 공개 산출물 검사를 통과했다. `tmp/S29-r19-candidate/non-browser-20261223-052057784-40376/result.json`.
+- 동일한 산출물에서 대상 Playwright 135건을 확인했다. 첫 검사 132/135와 중간 재실행 28/30의 원본을 보존했다. 마지막 변경 사례 10건은 다섯 프로필 모두 통과했다. 전체 여정의 WebKit 시간은 데스크톱 28.5초, iPhone 27.0초였다. 같은 사례·산출물 기준으로 중복 없이 135건의 통과를 확인했다. `tmp/S29-r19-candidate/{combined-LOYW2W,combined-AdijVn,combined-PrnwgF}/receipt.json`.
+- 최종 게시 소스의 전체 Vitest와 호스팅 브라우저, 오프라인·롤백·성능 검증을 이어간다.

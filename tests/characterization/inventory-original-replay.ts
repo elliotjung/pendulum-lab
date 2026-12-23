@@ -73,10 +73,20 @@ export function replayOriginalInventoryInputs(
     baseline = JSON.parse(baselineJson.toString('utf8')) as Inventory,
     names = inventoryFiles(root),
     expectedNames = baseline.files.map((file) => file.ownerFile).sort();
+  assert.equal(cutover.schema, 'pendulum-inventory-cutover/v1');
   assert.equal(expectedNames.length, 883);
-  // Unknown additions and missing files fail before any fixture copies; never filter current paths to baseline.
-  assert.deepEqual(names, expectedNames);
-  assert.deepEqual(current.files.map((file) => file.ownerFile).sort(), expectedNames);
+  const baselineByPath = new Map(baseline.files.map((file) => [file.ownerFile, file]));
+  const currentByPath = new Map(current.files.map((file) => [file.ownerFile, file]));
+  const additions = new Map(Object.entries(cutover.addedInputSha256));
+  const expectedCurrentNames = [...expectedNames, ...additions.keys()].sort();
+  // Only the exact additions declared in S29 join the current inventory.
+  assert.deepEqual(names, expectedCurrentNames);
+  assert.deepEqual(current.files.map((file) => file.ownerFile).sort(), expectedCurrentNames);
+  for (const [name, digest] of additions) {
+    assert(!baselineByPath.has(name), `Additive input is already in S01: ${name}`);
+    assert.match(digest, /^[0-9a-f]{64}$/);
+    assert.equal(currentByPath.get(name)?.sha256, digest, `Changed S29 additive input: ${name}`);
+  }
   const exceptions = JSON.parse(
     readFileSync(path.join(root, 'documents/redesign/parity/S28-preservation-exceptions.json'), 'utf8')
   ) as {
@@ -86,27 +96,26 @@ export function replayOriginalInventoryInputs(
     exceptions.exceptions.map((entry) => entry.path).sort(),
     originalInputs.map((entry) => entry.path).sort()
   );
-  assert.equal(cutover.schema, 'pendulum-inventory-cutover/v1');
-  const baselineByPath = new Map(baseline.files.map((file) => [file.ownerFile, file]));
   const exception28ByPath = new Map<string, string>(originalInputs.map((entry) => [entry.path, entry.currentSha256]));
   const changes29 = Object.entries(cutover.changedInputSha256);
   const changed29Paths = changes29.map(([name]) => name);
   const changed = new Set([...exception28ByPath.keys(), ...changed29Paths]);
   const cutoverChanges = current.files.flatMap((file) => {
+    if (additions.has(file.ownerFile)) return [];
     const frozen = baselineByPath.get(file.ownerFile)!;
     const previous = exception28ByPath.get(file.ownerFile) ?? frozen.sha256;
     return file.sha256 === previous ? [] : [[file.ownerFile, file.sha256]];
   });
   assert.deepEqual(cutoverChanges, changes29, 'Current baseline input changes differ from the S29 cutover ledger');
   for (const file of current.files) {
-    if (changed.has(file.ownerFile)) continue;
+    if (changed.has(file.ownerFile) || additions.has(file.ownerFile)) continue;
     assert.equal(file.bytes, baselineByPath.get(file.ownerFile)!.bytes, `Changed input byte count: ${file.ownerFile}`);
   }
   // New build-only imports remain visible in the current inventory. The immutable replay
   // only needs the resolved non-inventory files that existed in the frozen input graph.
-  const scanned = new Set(names);
+  const scanned = new Set(expectedNames);
   assert.deepEqual(
-    current.imports.filter((edge) => !changed.has(edge.ownerFile)),
+    current.imports.filter((edge) => !changed.has(edge.ownerFile) && !additions.has(edge.ownerFile)),
     baseline.imports.filter((edge) => !changed.has(edge.ownerFile)),
     'Resolved import graph changed outside the declared cutover inputs'
   );
@@ -116,7 +125,7 @@ export function replayOriginalInventoryInputs(
   const originals = readPreCutoverInputs(root, changed29Paths);
   const relocatedApp = readFileSync(path.join(root, 'legacy.html'), 'utf8').replaceAll('\r\n', '\n');
   assert.equal(relocatedApp, originals.get('app.html')?.toString('utf8'), 'The rollback shell diverged from S28');
-  for (const name of [...names, ...support]) {
+  for (const name of [...expectedNames, ...support]) {
     const destination = path.resolve(target, name);
     assert.ok(destination.startsWith(`${target}${path.sep}`));
     mkdirSync(path.dirname(destination), { recursive: true });

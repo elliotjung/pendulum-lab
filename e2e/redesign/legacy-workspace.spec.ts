@@ -21,7 +21,7 @@ test.describe('source-preserving workspace migration and adoption', () => {
     await page.evaluate(() => localStorage.setItem('pendulum-lab/research-workbench/v1', 'legacy-sentinel'));
     const source = nativeWorkspace(100);
     await choose(page, 'workspace.json', source);
-    await expect(page.locator('#legacy-workspace-parts option')).toHaveCount(3);
+    await expect(page.locator('#legacy-workspace-parts option')).toHaveCount(3, { timeout: 15_000 });
     const partOptions = await page
       .locator('#legacy-workspace-parts option')
       .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
@@ -48,7 +48,7 @@ test.describe('source-preserving workspace migration and adoption', () => {
     await page.getByRole('button', { name: '채택한 자료 목록 읽기' }).click();
     await expect(page.locator('#legacy-workspace-saved option')).toHaveCount(1);
     await page.getByRole('button', { name: '선택 보관 자료 다시 미리보기' }).click();
-    await expect(page.locator('#legacy-workspace-parts option')).toHaveCount(3);
+    await expect(page.locator('#legacy-workspace-parts option')).toHaveCount(3, { timeout: 15_000 });
     await page.getByRole('button', { name: '전체 자료 보관 후 선택 프로젝트 채택' }).click();
     await expect(page.getByRole('status').filter({ hasText: '별도 product DB에 보관' })).toBeVisible();
     const firstExperiment = await page
@@ -76,6 +76,7 @@ test.describe('source-preserving workspace migration and adoption', () => {
       .locator('#legacy-workspace-file')
       .setInputFiles({ name: 'native-research-db.json', mimeType: 'application/json', buffer: original });
     await page.getByRole('button', { name: '작업공간 미리보기', exact: true }).click();
+    await expect(page.getByRole('button', { name: '전체 원본 archive 백업', exact: true })).toBeEnabled();
     const labels = await page.locator('#legacy-workspace-records option').allTextContents();
     for (const kind of [
       'project',
@@ -180,6 +181,12 @@ test.describe('source-preserving workspace migration and adoption', () => {
     await open(page);
     await page.locator('#legacy-workspace-duration').fill('0.02');
     await choose(page);
+    await expect(
+      page
+        .locator('#legacy-workspace-records option')
+        .filter({ hasText: /^plan ·/u })
+        .first()
+    ).toBeAttached();
     const planId = await page
       .locator('#legacy-workspace-records option')
       .evaluateAll((options) =>

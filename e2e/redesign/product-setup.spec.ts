@@ -499,26 +499,26 @@ const workspaceModule =
 test('S28 public setup library importer loads only on explicit expansion and cancellation ignores its late module', async ({
   page
 }) => {
-  let resume: (() => Promise<void>) | undefined;
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
   let moduleUrl = '';
   await page.route(workspaceModule, async (route) => {
-    moduleUrl = route.request().url();
-    await new Promise<void>((resolve) => {
-      resume = async () => {
-        await route.continue();
-        resolve();
-      };
-    });
+    moduleUrl ||= route.request().url();
+    // Module preload and import can request the same URL separately.
+    await held;
+    await route.continue();
   });
   await page.goto('/next.html#/lab');
   await expect(page.locator('#product-main')).toHaveAttribute('data-product-state', 'ready');
   const before = await storage(page);
-  expect(resume).toBeUndefined();
+  expect(moduleUrl).toBe('');
   await expect(page.locator('#legacy-workspace-file')).toHaveCount(0);
   await page.locator('#legacy-workspace-import > summary').click();
-  await expect.poll(() => Boolean(resume)).toBe(true);
+  await expect.poll(() => Boolean(moduleUrl)).toBe(true);
   await page.getByRole('button', { name: '작업공간 도구 불러오기 취소', exact: true }).click();
-  await resume!();
+  release();
   // Await the same already-authorized real module's completion so the negative
   // stale-render assertion does not pass before its import continuation runs.
   await page.evaluate(async (url) => {

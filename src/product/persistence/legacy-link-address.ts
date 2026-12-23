@@ -1,4 +1,4 @@
-import { NUMERIC_CONTROL_IDS } from '../../app/deepLinkControls';
+import { NUMERIC_CONTROL_IDS } from '../../app/deepLinkControlIds';
 
 export const LEGACY_LINK_QUERY_KEYS = new Set<string>([
   ...NUMERIC_CONTROL_IDS,

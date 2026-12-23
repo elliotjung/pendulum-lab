@@ -1,5 +1,8 @@
 import type { IntegratorId } from '../types/domain';
 import { LAB_INTEGRATOR_IDS } from '../validation/sessionConstraints';
+import { NUMERIC_CONTROL_IDS } from './deepLinkControlIds';
+
+export { NUMERIC_CONTROL_IDS } from './deepLinkControlIds';
 
 export interface NumericControlContract {
   min?: number;
@@ -17,26 +20,6 @@ export interface NumericControlParseResult {
 // URL controls are a public input boundary. Number.parseFloat accepts prefixes
 // such as `1abc`; this grammar accepts one complete decimal/scientific token.
 const DECIMAL_TOKEN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
-
-export const NUMERIC_CONTROL_IDS = [
-  'th1',
-  'th2',
-  'th3',
-  'iw1',
-  'iw2',
-  'iw3',
-  'm1',
-  'm2',
-  'm3',
-  'l1',
-  'l2',
-  'l3',
-  'g',
-  'gamma',
-  'dt',
-  'speed',
-  'spf'
-] as const;
 
 export function parseNumericControlParam(
   raw: string,

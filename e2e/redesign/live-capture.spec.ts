@@ -6,6 +6,7 @@ interface CaptureProbe {
   motionRequests: number;
   cameraRequests: number;
   stops: number;
+  cameraSupport: 'unavailable' | 'canvas-unavailable' | 'canvas';
   mode: 'granted' | 'denied' | 'pending';
   motionMode: 'granted' | 'pending';
   constraints?: MediaStreamConstraints;
@@ -19,6 +20,7 @@ async function fixtures(page: Page) {
       motionRequests: 0,
       cameraRequests: 0,
       stops: 0,
+      cameraSupport: 'unavailable',
       mode: 'granted',
       motionMode: 'granted'
     };
@@ -36,6 +38,15 @@ async function fixtures(page: Page) {
         }
       })
     });
+    // The IMU fixture also runs in engines that expose no native camera API.
+    const media = navigator.mediaDevices;
+    if (typeof media?.getUserMedia !== 'function') return;
+    probe.cameraSupport =
+      typeof MediaStream === 'function' &&
+      typeof HTMLCanvasElement.prototype.captureStream === 'function' &&
+      'srcObject' in HTMLVideoElement.prototype
+        ? 'canvas'
+        : 'canvas-unavailable';
     function stream() {
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 16;
@@ -61,7 +72,7 @@ async function fixtures(page: Page) {
       }
       return stream;
     }
-    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+    Object.defineProperty(media, 'getUserMedia', {
       configurable: true,
       value: (constraints: MediaStreamConstraints) => {
         probe.cameraRequests++;
@@ -118,6 +129,44 @@ async function cameraSettings(page: Page) {
   await page.locator('#research-capture-color-first').fill('#f0141e');
   await page.locator('#research-capture-color-second').fill('#0adce6');
   await page.locator('#research-capture-tolerance').fill('20');
+}
+async function hasCameraFixture(page: Page, browserName: string): Promise<boolean> {
+  const support = await page.evaluate(() => (window as unknown as CaptureWindow).__s28Capture.cameraSupport);
+  if (support === 'unavailable' && browserName === 'webkit' && process.platform === 'win32') {
+    test.info().annotations.push({
+      type: 'native-camera-unavailable',
+      description: 'Windows WebKit lacks getUserMedia. This profile verifies the shipped camera error path.'
+    });
+    return false;
+  }
+  expect(support).not.toBe('unavailable');
+  test.skip(
+    support === 'canvas-unavailable',
+    'The native camera fixture requires Canvas MediaStream and video srcObject.'
+  );
+  return true;
+}
+async function expectUnavailableCamera(page: Page) {
+  const panel = page.locator('#research-live-capture');
+  const capture = panel.locator('[data-capture-state]');
+  const status = panel.locator('#research-capture-status');
+  await expect(capture).toHaveAttribute('data-capture-state', 'idle');
+  await expect(status).toContainText('아직 권한을 요청하지 않았습니다.');
+  await start(page);
+  await expect(capture).toHaveAttribute('data-capture-state', 'error');
+  await expect(status).toContainText('Camera could not start:');
+  await expect(panel.locator('#research-capture-count')).toHaveText('현재 채집 0표본');
+  await expect(panel.getByRole('button', { name: '장치 채집 중지 · 권한 대기 취소', exact: true })).toBeDisabled();
+  await expect(panel.getByRole('button', { name: '채집 관측 미리보기', exact: true })).toBeDisabled();
+  await expect(panel.getByRole('button', { name: '채집 원본 CSV·보정 JSON 다운로드', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: '원본·변환 관측 JSON 다운로드', exact: true })).toBeDisabled();
+  await expect(panel.locator('video')).toHaveJSProperty('srcObject', null);
+  expect(
+    await page.evaluate(() => {
+      const { motionRequests, cameraRequests, stops } = (window as unknown as CaptureWindow).__s28Capture;
+      return { motionRequests, cameraRequests, stops, getUserMedia: typeof navigator.mediaDevices?.getUserMedia };
+    })
+  ).toEqual({ motionRequests: 0, cameraRequests: 0, stops: 0, getUserMedia: 'undefined' });
 }
 test.describe('S28 opt-in native live capture with deterministic permission and media fixtures', () => {
   const errors = new WeakMap<Page, string[]>();
@@ -195,10 +244,15 @@ test.describe('S28 opt-in native live capture with deterministic permission and 
     expect((await download(page, '채집 원본 CSV·보정 JSON 다운로드')).csv).toBe(original.csv);
   });
   test('tracks actual Canvas MediaStream pixels through the native camera controller and preserves derived-source provenance', async ({
-    page
+    page,
+    browserName
   }) => {
     await open(page);
     await cameraSettings(page);
+    if (!(await hasCameraFixture(page, browserName))) {
+      await expectUnavailableCamera(page);
+      return;
+    }
     await start(page);
     await expect(page.locator('[data-capture-state]')).toHaveAttribute('data-capture-state', 'streaming');
     await expect
@@ -242,10 +296,17 @@ test.describe('S28 opt-in native live capture with deterministic permission and 
     await expect.poll(() => page.evaluate(() => (window as unknown as CaptureWindow).__s28Capture.stops)).toBe(2);
   });
   test('recovers from camera denial and releases late permission tracks after stop and route disposal', async ({
-    page
+    page,
+    browserName
   }) => {
     await open(page);
     await cameraSettings(page);
+    if (!(await hasCameraFixture(page, browserName))) {
+      await expectUnavailableCamera(page);
+      await page.getByRole('link', { name: '배우기', exact: true }).first().click();
+      await expect(page.locator('#research-live-capture')).toHaveCount(0);
+      return;
+    }
     await page.evaluate(() => {
       (window as unknown as CaptureWindow).__s28Capture.mode = 'denied';
     });

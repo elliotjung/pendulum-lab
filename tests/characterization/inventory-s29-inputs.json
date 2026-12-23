@@ -1,6 +1,9 @@
 {
   "schema": "pendulum-inventory-cutover/v1",
   "beforeCutover": "8b0b0a8ef0898c8b936241482def099a653b186d",
+  "addedInputSha256": {
+    "src/app/deepLinkControlIds.ts": "be5ac41706e9e3b4c381cabc0246fe184930c2fa5b03c3d7e035cdb76ecf8881"
+  },
   "changedInputSha256": {
     "app.html": "50bd74412de7942abe0431a3ae774b27ad352d7e573e50740e9c6f433976e41a",
     "e2e/accessibility.spec.ts": "dc6fbfe4083e73db0395574c096c3b44955b46cecbd222b97d3339729ed11452",
@@ -71,6 +74,7 @@
     "scripts/verify-standalone.mjs": "c321321b8b875fcfd9e35a9a9d561fc3052d2e5073c75a79ca962ed7795b8e45",
     "src/app/TheoryTab.ts": "b077691086bf80bf0028421b8fc2750802a8efd93ee9f0a801422897ab729621",
     "src/app/audienceModeStyles.ts": "a82e0e458dbfcac6ab4becbcca24b4f6d3881fecbbeccae6feb382835dea8719",
+    "src/app/deepLinkControls.ts": "08d5bac80b689cda6c398990180800731f60fc912189ccb40c70d822c28c4331",
     "src/app/experimentWorkflow.ts": "5fffb795d57dfe941f3971f4fe40877324ceac4310fbc99499b4432461a7ca02",
     "src/app/parity/command-palette.ts": "75480f27074c173d204909abd659f6786aa8e7f3d09f7dc4fed6ab0a9fd89b9a",
     "src/app/parity/governance-panels.ts": "bd9be2f9fff5b0b0222206c6022efc2c9197c60f6dfd22720305f066d7d96e25",

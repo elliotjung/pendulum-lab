@@ -264,52 +264,68 @@ test.describe('S22 observations, inverse problems and uncertainty', () => {
     await expect(page.locator('#observation-research')).toHaveAttribute('data-research-status', 'cancelled');
     expect(await download(page, '원본·변환 관측 JSON 다운로드')).toBe(original);
   });
-  test('local recorded video extracts actual colour markers and retains original media bytes', async ({ page }) => {
+  test('local recorded video extracts actual colour markers and retains original media bytes', async ({
+    page,
+    browserName
+  }) => {
     await open(page);
-    const encoded = await page.evaluate(async () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 320;
-      canvas.height = 240;
-      const context = canvas.getContext('2d')!;
-      const draw = () => {
-        context.fillStyle = '#000000';
-        context.fillRect(0, 0, 320, 240);
-        context.fillStyle = '#ff0000';
-        context.fillRect(156, 96, 9, 9);
-        context.fillStyle = '#00ffff';
-        context.fillRect(156, 176, 9, 9);
-      };
-      draw();
-      const stream = canvas.captureStream(10);
-      // Let the canvas capture track acquire its first painted frame before recording.
-      draw();
-      (stream.getVideoTracks()[0] as CanvasCaptureMediaStreamTrack).requestFrame();
-      await new Promise((resolve) => setTimeout(resolve, 150));
-      const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8' });
-      const chunks: Blob[] = [];
-      const done = new Promise<Blob>((resolve) => {
-        recorder.ondataavailable = (event) => chunks.push(event.data);
-        recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
-      });
-      recorder.start();
-      const timer = setInterval(draw, 50);
-      await new Promise((resolve) => setTimeout(resolve, 1100));
-      recorder.stop();
-      clearInterval(timer);
-      stream.getTracks().forEach((track) => track.stop());
-      const bytes = new Uint8Array(await (await done).arrayBuffer());
-      let binary = '';
-      for (const value of bytes) binary += String.fromCharCode(value);
-      return btoa(binary);
-    });
+    const bytes = await readFile(new URL('./fixtures/observations/two-markers.webm', import.meta.url));
+    const encoded = bytes.toString('base64');
     await page.locator('#research-source-kind').selectOption('video');
-    await page
-      .locator('#research-source-file')
-      .setInputFiles({ name: 'two-markers.webm', mimeType: 'video/webm', buffer: Buffer.from(encoded, 'base64') });
+    const fileInput = page.locator('#research-source-file');
+    await fileInput.setInputFiles({ name: 'two-markers.webm', mimeType: 'video/webm', buffer: bytes });
+    // Windows WebKit can advertise VP8 even when the native decoder rejects this uploaded file.
+    const sourceNotSupported =
+      browserName === 'webkit' &&
+      process.platform === 'win32' &&
+      (await fileInput.evaluate(async (input: HTMLInputElement) => {
+        const file = input.files?.[0];
+        if (!file) throw new Error('Recorded video fixture was not uploaded');
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.muted = true;
+        video.playsInline = true;
+        const url = URL.createObjectURL(file);
+        const listeners = new AbortController();
+        let timeout: ReturnType<typeof setTimeout> | undefined;
+        try {
+          return await new Promise<boolean>((resolve) => {
+            const options = { once: true, signal: listeners.signal };
+            video.addEventListener('loadedmetadata', () => resolve(false), options);
+            video.addEventListener('error', () => resolve(video.error?.code === 4), options);
+            timeout = setTimeout(() => resolve(false), 2500);
+            video.src = url;
+            video.load();
+          });
+        } finally {
+          clearTimeout(timeout);
+          listeners.abort();
+          video.removeAttribute('src');
+          video.load();
+          URL.revokeObjectURL(url);
+        }
+      }));
     await page.locator('#research-pivot-x').fill('160');
     await page.locator('#research-pivot-y').fill('20');
     await page.locator('#research-video-samples').fill('4');
     await page.getByRole('button', { name: '관측 미리보기', exact: true }).click();
+    if (sourceNotSupported) {
+      test.info().annotations.push({
+        type: 'native-video-decoder-unavailable',
+        description: 'Windows WebKit emitted MediaError code 4 for the prerecorded VP8 file.'
+      });
+      await expect(page.locator('#observation-research')).toHaveAttribute('data-research-status', 'error');
+      const error = page.locator('#research-error');
+      await expect(error).toBeVisible();
+      await expect(error).toHaveText(
+        '이 브라우저가 영상을 해독하지 못했습니다. mp4/webm/ogg 형식과 코덱을 확인하세요.'
+      );
+      await expect(
+        page.getByRole('button', { name: '미리보기 확인 · 관측 가져오기 확정', exact: true })
+      ).toBeDisabled();
+      await expect(page.getByRole('button', { name: '원본·변환 관측 JSON 다운로드', exact: true })).toBeDisabled();
+      return;
+    }
     await expect(page.locator('#observation-research')).toHaveAttribute('data-research-status', 'preview');
     await page.getByRole('button', { name: '미리보기 확인 · 관측 가져오기 확정', exact: true }).click();
     const artifact = JSON.parse(await download(page, '원본·변환 관측 JSON 다운로드'));
