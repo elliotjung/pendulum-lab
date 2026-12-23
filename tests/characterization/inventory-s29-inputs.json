@@ -95,6 +95,8 @@
     "cli-command:package.json#prebuild:rollback",
     "cli-command:scripts/copy-css-into-standalone.mjs#build:standalone:rollback",
     "cli-command:scripts/copy-legacy-assets.mjs#build:rollback",
-    "cli-command:scripts/verify-standalone.mjs#smoke:standalone:rollback"
+    "cli-command:scripts/verify-standalone.mjs#smoke:standalone:rollback",
+    "exported-declaration:src/app/deepLinkControlIds.ts#NUMERIC_CONTROL_IDS",
+    "source-module:src/app/deepLinkControlIds.ts#deepLinkControlIds.ts"
   ]
 }

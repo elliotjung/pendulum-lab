@@ -24,7 +24,14 @@ describe('S28 exhaustive preservation and actual source-bound facets', () => {
     const text = readFileSync('documents/redesign/baseline/inventory.json', 'utf8').replaceAll('\r\n', '\n');
     expect(createHash('sha256').update(text).digest('hex')).toBe(S01_INVENTORY_SHA256);
     expect(audit.baseline.inventorySha256).toBe(S01_INVENTORY_SHA256);
-    expect(audit.integrityErrors).toEqual(cutover.newFactIds.map((id) => 'Unexpected legacy observation: ' + id));
+    const addedPaths = Object.keys(cutover.addedInputSha256).sort();
+    const expectedIntegrityErrors = cutover.newFactIds.map((id) => 'Unexpected legacy observation: ' + id);
+    if (addedPaths.length) expectedIntegrityErrors.push('Unexpected legacy source files: ' + addedPaths.join(', '));
+    expect(audit.integrityErrors).toEqual(expectedIntegrityErrors.sort());
+    for (const [path, sha256] of Object.entries(cutover.addedInputSha256)) {
+      expect(audit.sources.find((source) => source.path === path)).toEqual({ path, sha256 });
+    }
+    expect(audit.summary.cutoverAllowed).toBe(false);
   });
   it('retains every baseline file/capability/fact and all134 executable IDs with derived counts', () => {
     const baseline = JSON.parse(readFileSync('documents/redesign/baseline/inventory.json', 'utf8')) as Inventory;
@@ -71,12 +78,9 @@ describe('S28 exhaustive preservation and actual source-bound facets', () => {
       if (exception.status === 'declared-unverified') expect(exception.proofErrors.length).toBeGreaterThan(0);
     }
     expect(audit.summary.preservedFiles).toBeLessThan(audit.summary.baselineFiles);
-    expect(
-      audit.addedObservations
-        .filter((row) => row.exceptionId === null)
-        .map((row) => row.item.id)
-        .sort()
-    ).toEqual(cutover.newFactIds);
+    const observationsWithoutException = audit.addedObservations.filter((row) => row.exceptionId === null);
+    expect(observationsWithoutException.map((row) => row.item.id).sort()).toEqual(cutover.newFactIds);
+    expect(observationsWithoutException.every((row) => !row.exceptionCovered)).toBe(true);
     expect(audit.addedObservations.map((row) => row.item.id)).toContain(
       'exported-declaration:src/app/SimulationClock.ts#SimulationClockCheckpoint'
     );
