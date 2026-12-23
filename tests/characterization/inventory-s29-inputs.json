@@ -82,7 +82,7 @@
     "src/app/parity/lab3d-exports.ts": "0b675319b19ab62394f5ba236c0d851adb0f2744ba60986092ece3c32b3a03e1",
     "src/app/precisionControls.ts": "2ae5d0872e35ea642aa918fb5f2472215fd497ee7c9ebff355c5ec1b5f448f4b",
     "src/app/trustDrawer.ts": "f857cd352ad5a9d6bd5476cc2309db8297e0fe41cf46b94963533efe5ff4f314",
-    "standalone-manifest.json": "1bd5d6e74910aefac28a3b8d16b63d3e545b48a6f46c5a934f3d487e506dced5",
+    "standalone-manifest.json": "210ea982330ee6dfd55eb33e2d5f163260a39dd65d03b6b79aab5b32ec25db71",
     "tests/pwa-assets.test.ts": "9149a49d508122ec16d6417d323491df9a55e200c875b83750498bc7b9c7afa1",
     "tests/service-worker-behavior.test.ts": "f29c72b75ad9937fb46a87558e8c4c0849086fa26f5d332da48d5e9a0f8f505a",
     "tests/session-contracts.test.ts": "6a1594a33e61dfecfa024d016e75ca5c3c8b8459d22a048eae3fa3ff3369ad77",
