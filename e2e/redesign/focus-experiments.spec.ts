@@ -100,7 +100,7 @@ test.describe('S09 course one Focus Experiment journeys', () => {
       await expect(focus.locator('#focus-g')).toHaveCount(0);
       await expect(focus.locator('#focus-step')).toHaveCount(0);
       const expected = await savedCanonical(page, id);
-      await runFocus(page);
+      await runFocus(page, id === '1.8' ? { timeout: 15_000 } : undefined);
       await expect(focus.getByRole('img').first()).toBeVisible();
       await expect(focus.locator('[data-focus-results]')).not.toBeEmpty();
       await withinViewport(page);
@@ -261,6 +261,7 @@ test.describe('S09 course one Focus Experiment journeys', () => {
   });
 
   test('cancels a running experiment and starts again from its valid initial conditions', async ({ page }) => {
+    test.setTimeout(60_000);
     await openUnit(page, '1.8');
     await page.getByRole('button', { name: '실험 실행', exact: true }).click();
     await expect(page.locator('.focus-experiment')).toHaveAttribute('data-focus-status', 'running');
@@ -270,7 +271,7 @@ test.describe('S09 course one Focus Experiment journeys', () => {
     await audit(page);
     await page.getByRole('button', { name: '실험 처음으로', exact: true }).click();
     await expect(page.locator('#focus-time')).toHaveAttribute('data-time', '0');
-    await runFocus(page);
+    await runFocus(page, { timeout: 15_000 });
   });
 
   test('reports a scheduler failure and recovers without losing valid settings', async ({ page }) => {

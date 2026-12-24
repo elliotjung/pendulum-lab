@@ -1,10 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { importResearchPackage, readResearchZip } from '../../src/product/provenance/package';
+import type { ResearchFocusResult } from '../../src/product/experiments/research-focus-contracts';
+
 async function ready(page: Page) {
   await expect(page.locator('#product-main')).toHaveAttribute('data-product-state', 'ready');
 }
-import { readFile } from 'node:fs/promises';
-import { importResearchPackage, readResearchZip } from '../../src/product/provenance/package';
-import type { ResearchFocusResult } from '../../src/product/experiments/research-focus-contracts';
+
 test.describe('S27 reproducible research packages', () => {
   test('8.11 refuses a stale ZIP after an input becomes invalid while hashing', async ({ page }) => {
     const downloads: string[] = [];
@@ -48,7 +51,10 @@ test.describe('S27 reproducible research packages', () => {
     await expect(page.locator('.focus-experiment')).toHaveAttribute('data-focus-status', 'completed');
   });
   for (const id of ['8.11', '8.12'])
-    test(`${id} downloads the actual source-bound verified ZIP and preserves displayed hashes`, async ({ page }) => {
+    test(`${id} downloads the actual source-bound verified ZIP and preserves displayed hashes`, async ({
+      page,
+      browser
+    }, testInfo) => {
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
       await page.goto(`/next.html#/learn/course-8/${id}`);
@@ -105,17 +111,25 @@ test.describe('S27 reproducible research packages', () => {
             'figures/figure-s27.csv'
           ])
         );
-        const html = new TextDecoder().decode(entries.find((e) => e.path === 'reviewer.html')!.data);
-        await page.route('**/s27-teaching-reviewer.html', (route) =>
-          route.fulfill({ contentType: 'text/html', body: html })
-        );
-        await page.context().setOffline(true);
+        const html = entries.find((entry) => entry.path === 'reviewer.html')!.data;
+        const path = testInfo.outputPath('offline-reviewer.html');
+        await writeFile(path, html);
+        const offlineContext = await browser.newContext({ serviceWorkers: 'block' });
+        const requests: string[] = [];
         try {
-          await page.goto('/s27-teaching-reviewer.html');
-          await expect(page.locator('body')).toContainText('과정8');
-          await expect(page.locator('body')).toContainText('원본');
+          // Deny network requests without making WebKit reject local file navigation.
+          await offlineContext.route(/^https?:/u, (route) => {
+            requests.push(route.request().url());
+            return route.abort('internetdisconnected');
+          });
+          const offline = await offlineContext.newPage();
+          offline.on('pageerror', (e) => errors.push(e.message));
+          await offline.goto(pathToFileURL(path).href);
+          await expect(offline.locator('body')).toContainText('과정8');
+          await expect(offline.locator('body')).toContainText('원본');
+          expect(requests).toEqual([]);
         } finally {
-          await page.context().setOffline(false);
+          await offlineContext.close();
         }
       }
       expect(errors).toEqual([]);

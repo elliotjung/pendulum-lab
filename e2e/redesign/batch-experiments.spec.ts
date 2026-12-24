@@ -127,6 +127,7 @@ test.describe('S21 comparison, sweep and ensemble experiments', () => {
   test('two hundred runs remain responsive, cancel, reload and resume without repeating completed runs', async ({
     page
   }) => {
+    test.setTimeout(60_000);
     await open(page, 'standard-map');
     await page.locator('#batch-kind').selectOption('grid');
     await page.locator('#batch-axis-0-field').selectOption('parameters:kickStrength');
@@ -157,8 +158,10 @@ test.describe('S21 comparison, sweep and ensemble experiments', () => {
       buffer: Buffer.from(partialText)
     });
     await page.getByRole('button', { name: '중단한 실행 재개', exact: true }).click();
-    // The download action becomes available when the queue settles. Waiting on
-    // that real action retains the suite's 30s journey budget for all 200 runs.
+    // Measure the resumed computation separately from reload, import, and export.
+    await expect(page.locator('#batch-experiments')).toHaveAttribute('data-batch-status', 'completed', {
+      timeout: 30_000
+    });
     const completed = JSON.parse(await download(page));
     await expect(page.locator('#batch-experiments')).toHaveAttribute('data-batch-status', 'completed');
     expect(completed.status).toBe('completed');

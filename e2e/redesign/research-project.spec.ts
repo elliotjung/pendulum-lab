@@ -501,7 +501,9 @@ test.describe('S24 research project and reproducible package', () => {
     const html = entries.find((entry) => entry.path === 'reviewer.html')!.data;
     const path = testInfo.outputPath('offline-reviewer.html');
     await writeFile(path, html);
-    const context = await browser.newContext({ offline: true });
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    // Deny network requests without making WebKit reject local file navigation.
+    await context.route(/^https?:/u, (route) => route.abort('internetdisconnected'));
     const offline = await context.newPage();
     const requests: string[] = [];
     offline.on('request', (request) => {

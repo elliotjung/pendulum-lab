@@ -230,6 +230,8 @@ test.describe('S18 common core diagnostics', () => {
     await expect(page.locator('#core-diagnostics')).toHaveAttribute('data-core-diagnostic-status', 'error');
     await expect(page.locator('#core-diagnostic-error')).toContainText('worker');
     await expect(page.getByRole('button', { name: '진단 artifact JSON 다운로드', exact: true })).toBeDisabled();
+    // Use a longer real calculation for the cancellation, followed by a short progress run.
+    await page.locator('#core-diagnostic-duration').fill('180');
     const started = page.waitForEvent('worker');
     await page.getByRole('button', { name: '핵심 진단 계산', exact: true }).click();
     await started;

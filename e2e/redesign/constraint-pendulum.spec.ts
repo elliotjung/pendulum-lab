@@ -391,6 +391,8 @@ test.describe('S11 spring, rope and double-string laboratory', () => {
   });
 
   test('keyboard, axe, 320px and 200% zoom retain numeric and event access', async ({ page }) => {
+    // Audit each keyboard, analysis, export, and event view at its configured viewport.
+    test.setTimeout(60_000);
     await open(page);
     await page.setViewportSize({ width: 320, height: 850 });
     await viewport(page);

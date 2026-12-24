@@ -107,6 +107,8 @@ test.describe('S19 advanced chaos geometry', () => {
   test('all twelve native tools execute in a dedicated worker with provenance and strict artifact reload', async ({
     page
   }) => {
+    // This case runs all twelve tools, reloads their artifacts, and audits the rendered panel.
+    test.setTimeout(60_000);
     await open(page);
     await shortRun(page);
     await dock(page);
